@@ -10,13 +10,16 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import type { PageId } from '../data/navigation';
 
 interface ComponentShowcaseProps {
-  focusSection?: PageId;
+  focusSection?: string;
+  hideHeader?: boolean;
 }
 
-export const ComponentShowcase: React.FC<ComponentShowcaseProps> = ({ focusSection }) => {
+export const ComponentShowcase: React.FC<ComponentShowcaseProps> = ({
+  focusSection,
+  hideHeader = false,
+}) => {
   const [switchStates, setSwitchStates] = useState({
     notify: true,
     haptics: true,
@@ -68,14 +71,16 @@ export const ComponentShowcase: React.FC<ComponentShowcaseProps> = ({ focusSecti
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-[30px] font-semibold tracking-[-0.022em] text-[var(--foreground)]">
-          {meta.title}
-        </h1>
-        <p className="mt-2 text-[16px] leading-relaxed text-[var(--muted)]">
-          {meta.subtitle}
-        </p>
-      </div>
+      {!hideHeader && (
+        <div>
+          <h1 className="text-[30px] font-semibold tracking-[-0.022em] text-[var(--foreground)]">
+            {meta.title}
+          </h1>
+          <p className="mt-2 text-[16px] leading-relaxed text-[var(--muted)]">
+            {meta.subtitle}
+          </p>
+        </div>
+      )}
 
       {/* 1. Button Showcase */}
       <section className="hero-surface rounded-[16px] p-6">

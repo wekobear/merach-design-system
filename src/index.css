@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* ==========================================================================
    HeroUI v3 / Native Design Tokens (Replicated faithfully from heroui.com)

@@ -2,46 +2,48 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
   BookOpen,
-  Box,
   Check,
   ChevronDown,
-  Code2,
+  ChevronRight,
+  Columns3,
   Copy,
+  FileText,
   Globe,
   Grid2x2,
+  Image as ImageIcon,
   Layers,
   LayoutTemplate,
   Link2,
-  Map,
+  Mail,
   Menu,
   Monitor,
-  Moon,
-  Paintbrush,
   Palette,
-  QrCode,
   Rocket,
   Search,
+  Shapes,
+  Shield,
   Smartphone,
   Sparkles,
+  SquareRoundCorner,
   Sun,
-  Wand2,
+  Type,
   X,
 } from 'lucide-react';
 import { HeroWordmark } from './components/HeroLogo';
 import { HeroShowcaseCard } from './components/HeroShowcaseCard';
-import { ComponentShowcase } from './components/ComponentShowcase';
 import { DesignTokensView } from './components/DesignTokensView';
-import { QrPreviewModal, SearchModal } from './components/Modals';
+import { CatalogItemDetail, CatalogOverview, StatusBadge } from './components/CatalogItemView';
+import { SearchModal } from './components/Modals';
 import {
   ACCENT_PRESETS,
   INTRO_TOC,
+  ITEM_BY_ID,
   LLM_PROMPT_MARKDOWN,
-  NATIVE_SIDEBAR,
+  MERACH_SIDEBAR,
   type AccentKey,
-  type PageId,
   type Platform,
+  type SidebarItem,
 } from './data/navigation';
 
 const GithubIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
@@ -61,33 +63,53 @@ function renderSidebarIcon(icon?: string) {
       return <Grid2x2 className={cls} strokeWidth={1.7} />;
     case 'layout':
       return <LayoutTemplate className={cls} strokeWidth={1.7} />;
-    case 'map':
-      return <Map className={cls} strokeWidth={1.7} />;
-    case 'sparkles':
-      return <Sparkles className={cls} strokeWidth={1.7} />;
-    case 'code':
-      return <Code2 className={cls} strokeWidth={1.7} />;
-    case 'layers':
-      return <Layers className={cls} strokeWidth={1.7} />;
     case 'palette':
       return <Palette className={cls} strokeWidth={1.7} />;
-    case 'paintbrush':
-      return <Paintbrush className={cls} strokeWidth={1.7} />;
-    case 'wand':
-      return <Wand2 className={cls} strokeWidth={1.7} />;
-    case 'motion':
+    case 'type':
+      return <Type className={cls} strokeWidth={1.7} />;
+    case 'columns':
+      return <Columns3 className={cls} strokeWidth={1.7} />;
+    case 'corner':
+      return <SquareRoundCorner className={cls} strokeWidth={1.7} />;
+    case 'shapes':
+      return <Shapes className={cls} strokeWidth={1.7} />;
+    case 'sparkles':
       return <Sparkles className={cls} strokeWidth={1.7} />;
-    case 'box':
-      return <Box className={cls} strokeWidth={1.7} />;
+    case 'layers':
+      return <Layers className={cls} strokeWidth={1.7} />;
+    case 'image':
+      return <ImageIcon className={cls} strokeWidth={1.7} />;
+    case 'shield':
+      return <Shield className={cls} strokeWidth={1.7} />;
+    case 'template':
+      return <LayoutTemplate className={cls} strokeWidth={1.7} />;
+    case 'mail':
+      return <Mail className={cls} strokeWidth={1.7} />;
+    case 'file':
+      return <FileText className={cls} strokeWidth={1.7} />;
     default:
       return null;
   }
 }
 
+function getInitialOpenSubGroups(): Record<string, boolean> {
+  const map: Record<string, boolean> = {};
+  for (const group of MERACH_SIDEBAR) {
+    if (group.subGroups) {
+      for (const sg of group.subGroups) {
+        map[sg.id] = Boolean(sg.defaultOpen);
+      }
+    }
+  }
+  return map;
+}
+
 export function App() {
   const [platform, setPlatform] = useState<Platform>('native');
-  const [activeNavId, setActiveNavId] = useState<string>('intro');
-  const [activePage, setActivePage] = useState<PageId>('intro');
+  const [activeId, setActiveId] = useState<string>('intro');
+  const [openSubGroups, setOpenSubGroups] = useState<Record<string, boolean>>(
+    getInitialOpenSubGroups
+  );
   const [lang, setLang] = useState<'CN' | 'EN'>('CN');
   const [darkMode, setDarkMode] = useState(false);
   const [accent, setAccent] = useState<AccentKey>('default');
@@ -96,16 +118,13 @@ export function App() {
   // Dropdowns & Modals
   const [promptCopied, setPromptCopied] = useState(false);
   const [promptMenuOpen, setPromptMenuOpen] = useState(false);
-  const [accentMenuOpen, setAccentMenuOpen] = useState(false);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [qrOpen, setQrOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [copiedAnchor, setCopiedAnchor] = useState<string | null>(null);
   const [installCopied, setInstallCopied] = useState(false);
 
   const promptRef = useRef<HTMLDivElement>(null);
-  const accentRef = useRef<HTMLDivElement>(null);
   const langRef = useRef<HTMLDivElement>(null);
 
   // Sync dark & accent attributes on html
@@ -124,9 +143,7 @@ export function App() {
         setSearchOpen((prev) => !prev);
       } else if (e.key === 'Escape') {
         setSearchOpen(false);
-        setQrOpen(false);
         setPromptMenuOpen(false);
-        setAccentMenuOpen(false);
         setLangMenuOpen(false);
       }
     };
@@ -139,7 +156,6 @@ export function App() {
     const handler = (e: MouseEvent) => {
       const target = e.target as Node;
       if (promptRef.current && !promptRef.current.contains(target)) setPromptMenuOpen(false);
-      if (accentRef.current && !accentRef.current.contains(target)) setAccentMenuOpen(false);
       if (langRef.current && !langRef.current.contains(target)) setLangMenuOpen(false);
     };
     document.addEventListener('mousedown', handler);
@@ -148,7 +164,7 @@ export function App() {
 
   // Scroll spy for intro TOC
   useEffect(() => {
-    if (activePage !== 'intro') return;
+    if (activeId !== 'intro') return;
     const onScroll = () => {
       const scrollY = window.scrollY + 130;
       let current = INTRO_TOC[0].id;
@@ -162,7 +178,7 @@ export function App() {
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, [activePage]);
+  }, [activeId]);
 
   const handleCopyPrompt = () => {
     navigator.clipboard?.writeText(LLM_PROMPT_MARKDOWN).catch(() => {});
@@ -184,48 +200,64 @@ export function App() {
     setAccent(next.key);
   };
 
-  const navigateTo = (pageId: PageId, navId?: string) => {
-    setActivePage(pageId);
-    if (navId) {
-      setActiveNavId(navId);
-    } else {
-      const mappedNav: Partial<Record<PageId, string>> = {
-        intro: 'intro',
-        'quick-start': 'quick-start',
-        components: 'components',
-        'design-principles': 'design-principles',
-        colors: 'colors',
-        theming: 'theming',
-        button: 'comp-button',
-        switch: 'comp-switch',
-        input: 'comp-input',
-        tabs: 'comp-tabs',
-        accordion: 'comp-accordion',
-        dialog: 'comp-dialog',
-      };
-      if (mappedNav[pageId]) setActiveNavId(mappedNav[pageId]!);
+  const navigateTo = (itemId: string) => {
+    setActiveId(itemId);
+    // Auto-expand parent subgroup if item lives in a collapsed subgroup
+    for (const group of MERACH_SIDEBAR) {
+      if (group.subGroups) {
+        for (const sg of group.subGroups) {
+          if (sg.items.some((it) => it.id === itemId)) {
+            setOpenSubGroups((prev) => (prev[sg.id] ? prev : { ...prev, [sg.id]: true }));
+          }
+        }
+      }
     }
     setMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const currentAccentObj = ACCENT_PRESETS.find((a) => a.key === accent) || ACCENT_PRESETS[0];
+  const toggleSubGroup = (subGroupId: string) => {
+    setOpenSubGroups((prev) => ({ ...prev, [subGroupId]: !prev[subGroupId] }));
+  };
 
-  const isComponentPage =
-    activePage === 'components' ||
-    activePage === 'button' ||
-    activePage === 'switch' ||
-    activePage === 'input' ||
-    activePage === 'tabs' ||
-    activePage === 'accordion' ||
-    activePage === 'dialog';
+  const activeItem: SidebarItem | undefined = ITEM_BY_ID[activeId];
+
+  const renderNavItem = (item: SidebarItem, indented = false) => {
+    const isActive = activeId === item.id;
+    return (
+      <li key={item.id}>
+        <button
+          type="button"
+          onClick={() => navigateTo(item.id)}
+          className={`group flex h-[30px] w-full cursor-pointer items-center justify-between rounded-[8px] px-2.5 text-[13px] transition-colors ${
+            indented ? 'pl-4' : ''
+          } ${
+            isActive
+              ? 'bg-[var(--default)] font-medium text-[var(--foreground)]'
+              : 'font-normal text-[var(--foreground)]/85 hover:bg-[var(--default)]/60 hover:text-[var(--foreground)]'
+          }`}
+        >
+          <span className="flex min-w-0 items-center gap-2.5">
+            {renderSidebarIcon(item.icon)}
+            <span className="truncate">{item.label}</span>
+          </span>
+
+          {item.status && item.status !== 'documented' && (
+            <span className="ml-2 shrink-0">
+              <StatusBadge status={item.status} compact />
+            </span>
+          )}
+        </button>
+      </li>
+    );
+  };
 
   const SidebarContent = (
     <div className="flex h-full flex-col px-4 pb-8 pt-5">
       {/* Logo */}
       <button
         type="button"
-        onClick={() => navigateTo('intro', 'intro')}
+        onClick={() => navigateTo('intro')}
         className="mb-5 flex w-fit cursor-pointer items-center px-1.5 text-left"
       >
         <HeroWordmark size="sm" />
@@ -259,59 +291,63 @@ export function App() {
         </button>
       </div>
 
-      {/* Scrollable Navigation Sections */}
+      {/* Scrollable Navigation Sections (Merach 5-Layer Atomic Hierarchy) */}
       <nav className="sidebar-scroll flex-1 space-y-5 overflow-y-auto pr-1" aria-label="文档导航">
-        {NATIVE_SIDEBAR.map((group) => (
-          <div key={group.title}>
-            <div className="mb-1.5 px-2.5 text-[12px] font-medium text-[var(--muted-subtle)]">
-              {group.title}
+        {MERACH_SIDEBAR.map((group) => (
+          <div key={group.id}>
+            <div className="mb-1.5 flex items-center justify-between px-2.5 text-[12px] font-medium text-[var(--muted-subtle)]">
+              <span>{group.title}</span>
+              {group.id !== 'getting-started' && (
+                <span className="font-mono text-[10.5px] opacity-75">
+                  {(group.items?.length || 0) +
+                    (group.subGroups?.reduce((sum, sg) => sum + sg.items.length, 0) || 0)}
+                </span>
+              )}
             </div>
-            <ul className="space-y-0.5">
-              {group.items.map((item) => {
-                const isActive = activeNavId === item.id;
-                return (
-                  <li key={item.id}>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (item.external) {
-                          window.open('https://heroui.com', '_blank', 'noopener,noreferrer');
-                          return;
-                        }
-                        if (item.pageId) {
-                          navigateTo(item.pageId, item.id);
-                        }
-                      }}
-                      className={`group flex h-[30px] w-full cursor-pointer items-center justify-between rounded-[8px] px-2.5 text-[13px] transition-colors ${
-                        isActive
-                          ? 'bg-[var(--default)] font-medium text-[var(--foreground)]'
-                          : 'font-normal text-[var(--foreground)]/85 hover:bg-[var(--default)]/60 hover:text-[var(--foreground)]'
-                      }`}
-                    >
-                      <span className="flex min-w-0 items-center gap-2.5">
-                        {renderSidebarIcon(item.icon)}
-                        <span className="truncate">{item.label}</span>
-                      </span>
 
-                      {item.external && (
-                        <ArrowUpRight className="h-3 w-3 shrink-0 text-[var(--muted-subtle)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      )}
-                      {item.badge && (
-                        <span
-                          className={`ml-2 shrink-0 rounded-full px-1.5 py-0.5 text-[10.5px] font-medium ${
-                            item.badge === '更新'
-                              ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
-                              : 'text-[var(--muted-subtle)]'
-                          }`}
-                        >
-                          {item.badge}
+            {group.items && (
+              <ul className="space-y-0.5">{group.items.map((item) => renderNavItem(item))}</ul>
+            )}
+
+            {group.subGroups && (
+              <div className="space-y-1">
+                {group.subGroups.map((sg) => {
+                  const isOpen = Boolean(openSubGroups[sg.id]);
+                  const hasActiveChild = sg.items.some((it) => it.id === activeId);
+                  return (
+                    <div key={sg.id}>
+                      <button
+                        type="button"
+                        onClick={() => toggleSubGroup(sg.id)}
+                        className={`flex h-[28px] w-full cursor-pointer items-center justify-between rounded-[8px] px-2.5 text-[12.5px] font-medium transition-colors ${
+                          hasActiveChild
+                            ? 'text-[var(--foreground)]'
+                            : 'text-[var(--muted)] hover:bg-[var(--default)]/50 hover:text-[var(--foreground)]'
+                        }`}
+                      >
+                        <span className="flex items-center gap-1.5">
+                          <ChevronRight
+                            className={`h-3.5 w-3.5 text-[var(--muted-subtle)] transition-transform duration-150 ${
+                              isOpen ? 'rotate-90' : ''
+                            }`}
+                          />
+                          <span>{sg.title}</span>
                         </span>
+                        <span className="font-mono text-[10.5px] text-[var(--muted-subtle)]">
+                          {sg.items.length}
+                        </span>
+                      </button>
+
+                      {isOpen && (
+                        <ul className="mt-0.5 ml-3 border-l border-[var(--separator)] pl-1.5 space-y-0.5">
+                          {sg.items.map((item) => renderNavItem(item))}
+                        </ul>
                       )}
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </div>
         ))}
       </nav>
@@ -320,7 +356,7 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
-      {/* Top Floating Utility Header Bar (Matches HeroUI's minimalist right-aligned pill cluster) */}
+      {/* Top Floating Utility Header Bar */}
       <header className="sticky top-0 z-30 flex h-[60px] items-center justify-between bg-[var(--background)]/85 px-4 backdrop-blur-md lg:pointer-events-none lg:fixed lg:inset-x-0 lg:bg-transparent lg:px-6 lg:backdrop-blur-none">
         {/* Mobile left trigger + logo */}
         <div className="flex items-center gap-3 lg:hidden">
@@ -338,7 +374,7 @@ export function App() {
         {/* Desktop spacer */}
         <div className="hidden lg:block" />
 
-        {/* Right Floating Pill Controls (Search | GitHub 3.7k | CN v | Monitor + Accent Orb v) */}
+        {/* Right Floating Pill Controls (Search | GitHub | CN v | Light/Dark) */}
         <div className="pointer-events-auto flex items-center gap-2">
           {/* Search circle pill */}
           <button
@@ -351,15 +387,16 @@ export function App() {
             <Search className="h-[15px] w-[15px]" strokeWidth={1.8} />
           </button>
 
-          {/* GitHub stars pill */}
+          {/* GitHub icon-only pill */}
           <a
             href="https://github.com/heroui-inc/heroui-native"
             target="_blank"
             rel="noreferrer"
-            className="hero-pill hidden h-[34px] items-center gap-1.5 rounded-full px-3 text-[12.5px] font-medium text-[var(--foreground)] sm:inline-flex"
+            aria-label="GitHub"
+            title="GitHub"
+            className="hero-pill hidden h-[34px] w-[34px] items-center justify-center rounded-full text-[var(--muted)] hover:text-[var(--foreground)] sm:inline-flex"
           >
-            <GithubIcon className="h-[15px] w-[15px]" />
-            <span>3.7k</span>
+            <GithubIcon className="h-[16px] w-[16px]" />
           </a>
 
           {/* Language Dropdown Pill */}
@@ -396,86 +433,20 @@ export function App() {
             )}
           </div>
 
-          {/* Theme Mode + Accent Color Combined Pill */}
-          <div ref={accentRef} className="relative flex items-center rounded-full bg-[var(--pill-bg)] p-[3px]">
-            <button
-              type="button"
-              onClick={() => setDarkMode((d) => !d)}
-              title={darkMode ? '切换亮色模式' : '切换暗色模式'}
-              aria-label="切换明暗主题"
-              className="flex h-[28px] w-[28px] cursor-pointer items-center justify-center rounded-full text-[var(--muted)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--foreground)]"
-            >
-              {darkMode ? (
-                <Moon className="h-[14px] w-[14px]" />
-              ) : (
-                <Monitor className="h-[14px] w-[14px]" />
-              )}
-            </button>
-
-            <span className="mx-0.5 h-3.5 w-[1px] bg-[var(--border)]" />
-
-            <button
-              type="button"
-              onClick={() => setAccentMenuOpen((v) => !v)}
-              title="切换主题强调色"
-              aria-label="选择主题颜色"
-              className="flex h-[28px] cursor-pointer items-center gap-1 rounded-full px-1.5 transition-colors hover:bg-[var(--surface)]"
-            >
-              <span
-                className="relative flex h-[17px] w-[17px] items-center justify-center overflow-hidden rounded-full shadow-xs"
-                style={{
-                  background: `linear-gradient(135deg, #d4d4d8 0%, #d4d4d8 48%, ${currentAccentObj.color} 50%, ${currentAccentObj.color} 100%)`,
-                }}
-              />
-              <ChevronDown className="h-3 w-3 text-[var(--muted)]" />
-            </button>
-
-            {accentMenuOpen && (
-              <div className="hero-overlay absolute right-0 top-[42px] w-48 rounded-[14px] p-1.5">
-                <div className="px-2.5 py-1.5 text-[11px] font-medium text-[var(--muted)]">
-                  选择主题预设
-                </div>
-                {ACCENT_PRESETS.map((preset) => (
-                  <button
-                    key={preset.key}
-                    type="button"
-                    onClick={() => {
-                      setAccent(preset.key);
-                      setAccentMenuOpen(false);
-                    }}
-                    className={`flex w-full cursor-pointer items-center justify-between rounded-[9px] px-2.5 py-1.5 text-[12.5px] transition-colors ${
-                      accent === preset.key
-                        ? 'bg-[var(--default)] font-medium text-[var(--foreground)]'
-                        : 'text-[var(--foreground)]/80 hover:bg-[var(--default)]/60'
-                    }`}
-                  >
-                    <span className="flex items-center gap-2">
-                      <span
-                        className="h-3.5 w-3.5 rounded-full"
-                        style={{ backgroundColor: preset.color }}
-                      />
-                      <span>{preset.label}</span>
-                    </span>
-                    {accent === preset.key && <Check className="h-3.5 w-3.5 text-[var(--accent)]" />}
-                  </button>
-                ))}
-                <div className="my-1 border-t border-[var(--separator)]" />
-                <button
-                  type="button"
-                  onClick={() => {
-                    setDarkMode((d) => !d);
-                    setAccentMenuOpen(false);
-                  }}
-                  className="flex w-full cursor-pointer items-center justify-between rounded-[9px] px-2.5 py-1.5 text-[12.5px] text-[var(--muted)] hover:bg-[var(--default)]/60 hover:text-[var(--foreground)]"
-                >
-                  <span className="flex items-center gap-2">
-                    {darkMode ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
-                    <span>{darkMode ? '切换亮色模式' : '切换暗色模式'}</span>
-                  </span>
-                </button>
-              </div>
+          {/* Light / Dark Mode Toggle Pill */}
+          <button
+            type="button"
+            onClick={() => setDarkMode((d) => !d)}
+            title={darkMode ? '切换亮色模式' : '切换暗色模式'}
+            aria-label="切换明暗主题"
+            className="hero-pill flex h-[34px] w-[34px] cursor-pointer items-center justify-center rounded-full text-[var(--muted)] hover:text-[var(--foreground)]"
+          >
+            {darkMode ? (
+              <Sun className="h-[15px] w-[15px]" strokeWidth={1.8} />
+            ) : (
+              <Monitor className="h-[15px] w-[15px]" strokeWidth={1.8} />
             )}
-          </div>
+          </button>
         </div>
       </header>
 
@@ -486,7 +457,7 @@ export function App() {
           onClick={() => setMobileMenuOpen(false)}
         >
           <aside
-            className="relative h-full w-[276px] bg-[var(--background)] shadow-xl"
+            className="relative h-full w-[280px] bg-[var(--background)] shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -503,15 +474,15 @@ export function App() {
 
       {/* Main 3-Column Documentation Grid */}
       <div className="mx-auto flex max-w-[1440px]">
-        {/* Left Sticky Sidebar (264px matching HeroUI) */}
-        <aside className="sticky top-0 hidden h-screen w-[264px] shrink-0 lg:block">
+        {/* Left Sticky Sidebar */}
+        <aside className="sticky top-0 hidden h-screen w-[272px] shrink-0 lg:block">
           {SidebarContent}
         </aside>
 
         {/* Center Article Area */}
         <main className="min-w-0 flex-1 px-5 pb-24 pt-8 sm:px-10 lg:px-14 lg:pt-[76px]">
           <article className="mx-auto max-w-[760px]">
-            {activePage === 'intro' && (
+            {activeId === 'intro' && (
               <>
                 {/* Title Row with Copy Prompt Split Button + Prev/Next */}
                 <div className="flex flex-wrap items-center justify-between gap-4">
@@ -552,13 +523,13 @@ export function App() {
                             className="flex w-full cursor-pointer items-center gap-2 rounded-[8px] px-2.5 py-2 text-[12.5px] text-[var(--foreground)] hover:bg-[var(--default)]"
                           >
                             <Copy className="h-3.5 w-3.5 text-[var(--muted)]" />
-                            <span>复制为 Markdown</span>
+                            <span>复制目录规范 Markdown</span>
                           </button>
                           <button
                             type="button"
                             onClick={() => {
                               setPromptMenuOpen(false);
-                              navigateTo('colors', 'colors');
+                              navigateTo('atom-colors');
                             }}
                             className="flex w-full cursor-pointer items-center gap-2 rounded-[8px] px-2.5 py-2 text-[12.5px] text-[var(--foreground)] hover:bg-[var(--default)]"
                           >
@@ -580,7 +551,7 @@ export function App() {
                     </button>
                     <button
                       type="button"
-                      onClick={() => navigateTo('quick-start', 'quick-start')}
+                      onClick={() => navigateTo('quick-start')}
                       aria-label="下一页：快速开始"
                       title="下一页：快速开始"
                       className="hero-pill flex h-[32px] w-[32px] cursor-pointer items-center justify-center rounded-full text-[var(--foreground)]"
@@ -620,26 +591,16 @@ export function App() {
                   的 React Native 组件库，并面向现代移动端技术栈。每个组件都带有流畅动画、精致细节与内置无障碍支持，开箱即用，亦可深度定制。
                 </p>
 
-                {/* Right-aligned Scan QR Preview Pill */}
-                <div className="mt-6 mb-3.5 flex justify-end">
-                  <button
-                    type="button"
-                    onClick={() => setQrOpen(true)}
-                    className="hero-pill inline-flex h-[30px] cursor-pointer items-center gap-1.5 rounded-full px-3 text-[12.5px] font-medium text-[var(--foreground)]"
-                  >
-                    <QrCode className="h-3.5 w-3.5 text-[var(--muted)]" />
-                    <span>{lang === 'CN' ? '扫码预览' : 'Scan to Preview'}</span>
-                  </button>
+                {/* Iconic Hero Showcase Card with iPhone Mockup */}
+                <div className="mt-8">
+                  <HeroShowcaseCard
+                    platform={platform}
+                    onOpenComponents={() => navigateTo('components')}
+                    onCycleAccent={cycleAccent}
+                  />
                 </div>
 
-                {/* Iconic Hero Showcase Card with iPhone Mockup */}
-                <HeroShowcaseCard
-                  platform={platform}
-                  onOpenComponents={() => navigateTo('components', 'components')}
-                  onCycleAccent={cycleAccent}
-                />
-
-                {/* Section 1: 为什么选择 HeroUI Native？ */}
+                {/* Section 1 */}
                 <section id="why-heroui-native" className="mt-12 scroll-mt-24">
                   <h2 className="group flex items-center gap-2 text-[18.75px] font-semibold tracking-[-0.015em] text-[var(--foreground)]">
                     <span>为什么选择 HeroUI Native？</span>
@@ -678,7 +639,7 @@ export function App() {
                   </ul>
                 </section>
 
-                {/* Section 2: 一个精心打造的组件库，而非复制粘贴 */}
+                {/* Section 2 */}
                 <section id="crafted-library" className="mt-12 scroll-mt-24">
                   <h2 className="group flex items-center gap-2 text-[18.75px] font-semibold tracking-[-0.015em] text-[var(--foreground)]">
                     <span>一个精心打造的组件库，而非复制粘贴</span>
@@ -719,7 +680,7 @@ export function App() {
                   </ul>
                 </section>
 
-                {/* Section 3: HeroUI 生态 */}
+                {/* Section 3 */}
                 <section id="ecosystem" className="mt-12 scroll-mt-24">
                   <h2 className="group flex items-center gap-2 text-[18.75px] font-semibold tracking-[-0.015em] text-[var(--foreground)]">
                     <span>HeroUI 生态</span>
@@ -740,31 +701,28 @@ export function App() {
                   <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                     {[
                       {
-                        title: 'HeroUI v3（Web）',
-                        desc: '基于 Tailwind CSS v4 的 React 组件',
-                        badge: 'Web',
-                        action: () => {
-                          setPlatform('web');
-                          navigateTo('components', 'components');
-                        },
+                        title: '原子层 Atoms (9)',
+                        desc: 'Colors、Typography、Layout、Radius、Icon、Effects 等全局样式',
+                        badge: 'Atoms',
+                        action: () => navigateTo('atom-colors'),
                       },
                       {
-                        title: 'HeroUI Native（移动端）',
-                        desc: '面向 React Native 的美观组件',
-                        badge: 'Native',
-                        action: () => navigateTo('components', 'components'),
+                        title: '分子层 Molecules (42)',
+                        desc: '通用按钮、输入、选择、数据展示、局部导航与通知反馈控件',
+                        badge: 'Molecules',
+                        action: () => navigateTo('mol-button'),
                       },
                       {
-                        title: 'HeroUI Chat',
-                        desc: '自然语言生成应用，用对话创建应用',
-                        badge: 'AI',
-                        action: () => navigateTo('design-principles', 'design-principles'),
+                        title: '组织层 Organisms (22)',
+                        desc: '通用复合组件与官网/商城业务区块（Banner、Product、Brand）',
+                        badge: 'Organisms',
+                        action: () => navigateTo('org-banner-fixed'),
                       },
                       {
-                        title: '面向 LLM 的 UI',
-                        desc: '全新平台与 MCP 即将推出',
-                        badge: '预览',
-                        action: () => navigateTo('colors', 'colors'),
+                        title: '模板与页面层 (5)',
+                        desc: 'Teaser、EDM、Home page 模板与完整 Campaign 落地页',
+                        badge: 'Templates',
+                        action: () => navigateTo('tpl-homepage'),
                       },
                     ].map((eco) => (
                       <button
@@ -789,7 +747,7 @@ export function App() {
                   </div>
                 </section>
 
-                {/* Section 4: 常见问题 */}
+                {/* Section 4 */}
                 <section id="faq" className="mt-12 scroll-mt-24">
                   <h2 className="group flex items-center gap-2 text-[18.75px] font-semibold tracking-[-0.015em] text-[var(--foreground)]">
                     <span>常见问题</span>
@@ -820,25 +778,10 @@ export function App() {
                         <div className="mt-0.5 text-[var(--foreground)]/82">{a}</div>
                       </div>
                     ))}
-                    <div>
-                      <div className="font-semibold text-[var(--foreground)]">是否有 Figma 资源？</div>
-                      <div className="mt-0.5 text-[var(--foreground)]/82">
-                        有！欢迎访问我们的设计系统：
-                        <a
-                          href="https://www.figma.com/community/file/1546526812159103429"
-                          target="_blank"
-                          rel="noreferrer"
-                          className="docs-link"
-                        >
-                          HeroUI Figma Kit V3
-                        </a>
-                        。
-                      </div>
-                    </div>
                   </div>
                 </section>
 
-                {/* Section 5: 参与其中 */}
+                {/* Section 5 */}
                 <section id="get-involved" className="mt-12 scroll-mt-24">
                   <h2 className="group flex items-center gap-2 text-[18.75px] font-semibold tracking-[-0.015em] text-[var(--foreground)]">
                     <span>参与其中</span>
@@ -874,7 +817,7 @@ export function App() {
                     ))}
                   </ul>
                   <p className="mt-6 text-[13.5px] text-[var(--muted)]">
-                    HeroUI Native 采用 Apache License 2.0 发布。
+                    Merach Design System · 灵活 · 降噪 · 统一
                   </p>
                 </section>
 
@@ -882,7 +825,7 @@ export function App() {
                 <div className="mt-12 flex justify-end border-t border-[var(--separator)] pt-6">
                   <button
                     type="button"
-                    onClick={() => navigateTo('quick-start', 'quick-start')}
+                    onClick={() => navigateTo('quick-start')}
                     className="hero-surface hero-pressable group flex cursor-pointer items-center gap-3 rounded-[14px] px-5 py-3.5 text-right"
                   >
                     <div>
@@ -897,7 +840,7 @@ export function App() {
               </>
             )}
 
-            {activePage === 'quick-start' && (
+            {activeId === 'quick-start' && (
               <div className="space-y-8">
                 <div className="flex items-center justify-between gap-4">
                   <h1 className="text-[30px] font-semibold tracking-[-0.022em] text-[var(--foreground)]">
@@ -906,14 +849,14 @@ export function App() {
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
-                      onClick={() => navigateTo('intro', 'intro')}
+                      onClick={() => navigateTo('intro')}
                       className="hero-pill flex h-[32px] w-[32px] cursor-pointer items-center justify-center rounded-full"
                     >
                       <ArrowLeft className="h-3.5 w-3.5" />
                     </button>
                     <button
                       type="button"
-                      onClick={() => navigateTo('components', 'components')}
+                      onClick={() => navigateTo('components')}
                       className="hero-pill flex h-[32px] w-[32px] cursor-pointer items-center justify-center rounded-full"
                     >
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -922,7 +865,7 @@ export function App() {
                 </div>
 
                 <p className="text-[16px] leading-relaxed text-[var(--muted)]">
-                  只需几步，即可在项目中使用与 HeroUI 同源的 Tailwind v4 语义化视觉系统，或以此作为你自有组件库的起点。
+                  Merach Design System 采用原子设计五层体系（原子 → 分子 → 组织 → 模板 → 页面），支持在 Web 与移动端快速复用统一视觉语言。
                 </p>
 
                 <div className="hero-surface overflow-hidden rounded-[16px]">
@@ -931,7 +874,7 @@ export function App() {
                     <button
                       type="button"
                       onClick={() => {
-                        navigator.clipboard?.writeText('npm install heroui-native uniwind tailwindcss').catch(() => {});
+                        navigator.clipboard?.writeText('npm install @merach/ui tailwindcss').catch(() => {});
                         setInstallCopied(true);
                         setTimeout(() => setInstallCopied(false), 1600);
                       }}
@@ -942,41 +885,91 @@ export function App() {
                     </button>
                   </div>
                   <pre className="overflow-x-auto p-4 font-mono text-[13px] leading-relaxed text-[var(--foreground)]">
-                    <code>npm install heroui-native uniwind tailwindcss</code>
+                    <code>npm install @merach/ui tailwindcss</code>
                   </pre>
                 </div>
 
                 <div className="hero-surface rounded-[16px] p-6">
-                  <h2 className="text-[16px] font-semibold text-[var(--foreground)]">下一步建议</h2>
+                  <h2 className="text-[16px] font-semibold text-[var(--foreground)]">浏览组件体系</h2>
                   <p className="mt-2 text-[14px] leading-relaxed text-[var(--muted)]">
-                    点击左侧 <strong className="text-[var(--foreground)]">组件</strong> 或{' '}
-                    <strong className="text-[var(--foreground)]">颜色</strong>，查看已经复刻完成的交互式基础组件与完整 CSS Design Tokens。
+                    从左侧导航或下方入口进入 <strong className="text-[var(--foreground)]">组件总览</strong>，即可按五层原子架构查看全部 78 个规范与组件的当前进度及 Figma 源文件。
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2.5">
                     <button
                       type="button"
-                      onClick={() => navigateTo('components', 'components')}
+                      onClick={() => navigateTo('components')}
                       className="hero-pressable cursor-pointer rounded-full px-4 py-2 text-[13px] font-medium"
                       style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-foreground)' }}
                     >
-                      浏览组件预览 →
+                      打开组件总览 Catalog →
                     </button>
                     <button
                       type="button"
-                      onClick={() => navigateTo('colors', 'colors')}
+                      onClick={() => navigateTo('atom-colors')}
                       className="hero-pressable cursor-pointer rounded-full bg-[var(--default)] px-4 py-2 text-[13px] font-medium text-[var(--foreground)]"
                     >
-                      查看颜色与变量
+                      查看原子层 Colors
                     </button>
                   </div>
                 </div>
               </div>
             )}
 
-            {isComponentPage && <ComponentShowcase focusSection={activePage} />}
+            {activeId === 'components' && (
+              <CatalogOverview onSelectItem={(id) => navigateTo(id)} />
+            )}
 
-            {(activePage === 'colors' || activePage === 'theming' || activePage === 'design-principles') && (
-              <DesignTokensView
+            {activeId === 'design-principles' && (
+              <div className="space-y-8">
+                <div>
+                  <h1 className="text-[30px] font-semibold tracking-[-0.022em] text-[var(--foreground)]">
+                    设计原则
+                  </h1>
+                  <p className="mt-2 text-[16px] leading-relaxed text-[var(--muted)]">
+                    Merach Design System 核心设计价值观：灵活 · 降噪 · 统一。
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                  {[
+                    {
+                      title: '灵活 Flexible',
+                      desc: '通过原子化组合与插槽机制，适配官网、商城、移动端及营销活动等多端业务场景。',
+                    },
+                    {
+                      title: '降噪 Minimal',
+                      desc: '以克制的明度层次与极柔微阴影替代冗余装饰线，让用户注意力聚焦于核心信息与商品体验。',
+                    },
+                    {
+                      title: '统一 Consistent',
+                      desc: '基于统一的 Design Tokens、五层目录结构与 Figma 规范，确保跨团队设计与研发高度一致。',
+                    },
+                  ].map((p) => (
+                    <div key={p.title} className="hero-surface rounded-[16px] p-5">
+                      <div className="text-[15px] font-semibold text-[var(--foreground)]">
+                        {p.title}
+                      </div>
+                      <p className="mt-2 text-[13.5px] leading-relaxed text-[var(--muted)]">
+                        {p.desc}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                <DesignTokensView
+                  accent={accent}
+                  onSelectAccent={setAccent}
+                  dark={darkMode}
+                  onToggleDark={() => setDarkMode((d) => !d)}
+                  hideHeader
+                />
+              </div>
+            )}
+
+            {activeItem && activeItem.layer !== 'getting-started' && (
+              <CatalogItemDetail
+                item={activeItem}
+                onNavigate={navigateTo}
                 accent={accent}
                 onSelectAccent={setAccent}
                 dark={darkMode}
@@ -986,9 +979,9 @@ export function App() {
           </article>
         </main>
 
-        {/* Right Sticky TOC & Promo Column (228px matching HeroUI) */}
+        {/* Right Sticky TOC & Promo Column */}
         <aside className="sticky top-0 hidden h-screen w-[244px] shrink-0 px-4 pt-[76px] xl:block">
-          {activePage === 'intro' ? (
+          {activeId === 'intro' ? (
             <div>
               <div className="mb-3 text-[12.5px] font-medium text-[var(--muted)]">本页目录</div>
               <ul className="space-y-2.5 text-[12.5px] leading-[1.45]">
@@ -1014,58 +1007,49 @@ export function App() {
             </div>
           ) : (
             <div>
-              <div className="mb-3 text-[12.5px] font-medium text-[var(--muted)]">快速跳转</div>
+              <div className="mb-3 text-[12.5px] font-medium text-[var(--muted)]">原子设计层级</div>
               <ul className="space-y-2 text-[12.5px]">
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => navigateTo('intro', 'intro')}
-                    className="cursor-pointer text-[var(--muted-subtle)] hover:text-[var(--foreground)]"
-                  >
-                    返回介绍页
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => navigateTo('components', 'components')}
-                    className="cursor-pointer text-[var(--muted-subtle)] hover:text-[var(--foreground)]"
-                  >
-                    组件交互预览
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => navigateTo('colors', 'colors')}
-                    className="cursor-pointer text-[var(--muted-subtle)] hover:text-[var(--foreground)]"
-                  >
-                    设计变量与主题
-                  </button>
-                </li>
+                {[
+                  { label: '0. 组件总览 Catalog', id: 'components' },
+                  { label: '1. 原子层 Atoms (9)', id: 'atom-colors' },
+                  { label: '2. 分子层 Molecules (42)', id: 'mol-button' },
+                  { label: '3. 组织层 Organisms (22)', id: 'org-banner-fixed' },
+                  { label: '4. 模板层 Templates (3)', id: 'tpl-teaser' },
+                  { label: '5. 页面层 Pages (2)', id: 'page-campaign' },
+                ].map((link) => (
+                  <li key={link.id}>
+                    <button
+                      type="button"
+                      onClick={() => navigateTo(link.id)}
+                      className="cursor-pointer text-[var(--muted-subtle)] transition-colors hover:text-[var(--foreground)]"
+                    >
+                      {link.label}
+                    </button>
+                  </li>
+                ))}
               </ul>
             </div>
           )}
 
-          {/* Promo Card: 使用 HeroUI Pro 更快构建 */}
+          {/* Promo Card */}
           <div
             className="mt-7 rounded-[18px] p-5 transition-colors"
             style={{ backgroundColor: 'var(--promo-bg)' }}
           >
             <div className="text-[14px] font-semibold leading-[1.45] text-[var(--foreground)]">
-              使用 HeroUI
+              使用 Merach
               <br />
-              Pro 更快构建
+              Design System
             </div>
             <p className="mt-2 text-[12px] leading-relaxed text-[var(--muted)]">
-              组件、模板与 AI 工具
+              灵活 · 降噪 · 统一（78 项规范）
             </p>
             <button
               type="button"
-              onClick={() => navigateTo('components', 'components')}
+              onClick={() => navigateTo('components')}
               className="hero-surface hero-pressable mt-4 inline-flex cursor-pointer items-center gap-1 rounded-full px-3.5 py-1.5 text-[12px] font-medium text-[var(--foreground)]"
             >
-              <span>探索 Pro</span>
+              <span>浏览全部目录</span>
               <ArrowRight className="h-3 w-3" />
             </button>
           </div>
@@ -1078,7 +1062,6 @@ export function App() {
         onClose={() => setSearchOpen(false)}
         onNavigate={(id) => navigateTo(id)}
       />
-      <QrPreviewModal open={qrOpen} onClose={() => setQrOpen(false)} />
     </div>
   );
 }

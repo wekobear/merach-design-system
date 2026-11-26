@@ -7,6 +7,7 @@ interface DesignTokensViewProps {
   onSelectAccent: (key: AccentKey) => void;
   dark: boolean;
   onToggleDark: () => void;
+  hideHeader?: boolean;
 }
 
 export const DesignTokensView: React.FC<DesignTokensViewProps> = ({
@@ -14,6 +15,7 @@ export const DesignTokensView: React.FC<DesignTokensViewProps> = ({
   onSelectAccent,
   dark,
   onToggleDark,
+  hideHeader = false,
 }) => {
   const surfaceSwatches = [
     { name: '--background', label: 'Canvas 画布底色', hex: dark ? '#0A0A0C' : '#F6F6F6', cssVar: 'var(--background)' },
@@ -26,14 +28,16 @@ export const DesignTokensView: React.FC<DesignTokensViewProps> = ({
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-[30px] font-semibold tracking-[-0.022em] text-[var(--foreground)]">
-          颜色与视觉规范
-        </h1>
-        <p className="mt-2 text-[16px] leading-relaxed text-[var(--muted)]">
-          完整提取自 HeroUI v3 / Native 的语义化 Design Tokens，帮助你快速建立统一且可扩展的组件库设计语言。
-        </p>
-      </div>
+      {!hideHeader && (
+        <div>
+          <h1 className="text-[30px] font-semibold tracking-[-0.022em] text-[var(--foreground)]">
+            颜色与视觉规范
+          </h1>
+          <p className="mt-2 text-[16px] leading-relaxed text-[var(--muted)]">
+            Merach Design System 核心 Design Tokens，遵循「灵活 · 降噪 · 统一」的设计原则。
+          </p>
+        </div>
+      )}
 
       {/* Live Accent Switcher */}
       <section className="hero-surface rounded-[16px] p-6">

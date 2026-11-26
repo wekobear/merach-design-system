@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, Moon, Sun } from 'lucide-react';
-import { HeroMark, HeroWordmark } from './HeroLogo';
+import { HeroWordmark } from './HeroLogo';
 
 interface HeroShowcaseCardProps {
   onOpenComponents: () => void;
@@ -102,9 +102,12 @@ export const HeroShowcaseCard: React.FC<HeroShowcaseCardProps> = ({
 
             {/* In-phone App Header */}
             <div className="relative flex items-center justify-center px-3.5 pt-1.5 pb-3">
-              <div className="flex items-center gap-1">
-                <HeroMark className="h-3.5 w-3.5" />
-                <span className="text-[13px] font-bold tracking-[-0.03em]">hero</span>
+              <div className="flex items-center">
+                <img
+                  src={phoneDark ? '/assets/merach-wordmark-light.svg' : '/assets/merach-wordmark-dark.svg'}
+                  alt="MERACH"
+                  className="h-[11px] w-auto object-contain"
+                />
               </div>
               <button
                 type="button"
