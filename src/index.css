@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@source not "../README.md";
+@source not "../llms.txt";
+@source not "./components/merach-ui/manifest.json";
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
@@ -7,7 +10,7 @@
 }
 
 /* ==========================================================================
-   HeroUI v3 / Native Design Tokens (Replicated faithfully from heroui.com)
+   Documentation theme and Merach homepage design tokens
    ========================================================================== */
 
 :root {
@@ -17,8 +20,8 @@
   --surface-secondary: #efeff1;
   --surface-tertiary: #e9e9ec;
   --overlay: #ffffff;
-  --muted: #71717a;
-  --muted-subtle: #a1a1aa;
+  --muted: #65656e;
+  --muted-subtle: #8c8c96;
   --default: #ececee;
   --default-hover: #e3e3e6;
   --default-foreground: #18181b;
@@ -27,10 +30,32 @@
   --accent-foreground: #fcfcfc;
   --border: #e4e4e7;
   --separator: #e9e9ec;
-  --radius: 0.5rem;
-  --field-radius: 0.75rem;
+  --radius: 4px;
+  --field-radius: 4px;
   --surface-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.04), 0 1px 2px 0 rgba(0, 0, 0, 0.06), 0 0 1px 0 rgba(0, 0, 0, 0.06);
-  --overlay-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.06), 0 -6px 12px 0 rgba(0, 0, 0, 0.03), 0 14px 28px 0 rgba(0, 0, 0, 0.08);
+  --overlay-shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
+  /* Merach Homepage Official Design Constraints (DESIGN_SPEC_V1) */
+  --merach-white: #ffffff;
+  --merach-black: #000000;
+  --merach-studio-dark: #040507;
+  --merach-drawer-dark: #111111;
+  --merach-primary: #14c3ff;
+  --merach-primary-text: #0077a8;
+  --merach-error: #d32f2f;
+  --merach-gray-1: #f9f8f5;
+  --merach-gray-surface: #f6f6f6;
+  --merach-gray-3: #d9d9d6;
+  --merach-gray-5: #b1b3b3;
+  --merach-gray-6: #97999b;
+  --merach-gray-7: #5f646a;
+  --merach-radius-btn: 4px;
+  --merach-radius-card: 6px;
+  --merach-radius-modal: 16px;
+  --merach-radius-pill: 200px;
+  --merach-shadow-card-hover: 0 12px 28px rgba(0, 0, 0, 0.08);
+  --merach-shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.24);
+  --merach-transition-fast: 0.2s ease;
+  --merach-transition-med: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   --pill-bg: #ececee;
   --pill-hover: #e2e2e5;
   --hero-card-bg: #f8f8f9;
@@ -61,6 +86,15 @@
   --hero-card-bg: #111114;
   --hero-card-border: rgba(255, 255, 255, 0.08);
   --promo-bg: #16161a;
+  --merach-primary-text: #14c3ff;
+  --merach-gray-1: #161619;
+  --merach-gray-surface: #141417;
+  --merach-gray-3: rgba(255, 255, 255, 0.14);
+  --merach-gray-5: #71717a;
+  --merach-gray-6: #9898a1;
+  --merach-gray-7: #d4d4d8;
+  --merach-shadow-card-hover: 0 14px 32px rgba(0, 0, 0, 0.45);
+  --merach-shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.65);
 }
 
 /* Accent Theme Presets */
@@ -129,7 +163,7 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Custom ultra-clean HeroUI scrollbar */
+/* Documentation scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -154,7 +188,7 @@ body {
   height: 0;
 }
 
-/* Tactile HeroUI surface utility */
+/* Interactive surface utility */
 .hero-surface {
   background-color: var(--surface);
   box-shadow: var(--surface-shadow);
@@ -193,7 +227,7 @@ body {
   text-decoration-color: var(--foreground);
 }
 
-/* Subtle spring animation for HeroUI buttons and interactive controls */
+/* Press feedback for buttons and interactive controls */
 .hero-pressable {
   transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
 }
@@ -201,7 +235,7 @@ body {
   transform: scale(0.965);
 }
 
-/* Hero phone card mesh gradients matching HeroUI Native showcase */
+/* Showcase card mesh gradients */
 .phone-card-components {
   background:
     radial-gradient(110% 100% at 88% 36%, rgba(167, 198, 255, 0.72) 0%, rgba(196, 181, 253, 0.38) 38%, rgba(255, 255, 255, 0) 72%),
@@ -223,4 +257,50 @@ body {
   background:
     radial-gradient(100% 110% at 24% 35%, rgba(168, 85, 247, 0.38) 0%, rgba(139, 92, 246, 0.16) 48%, rgba(24, 24, 29, 0.95) 84%),
     #1a1820;
+}
+
+/* ==========================================================================
+   Merach UI motion — scale-spring overlay zoom, drawer slides, toast drop
+   ========================================================================== */
+.merach-zoom-in {
+  animation: merach-zoom-in 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes merach-zoom-in {
+  from { opacity: 0; transform: scale(0.94) translateY(6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.merach-zoom-out {
+  animation: merach-zoom-out 0.14s ease-in forwards;
+}
+@keyframes merach-zoom-out {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.96) translateY(4px); }
+}
+.merach-slide-left {
+  animation: merach-slide-left 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes merach-slide-left {
+  from { transform: translateX(28px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.merach-slide-right {
+  animation: merach-slide-right 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes merach-slide-right {
+  from { transform: translateX(-28px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.merach-slide-up {
+  animation: merach-slide-up 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes merach-slide-up {
+  from { transform: translateY(36px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.merach-slide-down {
+  animation: merach-slide-down 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes merach-slide-down {
+  from { transform: translateY(-16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
 }

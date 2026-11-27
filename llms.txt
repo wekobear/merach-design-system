@@ -1,0 +1,88 @@
+# Merach Design System
+
+> 面向 Merach 官网与商城的 React Web 组件库。组件的可用 API 以 TypeScript 接口和 manifest 为准。
+
+- [组件与类型注册表](src/components/merach-ui/manifest.json)
+- [组件公开入口](src/components/merach-ui/index.ts)
+- [颜色、圆角和阴影 token](src/index.css)
+- [运行说明](README.md)
+
+## 导入与用法
+
+```tsx
+import { Button, Card } from '@/components/merach-ui';
+import type { MerachButtonVariant, MerachCardSurface } from '@/components/merach-ui';
+```
+
+应用入口需加载 `src/index.css`。优先使用组件已有的变体、语义颜色和插槽。用 `className` 或 `style` 做场景布局时保留组件自带样式。Input 的 className 用于外层，style 用于原生输入框。Tabs 的扩展样式用于 tablist，Dialog 和 Drawer 用于面板。
+
+## 官网首页约束
+
+- 4px 用于默认按钮、输入框和标签。6px 用于 Card、ProductCard 和 Alert。Dialog 面板为 16px，顶部或底部 Drawer 的外露角为 16px。搜索、订阅的 pill 输入及 Toast 为 200px。
+- 主 CTA 用纯黑底白字，暗色主题反白。深色 Hero 使用 `white` 或 `outline-white`。卡片 hover 抬升 3px，浅色阴影为 `0 12px 28px rgba(0,0,0,0.08)`。Dialog 使用 `--merach-shadow-modal` 和 4px 遮罩模糊。
+- 浅色官网表面使用白 `#FFFFFF`、暖白 `#F9F8F5` 或中性灰 `#F6F6F6`，分割线使用 `--merach-gray-3`。深色移动菜单用 Drawer 的 `tone="dark"`（`#111111`）。使用 Inter 与现有系统字栈。
+- 移动端以 390px 设计基准、16px 页边距排版。为关键操作保留至少 44×44px 触控目标，保留可见的键盘聚焦态并提供可访问名称。
+
+## WCAG 文字配色
+
+- 星河蓝 `#14C3FF`（`--merach-primary`）为局部强调色，面积 ≤6%。实底搭配黑字 `#000000`，对比度 10.28:1（AAA）。
+- 浅色品牌文字用 `#0077A8`（`--merach-primary-text`，白底 5.00:1）；暗色主题该 token 为 `#14C3FF`。浅色辅助文字用 `#5F646A`（`--merach-gray-7`，白底 5.97:1）。`#97999B` 白底对比度为 2.86:1，避开正文或必要标签。
+- 促销、成功文字在浅色表面分别使用 `#B93812`、`#066A50`。错误实底 `#D32F2F` 搭配白字，对比度 4.98:1（AA）。
+- 对比度按实际背景测量，包括图片、半透明底和 hover。普通文本 AA ≥4.5:1、AAA ≥7:1，大字 AA ≥3:1、AAA ≥4.5:1。
+
+## 公开组件索引
+
+下面列出常用 props 与默认行为。完整枚举、嵌套类型、原生属性继承和可编译示例见 manifest。
+
+### 分子层 · 操作与表单
+
+- Button — `variant="primary"`, `size="md"`, `shape="default"`, `type="button"`。支持 `loading`, `block`, `icon`, `iconRight`。
+- Link — `variant="default"`, `external={false}`。默认变体有常驻下划线，brand/quiet 在 hover 或 focus 时显示。导航用 `href`。
+- Input — `size="md"`, `shape="default"`, `status="default"`, `defaultValue=""`。支持 `label`, `helperText`, `clearable`, `prefix`, `suffix`。onChange 接收字符串。
+- InputNumber — `min={0}`, `max={9999}`, `step={1}`, `defaultValue={0}`, `size="md"`。digits 随步长和边界推导，可设 `unit`。
+- Checkbox — 独立使用时 `defaultChecked={false}`, `indeterminate={false}`。放入 CheckboxGroup 后由组管理选中状态。
+- CheckboxGroup — `defaultValue={[]}`, `direction="vertical"`。子项用唯一的 string/number value，可用 `max` 限制选择数。
+- Radio — 必须置于 RadioGroup 中，传入与组值对应的 `value`。
+- RadioGroup — `direction="horizontal"`, `variant="dot"`，初始未选中，可用 `defaultValue` 或 `value` 指定选项。
+- Switch — `defaultChecked={false}`, `size="md"`, `loading={false}`。传入 `label` 或 `ariaLabel`。
+- Rate — `count={5}`, `defaultValue={0}`, `size="md"`, `allowHalf={false}`。设置 `readOnly` 显示静态评分。
+- Slider — `min={0}`, `max={100}`, `step={1}`, 初值默认取 min。用 `marks`, `showValue`, `unit` 增加刻度和读数。
+
+### 分子层 · 数据展示
+
+- Avatar — `size={36}`, `shape="circle"`。图片缺失或加载失败时从 `name` 取前两个字符。
+- Badge — `intent="danger"`, `dot={false}`, `max={99}`。传 `value` 显示徽标，可放在触发项上。
+- Tag — `variant="soft"`, `intent="default"`, `size="md"`, `shape="default"`, `closeable={false}`。
+- Progress — 必填 `percent`（0–100），`showText={false}`, `strokeHeight={8}`，填充默认为星河蓝。
+- Price — 必填 `price`，`symbol="¥"`, `digits={2}`, `thousands={true}`, `size="md"`, `tone="default"`。可传 `originalPrice` 和 `tag`。
+
+### 分子层 · 局部导航
+
+- Tabs — 必填 `items`，`variant="line"`，默认选中首个可用项。每项的 `content` 对应选项卡面板。
+- Breadcrumb — 必填有序 `items`，默认用右向箭头做分隔，最后一项为当前页。
+- Steps — 必填 `items` 与从 0 开始的 `current`，`direction="horizontal"`。
+- Pagination — 必填 `total`，`pageSize={10}`, `defaultCurrent={1}`, `showTotal={false}`。
+
+### 分子层 · 反馈与浮层
+
+- Dialog — 必填 `open` 和 `onClose`，`confirmText="确定"`, `cancelText="取消"`, `showCancel={true}`。未传 onConfirm 时确认调用 onClose。
+- Drawer — 必填 `open` 和 `onClose`，`side="right"`, `tone="surface"`, `size={340}`, `closeable={true}`。size 为左右宽度或上下高度。
+- Alert — `intent="info"`, `closeable={false}`。传入 `title`, `description` 或正文内容。
+- Toast — 必填 `open`, `onClose`, `title`，`intent="success"`, `duration={3000}`，0 关闭计时。onClose 中把 open 设为 false。
+- Tooltip — 必填 `content` 和触发项 `children`，`placement="top"`，默认跟随悬停或聚焦。
+- Skeleton — `loading={true}`, `rows={3}`, `title={true}`, `avatar={false}`, `animated={true}`。loading 为 false 时显示 children。
+- Empty — `status="default"`。可设 `title`, `description`, `image`, `action`。
+
+### 组织层 · 内容与商品
+
+- Card — `surface="white"`, `padded={true}`, `hoverable={false}`。支持 `title`, `subtitle`, `extra`, `footer` 和正文。
+- Collapse — 必填 `items`，`accordion={false}`, `defaultActiveKeys={[]}`。也支持受控 `activeKeys`。
+- ProductCard — 必填 `title` 与数值 `price`，`symbol="¥"`, `metrics={[]}`。传入 `onBuy` 或 `onDetail` 时显示对应操作，文案默认「加入购物车」和「查看详情」。
+
+## 常用组合
+
+- 搜索与订阅用 Input 的 `shape="pill"`，配可见 label。搜索结果为空时用 Empty 的 `status="search"`，把清除筛选的 Button 传给 action。
+- 受控表单传当前值及 onChange，例如 Input 用 `value`，Switch 用 `checked`。非受控初值用 `defaultValue` 或 `defaultChecked`。
+- 商品列表用 ProductCard 的 image、badge、metrics 与操作插槽。需要自由布局时用 Card 组合 Price、Tag、Rate、Button。
+- 确认操作用 Dialog，移动端筛选或菜单用 Drawer，短暂的操作完成反馈用 Toast。保持浮层 open 与关闭回调由页面状态控制。
+- 异步加载可以用 `<Skeleton loading={loading}><Card title="训练计划" /></Skeleton>`，再按结果状态显示内容或 Empty。

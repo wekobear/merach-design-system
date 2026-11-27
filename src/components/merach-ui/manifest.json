@@ -1,0 +1,1198 @@
+{
+  "schemaVersion": 1,
+  "importPath": "@/components/merach-ui",
+  "stylesheet": "src/index.css",
+  "propConventions": {
+    "default": "null means the component has no explicit fixed default. See defaultExpression for context-dependent fallback behavior.",
+    "nativeAttributes": "React attribute type inherited by the public props interface. Native props beyond those listed under props are available through that type.",
+    "example": "Import the listed components from importPath. In a React function component, apply setup before returning tsx."
+  },
+  "constraints": {
+    "radiusPx": {
+      "buttonInputTag": 4,
+      "cardAlert": 6,
+      "dialog": 16,
+      "pillInputTagButtonToast": 200
+    },
+    "colors": {
+      "starRiverBlue": "#14C3FF",
+      "maxAccentPercentage": 6,
+      "lightBrandText": "#0077A8",
+      "lightSecondaryText": "#5F646A",
+      "promoText": "#B93812",
+      "successText": "#066A50",
+      "dangerFill": "#D32F2F"
+    },
+    "textContrast": {
+      "normalAA": 4.5,
+      "normalAAA": 7,
+      "largeAA": 3,
+      "largeAAA": 4.5,
+      "pairs": [
+        {
+          "foreground": "#000000",
+          "background": "#14C3FF",
+          "ratio": 10.28,
+          "level": "AAA"
+        },
+        {
+          "foreground": "#FFFFFF",
+          "background": "#D32F2F",
+          "ratio": 4.98,
+          "level": "AA"
+        },
+        {
+          "foreground": "#0077A8",
+          "background": "#FFFFFF",
+          "ratio": 5.0,
+          "level": "AA"
+        },
+        {
+          "foreground": "#5F646A",
+          "background": "#FFFFFF",
+          "ratio": 5.97,
+          "level": "AA"
+        }
+      ]
+    }
+  },
+  "types": {
+    "MerachSize": {
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    "MerachIntent": {
+      "values": [
+        "default",
+        "brand",
+        "success",
+        "warning",
+        "danger",
+        "info"
+      ]
+    },
+    "MerachStepsDirection": {
+      "values": [
+        "horizontal",
+        "vertical"
+      ]
+    },
+    "MerachLinkVariant": {
+      "values": [
+        "default",
+        "brand",
+        "quiet"
+      ]
+    },
+    "MerachTabsVariant": {
+      "values": [
+        "line",
+        "pill"
+      ]
+    },
+    "MerachCardSurface": {
+      "values": [
+        "white",
+        "warm",
+        "neutral"
+      ]
+    },
+    "MerachRadioVariant": {
+      "values": [
+        "dot",
+        "pill"
+      ]
+    },
+    "MerachRadioGroupDirection": {
+      "values": [
+        "horizontal",
+        "vertical"
+      ]
+    },
+    "MerachDrawerSide": {
+      "values": [
+        "right",
+        "left",
+        "bottom",
+        "top"
+      ]
+    },
+    "MerachDrawerTone": {
+      "values": [
+        "surface",
+        "dark"
+      ]
+    },
+    "MerachEmptyStatus": {
+      "values": [
+        "default",
+        "search",
+        "network",
+        "error"
+      ]
+    },
+    "MerachTooltipPlacement": {
+      "values": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ]
+    },
+    "MerachAlertIntent": {
+      "values": [
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ]
+    },
+    "MerachToastIntent": {
+      "values": [
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ]
+    },
+    "MerachProductBadgeIntent": {
+      "values": [
+        "brand",
+        "success",
+        "warning",
+        "danger"
+      ]
+    },
+    "MerachTagVariant": {
+      "values": [
+        "solid",
+        "soft",
+        "outline"
+      ]
+    },
+    "MerachTagSize": {
+      "values": [
+        "sm",
+        "md"
+      ]
+    },
+    "MerachTagShape": {
+      "values": [
+        "default",
+        "pill"
+      ]
+    },
+    "MerachSwitchSize": {
+      "values": [
+        "sm",
+        "md"
+      ]
+    },
+    "MerachRateSize": {
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    "MerachAvatarShape": {
+      "values": [
+        "circle",
+        "square"
+      ]
+    },
+    "MerachPriceSize": {
+      "values": [
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ]
+    },
+    "MerachPriceTone": {
+      "values": [
+        "default",
+        "brand",
+        "promo"
+      ]
+    },
+    "MerachBadgeIntent": {
+      "values": [
+        "default",
+        "brand",
+        "success",
+        "warning",
+        "danger",
+        "info"
+      ]
+    },
+    "MerachButtonVariant": {
+      "values": [
+        "primary",
+        "brand",
+        "white",
+        "outline-white",
+        "secondary",
+        "soft",
+        "outline",
+        "ghost",
+        "danger"
+      ]
+    },
+    "MerachButtonShape": {
+      "values": [
+        "default",
+        "pill",
+        "rounded"
+      ]
+    },
+    "MerachButtonType": {
+      "values": [
+        "button",
+        "submit",
+        "reset"
+      ]
+    },
+    "MerachCheckboxGroupDirection": {
+      "values": [
+        "horizontal",
+        "vertical"
+      ]
+    },
+    "MerachInputShape": {
+      "values": [
+        "default",
+        "pill"
+      ]
+    },
+    "MerachInputStatus": {
+      "values": [
+        "default",
+        "error",
+        "success"
+      ]
+    },
+    "MerachTabItem": {
+      "props": {
+        "key": {"type": "string", "required": true, "default": null, "description": "Unique tab key."},
+        "label": {"type": "React.ReactNode", "required": true, "default": null, "description": "Visible tab label."},
+        "disabled": {"type": "boolean", "required": false, "default": null, "description": "Exclude the tab from selection and keyboard navigation."},
+        "count": {"type": "number", "required": false, "default": null, "description": "Optional numeric suffix."},
+        "content": {"type": "React.ReactNode", "required": false, "default": null, "description": "Content in the associated tab panel."}
+      }
+    },
+    "MerachBreadcrumbItem": {
+      "props": {
+        "label": {"type": "ReactNode", "required": true, "default": null, "description": "Visible breadcrumb text."},
+        "href": {"type": "string", "required": false, "default": null, "description": "Link target for a non-final item."},
+        "onClick": {"type": "() => void", "required": false, "default": null, "description": "Optional navigation handler for a non-final item."}
+      }
+    },
+    "MerachStepItem": {
+      "props": {
+        "title": {"type": "string", "required": true, "default": null, "description": "Visible step name."},
+        "description": {"type": "string", "required": false, "default": null, "description": "Optional supporting text."},
+        "disabled": {"type": "boolean", "required": false, "default": null, "description": "Show this step as pending and disabled."}
+      }
+    },
+    "MerachCollapseItem": {
+      "props": {
+        "key": {"type": "string", "required": true, "default": null, "description": "Unique panel key."},
+        "title": {"type": "React.ReactNode", "required": true, "default": null, "description": "Visible heading."},
+        "content": {"type": "React.ReactNode", "required": true, "default": null, "description": "Body shown when expanded."},
+        "disabled": {"type": "boolean", "required": false, "default": null, "description": "Disable the panel toggle."},
+        "extra": {"type": "React.ReactNode", "required": false, "default": null, "description": "Optional accessory beside the header button."}
+      }
+    },
+    "MerachProductBadge": {
+      "props": {
+        "label": {"type": "string", "required": true, "default": null, "description": "Visible badge label."},
+        "intent": {"type": "MerachProductBadgeIntent", "required": false, "default": "brand", "description": "Semantic color pairing for the solid badge."}
+      }
+    },
+    "MerachProductMetric": {
+      "props": {
+        "label": {"type": "string", "required": true, "default": null, "description": "Metric name."},
+        "value": {"type": "string", "required": true, "default": null, "description": "Short display value with an optional unit."},
+        "percent": {"type": "number", "required": false, "default": null, "description": "Optional progress bar percentage, clamped to 0–100."},
+        "color": {"type": "string", "required": false, "default": null, "defaultExpression": "MERACH.starRiver when percent is supplied", "description": "CSS fill color for the optional bar."}
+      }
+    }
+  },
+  "components": [
+    {
+      "name": "Button",
+      "category": "actions",
+      "layer": "molecules",
+      "file": "src/components/merach-ui/Button.tsx",
+      "propsType": "MerachButtonProps",
+      "nativeAttributes": "Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'className'>",
+      "props": {
+        "variant": {"type": "MerachButtonVariant", "required": false, "default": "primary", "description": "Visual action hierarchy and surface pairing."},
+        "size": {"type": "MerachSize", "required": false, "default": "md", "description": "Button height, padding and icon scale."},
+        "shape": {"type": "MerachButtonShape", "required": false, "default": "default", "description": "4px default and legacy rounded option, or 200px pill."},
+        "type": {"type": "MerachButtonType", "required": false, "default": "button", "description": "Native button type."},
+        "loading": {"type": "boolean", "required": false, "default": false, "description": "Shows a spinner and disables activation."},
+        "disabled": {"type": "boolean", "required": false, "default": false, "description": "Disables activation."},
+        "block": {"type": "boolean", "required": false, "default": false, "description": "Stretches to the container width."},
+        "icon": {"type": "ReactNode", "required": false, "default": null, "description": "Leading decorative icon, replaced by the loading spinner."},
+        "iconRight": {"type": "ReactNode", "required": false, "default": null, "description": "Trailing decorative icon, hidden while loading."},
+        "children": {"type": "ReactNode", "required": false, "default": null, "description": "Button label or visual content. Name icon-only buttons with aria-label."},
+        "className": {"type": "string", "required": false, "default": null, "description": "Extra classes for the component’s styled element."},
+        "style": {"type": "CSSProperties", "required": false, "default": null, "description": "Inline styles for the same element."}
+      },
+      "constraints": [
+        "4px default and rounded; 200px pill",
+        "Brand fill #14C3FF with black text; danger fill #D32F2F with white text",
+        "Use white and outline-white on dark hero media"
+      ],
+      "example": {
+        "imports": [
+          "Button"
+        ],
+        "tsx": "<Button variant=\"primary\">查看详情</Button>"
+      }
+    },
+    {
+      "name": "Link",
+      "category": "actions",
+      "layer": "molecules",
+      "file": "src/components/merach-ui/Link.tsx",
+      "propsType": "MerachLinkProps",
+      "nativeAttributes": "Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'className'>",
+      "props": {
+        "variant": {"type": "MerachLinkVariant", "required": false, "default": "default", "description": "Default text, brand text, or quiet secondary text."},
+        "underline": {"type": "boolean", "required": false, "default": null, "defaultExpression": "true for the default variant, otherwise false", "description": "Keep the underline visible, or reveal it on hover and focus."},
+        "external": {"type": "boolean", "required": false, "default": false, "description": "Use an external-link icon, open in a new tab and append noopener noreferrer."},
+        "children": {"type": "ReactNode", "required": false, "default": null, "description": "Visible link label or content."},
+        "className": {"type": "string", "required": false, "default": null, "description": "Extra classes for the component’s styled element."},
+        "style": {"type": "CSSProperties", "required": false, "default": null, "description": "Inline styles for the same element."}
+      },
+      "constraints": [
+        "Brand foreground #0077A8 on light surfaces and #14C3FF in dark mode"
+      ],
+      "example": {
+        "imports": [
+          "Link"
+        ],
+        "tsx": "<Link href=\"/support\" variant=\"brand\">查看支持</Link>"
+      }
+    },
+    {
+      "name": "Input",
+      "category": "forms",
+      "layer": "molecules",
+      "file": "src/components/merach-ui/Input.tsx",
+      "propsType": "MerachInputProps",
+      "nativeAttributes": "Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'prefix' | 'onChange'>",
+      "props": {
+        "value": {"type": "string", "required": false, "default": null, "description": "Controlled text value."},
+        "defaultValue": {"type": "string", "required": false, "default": "", "description": "Initial uncontrolled text value."},
+        "onChange": {"type": "(value: string) => void", "required": false, "default": null, "description": "Receives the new text, including an empty string when cleared."},
+        "size": {"type": "MerachSize", "required": false, "default": "md", "description": "Field height and text size."},
+        "shape": {"type": "MerachInputShape", "required": false, "default": "default", "description": "4px default field or 200px warm-surface pill."},
+        "clearable": {"type": "boolean", "required": false, "default": false, "description": "Show a clear control when the value can be edited and is nonempty."},
+        "maxLength": {"type": "number", "required": false, "default": null, "description": "Native character limit."},
+        "showCount": {"type": "boolean", "required": false, "default": false, "description": "Display the character count when maxLength is set."},
+        "label": {"type": "string", "required": false, "default": null, "description": "Visible label associated with the native input."},
+        "prefix": {"type": "ReactNode", "required": false, "default": null, "description": "Decorative leading content."},
+        "suffix": {"type": "ReactNode", "required": false, "default": null, "description": "Decorative trailing content."},
+        "status": {"type": "MerachInputStatus", "required": false, "default": "default", "description": "Border and helper text state. Error also sets aria-invalid by default."},
+        "helperText": {"type": "string", "required": false, "default": null, "description": "Supplementary text associated with the input."},
+        "disabled": {"type": "boolean", "required": false, "default": false, "description": "Disables the native input."},
+        "readOnly": {"type": "boolean", "required": false, "default": false, "description": "Prevents editing while allowing text selection."},
+        "className": {"type": "string", "required": false, "default": null, "description": "Extra classes for the field wrapper."},
+        "style": {"type": "InputHTMLAttributes<HTMLInputElement>['style']", "required": false, "default": null, "description": "Native inline styles for the input element."}
+      },
+      "constraints": [
+        "4px default or 200px pill",
+        "Supports native input attributes except size, prefix and onChange, which use the Merach API",
+        "For type=\"file\", read files through a native form or event; onChange returns a string"
+      ],
+      "example": {
+        "imports": [
+          "Input"
+        ],
+        "tsx": "<Input label=\"电子邮箱\" type=\"email\" shape=\"pill\" clearable />"
+      }
+    },
+    {
+      "name": "InputNumber",
+      "category": "forms",
+      "layer": "molecules",
+      "file": "src/components/merach-ui/InputNumber.tsx",
+      "propsType": "MerachInputNumberProps",
+      "props": {
+        "value": {"type": "number", "required": false, "default": null, "description": "Controlled numeric value, normalized to the configured range."},
+        "defaultValue": {"type": "number", "required": false, "default": 0, "description": "Initial uncontrolled number, normalized to the configured range."},
+        "onChange": {"type": "(value: number) => void", "required": false, "default": null, "description": "Receives a committed numeric value."},
+        "min": {"type": "number", "required": false, "default": 0, "description": "Lower numeric bound."},
+        "max": {"type": "number", "required": false, "default": 9999, "description": "Upper numeric bound."},
+        "step": {"type": "number", "required": false, "default": 1, "description": "Increment for buttons and arrow keys."},
+        "digits": {"type": "number", "required": false, "default": null, "defaultExpression": "maximum decimal precision of step, min and max", "description": "Fixed decimal precision for stepping and formatting."},
+        "size": {"type": "MerachSize", "required": false, "default": "md", "description": "Height and text size of the stepper."},
+        "disabled": {"type": "boolean", "required": false, "default": false, "description": "Disables the input and step buttons."},
+        "readOnly": {"type": "boolean", "required": false, "default": false, "description": "Keeps the value readable and disables editing or stepping."},
+        "unit": {"type": "string", "required": false, "default": null, "description": "Decorative unit beside the number."},
+        "id": {"type": "string", "required": false, "default": null, "description": "Native input ID for a corresponding HTML label."},
+        "ariaLabel": {"type": "string", "required": false, "default": null, "defaultExpression": "数值 when id is omitted", "description": "Accessible name for the native input."},
+        "className": {"type": "string", "required": false, "default": null, "description": "Extra classes for the component’s styled element."},
+        "style": {"type": "CSSProperties", "required": false, "default": null, "description": "Inline styles for the same element."}
+      },
+      "constraints": [
+        "4px field radius",
+        "Use finite bounds and a positive step; digit precision is limited to 0–100"
+      ],
+      "example": {
+        "imports": [
+          "InputNumber"
+        ],
+        "tsx": "<InputNumber ariaLabel=\"阻力\" min={1} max={32} defaultValue={8} unit=\"档\" />"
+      }
+    },
+    {
+      "name": "Checkbox",
+      "category": "forms",
+      "layer": "molecules",
+      "file": "src/components/merach-ui/Checkbox.tsx",
+      "propsType": "MerachCheckboxProps",
+      "props": {
+        "value": {"type": "string | number", "required": false, "default": null, "description": "Option key inside CheckboxGroup. The group disables an option that omits its key."},
+        "checked": {"type": "boolean", "required": false, "default": null, "description": "Controlled standalone checked state."},
+        "defaultChecked": {"type": "boolean", "required": false, "default": false, "description": "Initial standalone checked state."},
+        "onChange": {"type": "(checked: boolean) => void", "required": false, "default": null, "description": "Receives standalone checked state. Use the group onChange for grouped options."},
+        "indeterminate": {"type": "boolean", "required": false, "default": false, "description": "Display a mixed state and set the native indeterminate property."},
+        "ariaLabel": {"type": "string", "required": false, "default": null, "description": "Accessible name when a visible label is unavailable."},
+        "disabled": {"type": "boolean", "required": false, "default": false, "description": "Disables the option."},
+        "children": {"type": "ReactNode", "required": false, "default": null, "description": "Visible checkbox label."},
+        "className": {"type": "string", "required": false, "default": null, "description": "Extra classes for the component’s styled element."},
+        "style": {"type": "CSSProperties", "required": false, "default": null, "description": "Inline styles for the same element."}
+      },
+      "constraints": [
+        "4px selection box",
+        "Group value governs grouped options"
+      ],
+      "example": {
+        "imports": [
+          "Checkbox"
+        ],
+        "tsx": "<Checkbox defaultChecked>接收产品更新</Checkbox>"
+      }
+    },
+    {
+      "name": "CheckboxGroup",
+      "category": "forms",
+      "layer": "molecules",
+      "file": "src/components/merach-ui/Checkbox.tsx",
+      "propsType": "MerachCheckboxGroupProps",
+      "props": {
+        "value": {"type": "Array<string | number>", "required": false, "default": null, "description": "Controlled array of selected option keys."},
+        "defaultValue": {"type": "Array<string | number>", "required": false, "default": [], "description": "Initial uncontrolled selection."},
+        "onChange": {"type": "(value: Array<string | number>) => void", "required": false, "default": null, "description": "Receives the selected option keys."},
+        "max": {"type": "number", "required": false, "default": null, "description": "Maximum selected keys. After reaching it, only selected options can be toggled."},
+        "direction": {"type": "MerachCheckboxGroupDirection", "required": false, "default": "vertical", "description": "Vertical stack or horizontal wrap."},
+        "disabled": {"type": "boolean", "required": false, "default": false, "description": "Disables every option."},
+        "children": {"type": "ReactNode", "required": true, "default": null, "description": "Checkbox children with distinct value keys."},
+        "ariaLabel": {"type": "string", "required": false, "default": null, "description": "Accessible name for the group."},
+        "className": {"type": "string", "required": false, "default": null, "description": "Extra classes for the component’s styled element."},
+        "style": {"type": "CSSProperties", "required": false, "default": null, "description": "Inline styles for the same element."}
+      },
+      "constraints": [
+        "Use Checkbox children with unique string or number values"
+      ],
+      "example": {
+        "imports": [
+          "CheckboxGroup",
+          "Checkbox"
+        ],
+        "tsx": "<CheckboxGroup ariaLabel=\"产品类型\" defaultValue={[\"bike\"]}><Checkbox value=\"bike\">健身车</Checkbox></CheckboxGroup>"
+      }
+    },
+    {
+      "name": "Radio",
+      "category": "forms",
+      "layer": "molecules",
+      "file": "src/components/merach-ui/Radio.tsx",
+      "propsType": "MerachRadioProps",
+      "props": {
+        "value": {"type": "unknown", "required": true, "default": null, "description": "Option value compared to the group value with Object.is. Undefined disables the option."},
+        "children": {"type": "ReactNode", "required": false, "default": null, "description": "Visible option label."},
+        "ariaLabel": {"type": "string", "required": false, "default": null, "description": "Accessible name when a visible label is unavailable."},
+        "disabled": {"type": "boolean", "required": false, "default": null, "description": "Disables the option."},
+        "className": {"type": "string", "required": false, "default": null, "description": "Extra classes for the component’s styled element."},
+        "style": {"type": "CSSProperties", "required": false, "default": null, "description": "Inline styles for the same element."}
+      },
+      "constraints": [
+        "Requires RadioGroup"
+      ],
+      "example": {
+        "imports": [
+          "RadioGroup",
+          "Radio"
+        ],
+        "tsx": "<RadioGroup ariaLabel=\"颜色\" defaultValue=\"black\"><Radio value=\"black\">黑色</Radio></RadioGroup>"
+      }
+    },
+    {
+      "name": "RadioGroup",
+      "category": "forms",
+      "layer": "molecules",
+      "file": "src/components/merach-ui/Radio.tsx",
+      "propsType": "MerachRadioGroupProps",
+      "typeParameters": "T = unknown",
+      "props": {
+        "value": {"type": "T", "required": false, "default": null, "description": "Controlled selected option value."},
+        "defaultValue": {"type": "T", "required": false, "default": null, "description": "Initial uncontrolled option value."},
+        "onChange": {"type": "(value: T) => void", "required": false, "default": null, "description": "Receives the selected option value."},
+        "direction": {"type": "MerachRadioGroupDirection", "required": false, "default": "horizontal", "description": "Horizontal wrap or vertical stack."},
+        "variant": {"type": "MerachRadioVariant", "required": false, "default": "dot", "description": "Native dot presentation or segmented pill presentation."},
+        "disabled": {"type": "boolean", "required": false, "default": false, "description": "Disables every option."},
+        "children": {"type": "ReactNode", "required": true, "default": null, "description": "Radio options with distinct values compatible with T."},
+        "ariaLabel": {"type": "string", "required": false, "default": null, "description": "Accessible name for the group."},
+        "className": {"type": "string", "required": false, "default": null, "description": "Extra classes for the component’s styled element."},
+        "style": {"type": "CSSProperties", "required": false, "default": null, "description": "Inline styles for the same element."}
+      },
+      "constraints": [
+        "Use matching option values, with stable references for object values"
+      ],
+      "example": {
+        "imports": [
+          "RadioGroup",
+          "Radio"
+        ],
+        "tsx": "<RadioGroup ariaLabel=\"颜色\" defaultValue=\"black\"><Radio value=\"black\">黑色</Radio></RadioGroup>"
+      }
+    },
+    {
+      "name": "Switch",
+      "category": "forms",
+      "layer": "molecules",
+      "file": "src/components/merach-ui/Switch.tsx",
+      "propsType": "MerachSwitchProps",
+      "props": {
+        "checked": {"type": "boolean", "required": false, "default": null, "description": "Controlled on/off state."},
+        "defaultChecked": {"type": "boolean", "required": false, "default": false, "description": "Initial uncontrolled on/off state."},
+        "onChange": {"type": "(checked: boolean) => void", "required": false, "default": null, "description": "Receives the new checked state."},
+        "loading": {"type": "boolean", "required": false, "default": false, "description": "Shows a thumb spinner and blocks activation."},
+        "disabled": {"type": "boolean", "required": false, "default": false, "description": "Disables activation."},
+        "size": {"type": "MerachSwitchSize", "required": false, "default": "md", "description": "Track and thumb scale."},
+        "label": {"type": "ReactNode", "required": false, "default": null, "description": "Visible label beside the switch."},
+        "ariaLabel": {"type": "string", "required": false, "default": null, "defaultExpression": "visible label, falling back to 开关", "description": "Accessible name. Overrides the visible label for assistive technology if supplied."},
+        "description": {"type": "ReactNode", "required": false, "default": null, "description": "Visible and programmatically associated supporting copy."},
+        "id": {"type": "string", "required": false, "default": null, "description": "ID for the switch button."},
+        "className": {"type": "string", "required": false, "default": null, "description": "Extra classes for the switch button."},
+        "style": {"type": "CSSProperties", "required": false, "default": null, "description": "Inline styles for the switch button."}
+      },
+      "constraints": [
+        "Provide label or ariaLabel for the action"
+      ],
+      "example": {
+        "imports": [
+          "Switch"
+        ],
+        "tsx": "<Switch label=\"产品更新\" defaultChecked />"
+      }
+    },
+    {
+      "name": "Rate",
+      "category": "forms",
+      "layer": "molecules",
+      "file": "src/components/merach-ui/Rate.tsx",
+      "propsType": "MerachRateProps",
+      "props": {
+        "value": {"type": "number", "required": false, "default": null, "description": "Controlled rating."},
+        "defaultValue": {"type": "number", "required": false, "default": 0, "description": "Initial uncontrolled rating."},
+        "onChange": {"type": "(value: number) => void", "required": false, "default": null, "description": "Receives the new rating."},
+        "count": {"type": "number", "required": false, "default": 5, "description": "Number of stars, clamped to 1–100."},
+        "allowHalf": {"type": "boolean", "required": false, "default": false, "description": "Allow half-star values."},
+        "readOnly": {"type": "boolean", "required": false, "default": false, "description": "Show a static rating with an accessible value."},
+        "disabled": {"type": "boolean", "required": false, "default": false, "description": "Disables changing the rating."},
+        "size": {"type": "MerachRateSize", "required": false, "default": "md", "description": "Star and gap scale."},
+        "ariaLabel": {"type": "string", "required": false, "default": null, "defaultExpression": "评分", "description": "Accessible label for the rating control."},
+        "className": {"type": "string", "required": false, "default": null, "description": "Extra classes for the component’s styled element."},
+        "style": {"type": "CSSProperties", "required": false, "default": null, "description": "Inline styles for the same element."}
+      },
+      "constraints": [
+        "Count is limited to 1–100; rating is clamped to 0–count"
+      ],
+      "example": {
+        "imports": [
+          "Rate"
+        ],
+        "tsx": "<Rate value={4.5} allowHalf readOnly ariaLabel=\"用户评分\" />"
+      }
+    },
+    {
+      "name": "Slider",
+      "category": "forms",
+      "layer": "molecules",
+      "file": "src/components/merach-ui/Slider.tsx",
+      "propsType": "MerachSliderProps",
+      "props": {
+        "value": {"type": "number", "required": false, "default": null, "description": "Controlled number within the configured bounds."},
+        "defaultValue": {"type": "number", "required": false, "default": null, "defaultExpression": "min", "description": "Initial uncontrolled value."},
+        "onChange": {"type": "(value: number) => void", "required": false, "default": null, "description": "Receives the new number."},
+        "min": {"type": "number", "required": false, "default": 0, "description": "Lower bound."},
+        "max": {"type": "number", "required": false, "default": 100, "description": "Upper bound."},
+        "step": {"type": "number", "required": false, "default": 1, "description": "Increment for pointer and keyboard changes."},
+        "showValue": {"type": "boolean", "required": false, "default": false, "description": "Show the current value next to the track."},
+        "unit": {"type": "string", "required": false, "default": null, "description": "Suffix for the value and accessible readout."},
+        "marks": {"type": "number[] | Record<number, string>", "required": false, "default": null, "description": "Tick values or a map from values to visible labels."},
+        "color": {"type": "string", "required": false, "default": null, "defaultExpression": "MERACH.starRiver", "description": "CSS color of the filled track."},
+        "disabled": {"type": "boolean", "required": false, "default": false, "description": "Disables interaction."},
+        "ariaLabel": {"type": "string", "required": false, "default": null, "defaultExpression": "数值", "description": "Accessible name for the slider."},
+        "className": {"type": "string", "required": false, "default": null, "description": "Extra classes for the component’s styled element."},
+        "style": {"type": "CSSProperties", "required": false, "default": null, "description": "Inline styles for the same element."}
+      },
+      "constraints": [
+        "Use finite bounds and a positive step"
+      ],
+      "example": {
+        "imports": [
+          "Slider"
+        ],
+        "tsx": "<Slider ariaLabel=\"阻力\" min={1} max={32} defaultValue={8} showValue unit=\"档\" />"
+      }
+    },
+    {
+      "name": "Avatar",
+      "category": "data-display",
+      "layer": "molecules",
+      "file": "src/components/merach-ui/Avatar.tsx",
+      "propsType": "MerachAvatarProps",
+      "props": {
+        "src": {"type": "string", "required": false, "default": null, "description": "Image URL. Falls back to initials on error."},
+        "alt": {"type": "string", "required": false, "default": null, "defaultExpression": "name", "description": "Accessible name. Uses name when omitted. Pass an empty string for a decorative avatar."},
+        "name": {"type": "string", "required": false, "default": "", "description": "Text used to derive up to two uppercase fallback characters."},
+        "size": {"type": "number", "required": false, "default": 36, "description": "Size in pixels."},
+        "shape": {"type": "MerachAvatarShape", "required": false, "default": "circle", "description": "Circular or rounded square frame."},
+        "className": {"type": "string", "required": false, "default": null, "description": "Extra classes for the component’s styled element."},
+        "style": {"type": "CSSProperties", "required": false, "default": null, "description": "Inline styles for the same element."}
+      },
+      "constraints": [
+        "Circular default; square uses 10px radius"
+      ],
+      "example": {
+        "imports": [
+          "Avatar"
+        ],
+        "tsx": "<Avatar name=\"Merach\" size={36} />"
+      }
+    },
+    {
+      "name": "Badge",
+      "category": "data-display",
+      "layer": "molecules",
+      "file": "src/components/merach-ui/Badge.tsx",
+      "propsType": "MerachBadgeProps",
+      "props": {
+        "value": {"type": "number | string", "required": false, "default": null, "description": "Numeric count or label. Missing or empty value hides the badge unless dot is true."},
+        "max": {"type": "number", "required": false, "default": 99, "description": "Numeric count above which the badge renders the cap followed by a plus sign."},
+        "dot": {"type": "boolean", "required": false, "default": false, "description": "Show a status dot instead of a count."},
+        "intent": {"type": "MerachBadgeIntent", "required": false, "default": "danger", "description": "Semantic foreground and background pairing."},
+        "children": {"type": "ReactNode", "required": false, "default": null, "description": "Optional anchor content. Omit it for a standalone badge."},
+        "className": {"type": "string", "required": false, "default": null, "description": "Extra classes for the dot or count bubble."},
+        "style": {"type": "CSSProperties", "required": false, "default": null, "description": "Inline styles for the dot or count bubble."}
+      },
+      "constraints": [
+        "Use a labelled trigger or nearby text to communicate a decorative dot"
+      ],
+      "example": {
+        "imports": [
+          "Badge",
+          "Button"
+        ],
+        "tsx": "<Badge value={5}><Button aria-label=\"购物车，5 件商品\">购物车</Button></Badge>"
+      }
+    },
+    {
+      "name": "Tag",
+      "category": "data-display",
+      "layer": "molecules",
+      "file": "src/components/merach-ui/Tag.tsx",
+      "propsType": "MerachTagProps",
+      "props": {
+        "variant": {"type": "MerachTagVariant", "required": false, "default": "soft", "description": "Solid, tinted, or outline treatment."},
+        "intent": {"type": "MerachIntent", "required": false, "default": "default", "description": "Semantic color pairing."},
+        "size": {"type": "MerachTagSize", "required": false, "default": "md", "description": "Tag height and type size."},
+        "shape": {"type": "MerachTagShape", "required": false, "default": "default", "description": "4px default tag or 200px search suggestion pill."},
+        "closeable": {"type": "boolean", "required": false, "default": false, "description": "Show the remove button."},
+        "onClose": {"type": "() => void", "required": false, "default": null, "description": "Handles removal. Without a handler, closing hides the tag locally."},
+        "icon": {"type": "ReactNode", "required": false, "default": null, "description": "Optional leading decorative icon."},
+        "children": {"type": "ReactNode", "required": false, "default": null, "description": "Visible tag label."},
+        "className": {"type": "string", "required": false, "default": null, "description": "Extra classes for the component’s styled element."},
+        "style": {"type": "CSSProperties", "required": false, "default": null, "description": "Inline styles for the same element."}
+      },
+      "constraints": [
+        "4px default or 200px pill",
+        "Use black text on solid brand fill and white text on solid danger fill"
+      ],
+      "example": {
+        "imports": [
+          "Tag"
+        ],
+        "tsx": "<Tag variant=\"solid\" intent=\"brand\">新品</Tag>"
+      }
+    },
+    {
+      "name": "Progress",
+      "category": "data-display",
+      "layer": "molecules",
+      "file": "src/components/merach-ui/Progress.tsx",
+      "propsType": "MerachProgressProps",
+      "props": {
+        "percent": {"type": "number", "required": true, "default": null, "description": "Completion percentage, clamped to 0–100."},
+        "showText": {"type": "boolean", "required": false, "default": false, "description": "Show a rounded numeric percentage."},
+        "label": {"type": "string", "required": false, "default": null, "description": "Visible caption above the bar."},
+        "ariaLabel": {"type": "string", "required": false, "default": null, "defaultExpression": "label, falling back to 进度", "description": "Accessible name for the progress bar."},
+        "color": {"type": "string", "required": false, "default": "#14C3FF", "description": "CSS color for the fill."},
+        "strokeHeight": {"type": "number", "required": false, "default": 8, "description": "Track height in pixels."},
+        "darkSurface": {"type": "boolean", "required": false, "default": false, "description": "Use light text and a translucent white track on dark surfaces."},
+        "className": {"type": "string", "required": false, "default": null, "description": "Extra classes for the component’s styled element."},
+        "style": {"type": "CSSProperties", "required": false, "default": null, "description": "Inline styles for the same element."}
+      },
+      "constraints": [
+        "Percent is clamped to 0–100",
+        "Use darkSurface for a manually dark background"
+      ],
+      "example": {
+        "imports": [
+          "Progress"
+        ],
+        "tsx": "<Progress percent={64} label=\"训练进度\" showText />"
+      }
+    },
+    {
+      "name": "Price",
+      "category": "data-display",
+      "layer": "molecules",
+      "file": "src/components/merach-ui/Price.tsx",
+      "propsType": "MerachPriceProps",
+      "props": {
+        "price": {"type": "number | string", "required": true, "default": null, "description": "Current numeric price or display string. Numeric strings are formatted and other strings render as text."},
+        "originalPrice": {"type": "number | string", "required": false, "default": null, "description": "Optional original price, formatted with strikethrough when numeric."},
+        "symbol": {"type": "string", "required": false, "default": "¥", "description": "Currency symbol shown before a numeric price."},
+        "digits": {"type": "number", "required": false, "default": 2, "description": "Decimal precision for numeric prices."},
+        "thousands": {"type": "boolean", "required": false, "default": true, "description": "Group the integer part with thousands separators."},
+        "size": {"type": "MerachPriceSize", "required": false, "default": "md", "description": "Price text scale."},
+        "tone": {"type": "MerachPriceTone", "required": false, "default": "default", "description": "Default, brand or promotion text color."},
+        "tag": {"type": "ReactNode", "required": false, "default": null, "description": "Optional adjacent label such as a Tag."},
+        "className": {"type": "string", "required": false, "default": null, "description": "Extra classes for the component’s styled element."},
+        "style": {"type": "CSSProperties", "required": false, "default": null, "description": "Inline styles for the same element."}
+      },
+      "constraints": [
+        "Uses JavaScript number precision for numeric values"
+      ],
+      "example": {
+        "imports": [
+          "Price"
+        ],
+        "tsx": "<Price price={399} originalPrice={499} symbol=\"$\" tone=\"promo\" />"
+      }
+    },
+    {
+      "name": "Tabs",
+      "category": "navigation",
+      "layer": "molecules",
+      "file": "src/components/merach-ui/Tabs.tsx",
+      "propsType": "MerachTabsProps",
+      "props": {
+        "items": {"type": "MerachTabItem[]", "required": true, "default": null, "description": "Tab descriptors with stable keys and optional panel content."},
+        "value": {"type": "string", "required": false, "default": null, "description": "Controlled active key."},
+        "defaultValue": {"type": "string", "required": false, "default": null, "defaultExpression": "first enabled item key", "description": "Initial uncontrolled active key."},
+        "onChange": {"type": "(key: string) => void", "required": false, "default": null, "description": "Receives the selected tab key."},
+        "variant": {"type": "MerachTabsVariant", "required": false, "default": "line", "description": "Homepage underline or segmented pill presentation."},
+        "ariaLabel": {"type": "string", "required": false, "default": null, "defaultExpression": "选项卡", "description": "Accessible name for the tab list."},
+        "className": {"type": "string", "required": false, "default": null, "description": "Extra classes for the tab list."},
+        "style": {"type": "CSSProperties", "required": false, "default": null, "description": "Inline styles for the tab list."}
+      },
+      "constraints": [
+        "Use unique item keys; pair tab content with its item",
+        "Arrow keys, Home and End navigate enabled tabs"
+      ],
+      "example": {
+        "imports": [
+          "Tabs"
+        ],
+        "tsx": "<Tabs items={[{ key: \"specs\", label: \"参数\", content: \"32 档阻力\" }]} />"
+      }
+    },
+    {
+      "name": "Breadcrumb",
+      "category": "navigation",
+      "layer": "molecules",
+      "file": "src/components/merach-ui/Breadcrumb.tsx",
+      "propsType": "MerachBreadcrumbProps",
+      "props": {
+        "items": {"type": "MerachBreadcrumbItem[]", "required": true, "default": null, "description": "Ordered trail. The last item is the current page."},
+        "separator": {"type": "ReactNode", "required": false, "default": null, "defaultExpression": "decorative ChevronRight icon", "description": "Decorative separator rendered between items."},
+        "ariaLabel": {"type": "string", "required": false, "default": "面包屑", "description": "Accessible name for the breadcrumb navigation."},
+        "className": {"type": "string", "required": false, "default": null, "description": "Extra classes for the component’s styled element."},
+        "style": {"type": "CSSProperties", "required": false, "default": null, "description": "Inline styles for the same element."}
+      },
+      "constraints": [
+        "Place the current page last"
+      ],
+      "example": {
+        "imports": [
+          "Breadcrumb"
+        ],
+        "tsx": "<Breadcrumb items={[{ label: \"首页\", href: \"/\" }, { label: \"健身车\" }]} />"
+      }
+    },
+    {
+      "name": "Steps",
+      "category": "navigation",
+      "layer": "molecules",
+      "file": "src/components/merach-ui/Steps.tsx",
+      "propsType": "MerachStepsProps",
+      "props": {
+        "items": {"type": "MerachStepItem[]", "required": true, "default": null, "description": "Ordered step descriptions."},
+        "current": {"type": "number", "required": true, "default": null, "description": "Zero-based active step. Earlier enabled steps are complete."},
+        "direction": {"type": "MerachStepsDirection", "required": false, "default": "horizontal", "description": "Horizontal or vertical layout."},
+        "className": {"type": "string", "required": false, "default": null, "description": "Extra classes for the component’s styled element."},
+        "style": {"type": "CSSProperties", "required": false, "default": null, "description": "Inline styles for the same element."}
+      },
+      "constraints": [
+        "Current is zero-based; disabled steps render pending"
+      ],
+      "example": {
+        "imports": [
+          "Steps"
+        ],
+        "tsx": "<Steps current={1} items={[{ title: \"加入购物车\" }, { title: \"确认订单\" }]} />"
+      }
+    },
+    {
+      "name": "Pagination",
+      "category": "navigation",
+      "layer": "molecules",
+      "file": "src/components/merach-ui/Pagination.tsx",
+      "propsType": "MerachPaginationProps",
+      "props": {
+        "total": {"type": "number", "required": true, "default": null, "description": "Total number of records."},
+        "pageSize": {"type": "number", "required": false, "default": 10, "description": "Number of records per page."},
+        "current": {"type": "number", "required": false, "default": null, "description": "Controlled one-based page number."},
+        "defaultCurrent": {"type": "number", "required": false, "default": 1, "description": "Initial uncontrolled one-based page number."},
+        "onChange": {"type": "(page: number) => void", "required": false, "default": null, "description": "Receives the selected page number."},
+        "showTotal": {"type": "boolean", "required": false, "default": false, "description": "Show the total record count."},
+        "disabled": {"type": "boolean", "required": false, "default": false, "description": "Disables page changes."},
+        "className": {"type": "string", "required": false, "default": null, "description": "Extra classes for the component’s styled element."},
+        "style": {"type": "CSSProperties", "required": false, "default": null, "description": "Inline styles for the same element."}
+      },
+      "constraints": [
+        "Pages are one-based",
+        "Use a finite total and positive pageSize"
+      ],
+      "example": {
+        "imports": [
+          "Pagination"
+        ],
+        "tsx": "<Pagination total={126} defaultCurrent={1} showTotal />"
+      }
+    },
+    {
+      "name": "Dialog",
+      "category": "feedback",
+      "layer": "molecules",
+      "file": "src/components/merach-ui/Dialog.tsx",
+      "propsType": "MerachDialogProps",
+      "props": {
+        "open": {"type": "boolean", "required": true, "default": null, "description": "Controlled modal visibility."},
+        "onClose": {"type": "() => void", "required": true, "default": null, "description": "Handles cancel, Escape and backdrop dismissal. Also handles confirm when onConfirm is absent."},
+        "title": {"type": "React.ReactNode", "required": false, "default": null, "description": "Heading and accessible name for the dialog. If omitted, the accessible name is 弹窗."},
+        "description": {"type": "React.ReactNode", "required": false, "default": null, "description": "Introductory copy associated with the dialog."},
+        "confirmText": {"type": "string", "required": false, "default": "确定", "description": "Confirm action label."},
+        "cancelText": {"type": "string", "required": false, "default": "取消", "description": "Cancel action label."},
+        "onConfirm": {"type": "() => void", "required": false, "default": null, "defaultExpression": "onClose", "description": "Handles confirmation. The caller controls whether to close the dialog."},
+        "confirmLoading": {"type": "boolean", "required": false, "default": false, "description": "Shows a confirm spinner and disables both action buttons."},
+        "danger": {"type": "boolean", "required": false, "default": false, "description": "Use the destructive confirm button color pairing."},
+        "showCancel": {"type": "boolean", "required": false, "default": true, "description": "Render the cancel action."},
+        "children": {"type": "React.ReactNode", "required": false, "default": null, "description": "Optional body content."},
+        "className": {"type": "string", "required": false, "default": null, "description": "Extra classes for the dialog panel."},
+        "style": {"type": "CSSProperties", "required": false, "default": null, "description": "Inline styles for the dialog panel."}
+      },
+      "constraints": [
+        "16px panel radius, 520px max width, 24px padding and 4px backdrop blur",
+        "Native modal focus and scroll management"
+      ],
+      "example": {
+        "imports": [
+          "Dialog"
+        ],
+        "reactImports": [
+          "useState"
+        ],
+        "setup": "const [open, setOpen] = useState(false);",
+        "tsx": "<Dialog open={open} onClose={() => setOpen(false)} title=\"移除商品？\" danger />"
+      }
+    },
+    {
+      "name": "Drawer",
+      "category": "feedback",
+      "layer": "molecules",
+      "file": "src/components/merach-ui/Drawer.tsx",
+      "propsType": "MerachDrawerProps",
+      "props": {
+        "open": {"type": "boolean", "required": true, "default": null, "description": "Controlled drawer visibility."},
+        "onClose": {"type": "() => void", "required": true, "default": null, "description": "Handles the close button, Escape and backdrop dismissal."},
+        "side": {"type": "MerachDrawerSide", "required": false, "default": "right", "description": "Edge from which the drawer opens."},
+        "tone": {"type": "MerachDrawerTone", "required": false, "default": "surface", "description": "Themed overlay surface or dark homepage drawer."},
+        "title": {"type": "React.ReactNode", "required": false, "default": null, "description": "Panel heading and accessible name. If omitted, the accessible name is 抽屉."},
+        "children": {"type": "React.ReactNode", "required": false, "default": null, "description": "Scrollable main content."},
+        "footer": {"type": "React.ReactNode", "required": false, "default": null, "description": "Optional content below the scrolling body."},
+        "size": {"type": "number | string", "required": false, "default": 340, "description": "Width for side drawers or height for top/bottom sheets. Numbers are pixels, strings are CSS lengths."},
+        "closeable": {"type": "boolean", "required": false, "default": true, "description": "Show the close button in the drawer header."},
+        "className": {"type": "string", "required": false, "default": null, "description": "Extra classes for the drawer panel."},
+        "style": {"type": "CSSProperties", "required": false, "default": null, "description": "Inline styles for the drawer panel, applied after its size."}
+      },
+      "constraints": [
+        "16px exposed corners on top and bottom sheets; side drawers align square to the edge",
+        "Dark drawer surface is #111111"
+      ],
+      "example": {
+        "imports": [
+          "Drawer"
+        ],
+        "reactImports": [
+          "useState"
+        ],
+        "setup": "const [open, setOpen] = useState(false);",
+        "tsx": "<Drawer open={open} onClose={() => setOpen(false)} side=\"bottom\" title=\"筛选\">筛选内容</Drawer>"
+      }
+    },
+    {
+      "name": "Alert",
+      "category": "feedback",
+      "layer": "molecules",
+      "file": "src/components/merach-ui/Alert.tsx",
+      "propsType": "MerachAlertProps",
+      "props": {
+        "intent": {"type": "MerachAlertIntent", "required": false, "default": "info", "description": "Semantic tone and icon."},
+        "title": {"type": "ReactNode", "required": false, "default": null, "description": "Summary of the alert."},
+        "description": {"type": "ReactNode", "required": false, "default": null, "description": "Content after the title."},
+        "closeable": {"type": "boolean", "required": false, "default": false, "description": "Show the dismissal button."},
+        "onClose": {"type": "() => void", "required": false, "default": null, "description": "Handles dismissal. Without a handler, closing hides the alert locally."},
+        "children": {"type": "ReactNode", "required": false, "default": null, "description": "Additional content after the description."},
+        "className": {"type": "string", "required": false, "default": null, "description": "Extra classes for the component’s styled element."},
+        "style": {"type": "CSSProperties", "required": false, "default": null, "description": "Inline styles for the same element."}
+      },
+      "constraints": [
+        "6px alert radius",
+        "Use intent-specific text shades on tinted surfaces"
+      ],
+      "example": {
+        "imports": [
+          "Alert"
+        ],
+        "tsx": "<Alert intent=\"warning\" title=\"库存紧张\" description=\"请确认商品数量\" />"
+      }
+    },
+    {
+      "name": "Toast",
+      "category": "feedback",
+      "layer": "molecules",
+      "file": "src/components/merach-ui/Alert.tsx",
+      "propsType": "MerachToastProps",
+      "props": {
+        "open": {"type": "boolean", "required": true, "default": null, "description": "Controlled banner visibility."},
+        "onClose": {"type": "() => void", "required": true, "default": null, "description": "Handles manual or timed dismissal. The caller sets open to false."},
+        "intent": {"type": "MerachToastIntent", "required": false, "default": "success", "description": "Semantic icon tone."},
+        "title": {"type": "ReactNode", "required": true, "default": null, "description": "Primary live-region message."},
+        "description": {"type": "ReactNode", "required": false, "default": null, "description": "Optional supporting copy."},
+        "duration": {"type": "number", "required": false, "default": 3000, "description": "Auto-dismiss delay in milliseconds. Zero disables auto-dismiss."},
+        "className": {"type": "string", "required": false, "default": null, "description": "Extra classes for the visible toast pill."},
+        "style": {"type": "CSSProperties", "required": false, "default": null, "description": "Inline styles for the visible toast pill."}
+      },
+      "constraints": [
+        "200px pill, black in light mode and white in dark mode",
+        "Timer pauses while hovered by a non-touch pointer or focused"
+      ],
+      "example": {
+        "imports": [
+          "Toast"
+        ],
+        "reactImports": [
+          "useState"
+        ],
+        "setup": "const [open, setOpen] = useState(false);",
+        "tsx": "<Toast open={open} onClose={() => setOpen(false)} title=\"已加入购物车\" />"
+      }
+    },
+    {
+      "name": "Tooltip",
+      "category": "feedback",
+      "layer": "molecules",
+      "file": "src/components/merach-ui/Tooltip.tsx",
+      "propsType": "MerachTooltipProps",
+      "props": {
+        "content": {"type": "ReactNode", "required": true, "default": null, "description": "Supplementary display content."},
+        "placement": {"type": "MerachTooltipPlacement", "required": false, "default": "top", "description": "Preferred edge of the trigger."},
+        "open": {"type": "boolean", "required": false, "default": null, "defaultExpression": "hover or focus in uncontrolled mode", "description": "Controlled visibility. Omit for hover and focus behavior."},
+        "onOpenChange": {"type": "(open: boolean) => void", "required": false, "default": null, "description": "Requests dismissal when Escape is pressed in controlled mode."},
+        "children": {"type": "ReactNode", "required": true, "default": null, "description": "Trigger content. Prefer a focusable element."},
+        "className": {"type": "string", "required": false, "default": null, "description": "Extra classes for the trigger wrapper."},
+        "style": {"type": "CSSProperties", "required": false, "default": null, "description": "Inline styles for the trigger wrapper."}
+      },
+      "constraints": [
+        "Use short, supplementary text with a keyboard-accessible trigger"
+      ],
+      "example": {
+        "imports": [
+          "Tooltip",
+          "Button"
+        ],
+        "tsx": "<Tooltip content=\"查看产品参数\"><Button>参数</Button></Tooltip>"
+      }
+    },
+    {
+      "name": "Skeleton",
+      "category": "feedback",
+      "layer": "molecules",
+      "file": "src/components/merach-ui/Skeleton.tsx",
+      "propsType": "MerachSkeletonProps",
+      "props": {
+        "rows": {"type": "number", "required": false, "default": 3, "description": "Text placeholder count, clamped to 0–1000."},
+        "avatar": {"type": "boolean", "required": false, "default": false, "description": "Show a circular placeholder."},
+        "title": {"type": "boolean", "required": false, "default": true, "description": "Show the heading placeholder."},
+        "animated": {"type": "boolean", "required": false, "default": true, "description": "Enable the pulse when motion preferences permit it."},
+        "loading": {"type": "boolean", "required": false, "default": true, "description": "Show placeholders. When false, render children."},
+        "children": {"type": "ReactNode", "required": false, "default": null, "description": "Loaded content rendered when loading is false."},
+        "className": {"type": "string", "required": false, "default": null, "description": "Extra classes for the loading placeholder container."},
+        "style": {"type": "CSSProperties", "required": false, "default": null, "description": "Inline styles for the loading placeholder container."}
+      },
+      "constraints": [
+        "Placeholder is replaced by children when loading is false",
+        "Pulse respects reduced-motion preferences"
+      ],
+      "example": {
+        "imports": [
+          "Skeleton",
+          "Card"
+        ],
+        "setup": "const loading = true;",
+        "tsx": "<Skeleton loading={loading}><Card title=\"训练计划\" /></Skeleton>"
+      }
+    },
+    {
+      "name": "Empty",
+      "category": "feedback",
+      "layer": "molecules",
+      "file": "src/components/merach-ui/Empty.tsx",
+      "propsType": "MerachEmptyProps",
+      "props": {
+        "status": {"type": "MerachEmptyStatus", "required": false, "default": "default", "description": "Icon selection for missing data, search, network or error."},
+        "title": {"type": "string", "required": false, "default": null, "description": "Short explanation of the empty state."},
+        "description": {"type": "string", "required": false, "default": null, "description": "Optional supporting copy."},
+        "action": {"type": "ReactNode", "required": false, "default": null, "description": "Action slot, typically a button or link."},
+        "image": {"type": "ReactNode", "required": false, "default": null, "description": "Optional replacement for the decorative status icon."},
+        "className": {"type": "string", "required": false, "default": null, "description": "Extra classes for the component’s styled element."},
+        "style": {"type": "CSSProperties", "required": false, "default": null, "description": "Inline styles for the same element."}
+      },
+      "constraints": [
+        "Pair the status icon with explanatory text and an optional action"
+      ],
+      "example": {
+        "imports": [
+          "Empty"
+        ],
+        "tsx": "<Empty status=\"search\" title=\"没有搜索结果\" action={<Button>清除筛选</Button>} />"
+      }
+    },
+    {
+      "name": "Card",
+      "category": "content",
+      "layer": "organisms",
+      "file": "src/components/merach-ui/Card.tsx",
+      "propsType": "MerachCardProps",
+      "props": {
+        "title": {"type": "ReactNode", "required": false, "default": null, "description": "Heading in the card header."},
+        "subtitle": {"type": "ReactNode", "required": false, "default": null, "description": "Supporting content under the heading."},
+        "extra": {"type": "ReactNode", "required": false, "default": null, "description": "Right-side header accessory."},
+        "footer": {"type": "ReactNode", "required": false, "default": null, "description": "Content in the separate footer."},
+        "padded": {"type": "boolean", "required": false, "default": true, "description": "Apply 20px body padding and 20px vertical padding to the header and footer."},
+        "surface": {"type": "MerachCardSurface", "required": false, "default": "white", "description": "White, warm or neutral surface token. The token follows the theme."},
+        "hoverable": {"type": "boolean", "required": false, "default": false, "description": "Enable the homepage hover lift and elevation."},
+        "children": {"type": "ReactNode", "required": false, "default": null, "description": "Card body content."},
+        "onClick": {"type": "() => void", "required": false, "default": null, "description": "Optional action for clicking or keyboard-activating the card."},
+        "ariaLabel": {"type": "string", "required": false, "default": null, "defaultExpression": "text title, falling back to 查看卡片", "description": "Accessible name for the card action when it is clickable."},
+        "className": {"type": "string", "required": false, "default": null, "description": "Extra classes for the component’s styled element."},
+        "style": {"type": "CSSProperties", "required": false, "default": null, "description": "Inline styles for the same element."}
+      },
+      "constraints": [
+        "6px panel radius",
+        "Hover elevation uses --merach-shadow-card-hover with a 3px lift when motion is allowed"
+      ],
+      "example": {
+        "imports": [
+          "Card",
+          "Button"
+        ],
+        "tsx": "<Card title=\"训练计划\" footer={<Button>继续训练</Button>}>查看本周进度</Card>"
+      }
+    },
+    {
+      "name": "Collapse",
+      "category": "content",
+      "layer": "organisms",
+      "file": "src/components/merach-ui/Collapse.tsx",
+      "propsType": "MerachCollapseProps",
+      "props": {
+        "items": {"type": "MerachCollapseItem[]", "required": true, "default": null, "description": "Panels identified by unique keys."},
+        "accordion": {"type": "boolean", "required": false, "default": false, "description": "Limit visible open content to one panel."},
+        "defaultActiveKeys": {"type": "string[]", "required": false, "default": [], "description": "Initial uncontrolled open-panel keys."},
+        "activeKeys": {"type": "string[]", "required": false, "default": null, "description": "Controlled array of open-panel keys."},
+        "onChange": {"type": "(keys: string[]) => void", "required": false, "default": null, "description": "Receives the open-panel keys after a toggle."},
+        "className": {"type": "string", "required": false, "default": null, "description": "Extra classes for the component’s styled element."},
+        "style": {"type": "CSSProperties", "required": false, "default": null, "description": "Inline styles for the same element."}
+      },
+      "constraints": [
+        "Use unique keys; accordion limits open panels to one"
+      ],
+      "example": {
+        "imports": [
+          "Collapse"
+        ],
+        "tsx": "<Collapse accordion items={[{ key: \"delivery\", title: \"配送\", content: \"查看配送范围\" }]} />"
+      }
+    },
+    {
+      "name": "ProductCard",
+      "category": "commerce",
+      "layer": "organisms",
+      "file": "src/components/merach-ui/ProductCard.tsx",
+      "propsType": "MerachProductCardProps",
+      "props": {
+        "title": {"type": "string", "required": true, "default": null, "description": "Product name."},
+        "subtitle": {"type": "string", "required": false, "default": null, "description": "Short product description."},
+        "badge": {"type": "MerachProductBadge", "required": false, "default": null, "description": "Optional corner badge."},
+        "image": {"type": "ReactNode", "required": false, "default": null, "description": "Product media slot. A decorative placeholder appears if omitted."},
+        "price": {"type": "number", "required": true, "default": null, "description": "Current numeric price."},
+        "originalPrice": {"type": "number", "required": false, "default": null, "description": "Optional original price."},
+        "symbol": {"type": "string", "required": false, "default": "¥", "description": "Currency symbol passed to Price."},
+        "rating": {"type": "number", "required": false, "default": null, "description": "Optional rating, clamped to 0–5."},
+        "reviews": {"type": "number", "required": false, "default": null, "description": "Optional non-negative review count displayed with the rating."},
+        "metrics": {"type": "MerachProductMetric[]", "required": false, "default": [], "description": "Product stat rows with optional progress bars."},
+        "buyText": {"type": "string", "required": false, "default": "加入购物车", "description": "Primary action label."},
+        "detailText": {"type": "string", "required": false, "default": "查看详情", "description": "Secondary action label."},
+        "onBuy": {"type": "() => void", "required": false, "default": null, "description": "Called on primary action. The action is hidden when omitted."},
+        "onDetail": {"type": "() => void", "required": false, "default": null, "description": "Called on secondary action. The action is hidden when omitted."},
+        "className": {"type": "string", "required": false, "default": null, "description": "Extra classes for the component’s styled element."},
+        "style": {"type": "CSSProperties", "required": false, "default": null, "description": "Inline styles for the same element."}
+      },
+      "constraints": [
+        "6px card, 4px media and actions, shared hover elevation",
+        "Compose richer configurations with Price, Rate, Tag and Progress"
+      ],
+      "example": {
+        "imports": [
+          "ProductCard"
+        ],
+        "tsx": "<ProductCard title=\"Merach Q1S 健身车\" price={399} symbol=\"$\" onDetail={() => {}} />"
+      }
+    }
+  ]
+}

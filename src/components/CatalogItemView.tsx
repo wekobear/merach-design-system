@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Clock, CircleDashed, FileCheck2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Clock, CircleDashed, Eye, FileCheck2 } from 'lucide-react';
 import {
   CATALOG_ITEMS,
   LAYER_LABELS,
@@ -13,7 +13,12 @@ import { DesignTokensView } from './DesignTokensView';
 import { LogoSpecView } from './LogoSpecView';
 import { MerachColorsView } from './MerachColorsView';
 import { TypographySpecView } from './TypographySpecView';
+import { EffectsSpecView, LayoutSpecView, RadiusSpecView } from './FoundationSpecsView';
+import { MERACH_DOC_KEYS, MerachComponentDocs } from './MerachComponentDocs';
 import type { AccentKey } from '../data/navigation';
+
+/** Doc keys served by the Merach UI component library playground. */
+const COMPONENT_DOC_KEYS = new Set<string>(MERACH_DOC_KEYS);
 
 export const StatusBadge: React.FC<{ status?: ItemStatus; compact?: boolean }> = ({
   status,
@@ -30,6 +35,18 @@ export const StatusBadge: React.FC<{ status?: ItemStatus; compact?: boolean }> =
       >
         {!compact && <CheckCircle2 className="h-3.5 w-3.5" />}
         <span>{compact ? '完成' : '已完成'}</span>
+      </span>
+    );
+  }
+  if (status === 'review') {
+    return (
+      <span
+        className={`inline-flex items-center gap-1 rounded-full bg-amber-500/14 font-medium text-amber-700 dark:text-amber-300 ${
+          compact ? 'px-1.5 py-0.5 text-[10px]' : 'px-2.5 py-1 text-[12px]'
+        }`}
+      >
+        {!compact && <Eye className="h-3.5 w-3.5" />}
+        <span>待审核</span>
       </span>
     );
   }
@@ -71,11 +88,13 @@ interface CatalogOverviewProps {
 export const CatalogOverview: React.FC<CatalogOverviewProps> = ({ onSelectItem }) => {
   const [layerFilter, setLayerFilter] = useState<'all' | Exclude<LayerId, 'getting-started'>>('all');
 
+  const [statusFilter, setStatusFilter] = useState<'all' | 'review'>('all');
+
   const counts = {
     total: CATALOG_ITEMS.length,
     ready: CATALOG_ITEMS.filter((i) => i.status === 'done' || i.status === 'documented').length,
-    inProgress: CATALOG_ITEMS.filter((i) => i.status === 'in-progress').length,
-    todo: CATALOG_ITEMS.filter((i) => i.status === 'todo').length,
+    review: CATALOG_ITEMS.filter((i) => i.status === 'review').length,
+    todo: CATALOG_ITEMS.filter((i) => i.status === 'todo' || i.status === 'in-progress').length,
   };
 
   const countByLayer = (l: Exclude<LayerId, 'getting-started'>) =>
@@ -90,10 +109,11 @@ export const CatalogOverview: React.FC<CatalogOverviewProps> = ({ onSelectItem }
     { key: 'pages', label: `页面层 (${countByLayer('pages')})` },
   ];
 
-  const filtered =
-    layerFilter === 'all'
-      ? CATALOG_ITEMS
-      : CATALOG_ITEMS.filter((item) => item.layer === layerFilter);
+  const filtered = CATALOG_ITEMS.filter((item) => {
+    if (layerFilter !== 'all' && item.layer !== layerFilter) return false;
+    if (statusFilter === 'review' && item.status !== 'review') return false;
+    return true;
+  });
 
   return (
     <div className="space-y-8">
@@ -120,17 +140,37 @@ export const CatalogOverview: React.FC<CatalogOverviewProps> = ({ onSelectItem }
       {/* Summary Stats */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[
-          { label: '组件/规范总数', value: counts.total, tone: 'text-[var(--foreground)]' },
-          { label: '已建档 / 已完成', value: counts.ready, tone: 'text-emerald-600 dark:text-emerald-400' },
-          { label: '进行中', value: counts.inProgress, tone: 'text-[var(--accent)]' },
-          { label: '待开始', value: counts.todo, tone: 'text-[var(--muted)]' },
+          { label: '组件/规范总数', value: counts.total, tone: 'text-[var(--foreground)]', clickable: false },
+          { label: '待审核（新补充）', value: counts.review, tone: 'text-amber-600 dark:text-amber-400', clickable: true },
+          { label: '已建档 / 已完成', value: counts.ready, tone: 'text-emerald-600 dark:text-emerald-400', clickable: false },
+          { label: '待开始', value: counts.todo, tone: 'text-[var(--muted)]', clickable: false },
         ].map((stat) => (
-          <div key={stat.label} className="hero-surface rounded-[14px] p-4">
-            <div className="text-[12px] text-[var(--muted)]">{stat.label}</div>
-            <div className={`mt-1 text-[24px] font-semibold tracking-tight ${stat.tone}`}>
+          <button
+            key={stat.label}
+            type="button"
+            onClick={() => {
+              if (stat.clickable) {
+                setStatusFilter((s) => (s === 'review' ? 'all' : 'review'));
+              } else {
+                setStatusFilter('all');
+              }
+            }}
+            className={`hero-surface rounded-[14px] p-4 text-left transition-all ${
+              stat.clickable ? 'cursor-pointer hover:ring-1 hover:ring-amber-500/40' : 'cursor-default'
+            } ${stat.clickable && statusFilter === 'review' ? 'ring-2 ring-amber-500/60' : ''}`}
+          >
+            <div className="flex items-center justify-between text-[12px] text-[var(--muted)]">
+              <span>{stat.label}</span>
+              {stat.clickable && (
+                <span className="text-[10.5px] text-amber-600 dark:text-amber-400">
+                  {statusFilter === 'review' ? '已筛选' : '点击筛选'}
+                </span>
+              )}
+            </div>
+            <div className={`mt-1 text-[24px] font-semibold tracking-tight tabular-nums ${stat.tone}`}>
               {stat.value}
             </div>
-          </div>
+          </button>
         ))}
       </div>
 
@@ -291,6 +331,12 @@ export const CatalogItemDetail: React.FC<CatalogItemDetailProps> = ({
         <MerachColorsView />
       ) : item.interactiveDemo === 'typography' ? (
         <TypographySpecView />
+      ) : item.interactiveDemo === 'radius' ? (
+        <RadiusSpecView />
+      ) : item.interactiveDemo === 'layout' ? (
+        <LayoutSpecView />
+      ) : item.interactiveDemo === 'effects' ? (
+        <EffectsSpecView />
       ) : item.interactiveDemo === 'tokens' ? (
         <DesignTokensView
           accent={accent}
@@ -299,6 +345,8 @@ export const CatalogItemDetail: React.FC<CatalogItemDetailProps> = ({
           onToggleDark={onToggleDark}
           hideHeader
         />
+      ) : item.interactiveDemo && COMPONENT_DOC_KEYS.has(item.interactiveDemo) ? (
+        <MerachComponentDocs docKey={item.interactiveDemo} />
       ) : item.interactiveDemo ? (
         <ComponentShowcase focusSection={item.interactiveDemo} hideHeader />
       ) : (
