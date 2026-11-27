@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  Award,
   BookOpen,
   Check,
   ChevronDown,
@@ -36,11 +37,12 @@ import { DesignTokensView } from './components/DesignTokensView';
 import { CatalogItemDetail, CatalogOverview, StatusBadge } from './components/CatalogItemView';
 import { SearchModal } from './components/Modals';
 import {
-  ACCENT_PRESETS,
+  CATALOG_ITEMS,
   INTRO_TOC,
   ITEM_BY_ID,
   LLM_PROMPT_MARKDOWN,
   MERACH_SIDEBAR,
+  getFigmaUrl,
   type AccentKey,
   type Platform,
   type SidebarItem,
@@ -63,6 +65,8 @@ function renderSidebarIcon(icon?: string) {
       return <Grid2x2 className={cls} strokeWidth={1.7} />;
     case 'layout':
       return <LayoutTemplate className={cls} strokeWidth={1.7} />;
+    case 'badge':
+      return <Award className={cls} strokeWidth={1.7} />;
     case 'palette':
       return <Palette className={cls} strokeWidth={1.7} />;
     case 'type':
@@ -192,12 +196,6 @@ export function App() {
     navigator.clipboard?.writeText(url).catch(() => {});
     setCopiedAnchor(id);
     setTimeout(() => setCopiedAnchor(null), 1400);
-  };
-
-  const cycleAccent = () => {
-    const idx = ACCENT_PRESETS.findIndex((a) => a.key === accent);
-    const next = ACCENT_PRESETS[(idx + 1) % ACCENT_PRESETS.length];
-    setAccent(next.key);
   };
 
   const navigateTo = (itemId: string) => {
@@ -389,11 +387,11 @@ export function App() {
 
           {/* GitHub icon-only pill */}
           <a
-            href="https://github.com/heroui-inc/heroui-native"
+            href={getFigmaUrl('14-2')}
             target="_blank"
             rel="noreferrer"
-            aria-label="GitHub"
-            title="GitHub"
+            aria-label="Merach Design System 仓库"
+            title="Merach Design System"
             className="hero-pill hidden h-[34px] w-[34px] items-center justify-center rounded-full text-[var(--muted)] hover:text-[var(--foreground)] sm:inline-flex"
           >
             <GithubIcon className="h-[16px] w-[16px]" />
@@ -564,53 +562,54 @@ export function App() {
                 {/* Subtitle Lead */}
                 <p className="mt-3 text-[16px] leading-[1.6] text-[var(--muted)]">
                   {lang === 'CN'
-                    ? '开源 React Native UI 组件库，用于构建美观且易于访问的移动界面。'
-                    : 'Open-source React Native UI library for building beautiful and accessible mobile interfaces.'}
+                    ? 'Merach 麦瑞克全端 UI 设计系统与组件库，参考 HeroUI Native 视觉体系演进，用于构建克制、统一且流畅的品牌数字体验。'
+                    : 'Merach cross-platform UI design system and component library, evolved from HeroUI Native aesthetics for minimal, consistent brand experiences.'}
                 </p>
 
                 {/* Body Intro Paragraph */}
                 <p className="mt-7 text-[15px] leading-[1.75] text-[var(--foreground)]/90">
-                  HeroUI Native 是基于{' '}
+                  Merach Design System 参考{' '}
                   <a
-                    href="https://tailwindcss.com"
+                    href="https://heroui.com/cn/docs/native/getting-started"
                     target="_blank"
                     rel="noreferrer"
                     className="docs-link"
                   >
-                    Tailwind v4
+                    HeroUI Native
                   </a>{' '}
-                  与{' '}
+                  的柔和表面层级、微阴影质感与细腻微交互进行演进，并结合{' '}
                   <a
-                    href="https://uniwind.dev"
+                    href={getFigmaUrl('1-3')}
                     target="_blank"
                     rel="noreferrer"
                     className="docs-link"
                   >
-                    Uniwind
+                    Merach 原子设计规范
                   </a>{' '}
-                  的 React Native 组件库，并面向现代移动端技术栈。每个组件都带有流畅动画、精致细节与内置无障碍支持，开箱即用，亦可深度定制。
+                  构建了从原子到页面的五层组件体系。坚持「灵活 · 降噪 · 统一」三大核心原则，覆盖官网、商城、移动端 App 与营销活动，开箱即用，亦可按业务深度定制。
                 </p>
 
                 {/* Iconic Hero Showcase Card with iPhone Mockup */}
                 <div className="mt-8">
                   <HeroShowcaseCard
                     platform={platform}
+                    lang={lang}
                     onOpenComponents={() => navigateTo('components')}
-                    onCycleAccent={cycleAccent}
+                    onOpenFoundations={() => navigateTo('atom-colors')}
                   />
                 </div>
 
                 {/* Section 1 */}
-                <section id="why-heroui-native" className="mt-12 scroll-mt-24">
+                <section id="why-merach-ds" className="mt-12 scroll-mt-24">
                   <h2 className="group flex items-center gap-2 text-[18.75px] font-semibold tracking-[-0.015em] text-[var(--foreground)]">
-                    <span>为什么选择 HeroUI Native？</span>
+                    <span>为什么构建 Merach Design System？</span>
                     <button
                       type="button"
-                      onClick={() => handleCopyAnchor('why-heroui-native')}
+                      onClick={() => handleCopyAnchor('why-merach-ds')}
                       aria-label="复制锚点链接"
                       className="cursor-pointer opacity-0 transition-opacity group-hover:opacity-100 text-[var(--muted)] hover:text-[var(--foreground)]"
                     >
-                      {copiedAnchor === 'why-heroui-native' ? (
+                      {copiedAnchor === 'why-merach-ds' ? (
                         <Check className="h-3.5 w-3.5 text-emerald-500" />
                       ) : (
                         <Link2 className="h-3.5 w-3.5" />
@@ -620,13 +619,13 @@ export function App() {
 
                   <ul className="mt-4 space-y-3 text-[15px] leading-[1.72] text-[var(--foreground)]/88">
                     {[
-                      ['默认即美观', '专业观感开箱即有，无需额外堆样式。'],
-                      ['无障碍优先', '遵循移动端无障碍最佳实践，内置合理的焦点管理、触控可达性与读屏支持。'],
-                      ['高度可组合', '每个组件由可替换的子部件构成；按需改动，其余保持不变。'],
-                      ['开发者友好', '类型完备的 API、可预期的模式与出色的自动补全。'],
-                      ['持续维护', '由团队负责更新、修复与新特性；你只需升级依赖。'],
-                      ['轻量按需', '支持 Tree-shaking，仅打包实际使用的部分。'],
-                      ['面向未来', '兼容最新 Expo，并通过 Uniwind 建立在 Tailwind v4 之上，同时便于 AI 辅助开发。'],
+                      ['灵活可组合', '基于原子 → 分子 → 组织 → 模板 → 页面五层架构，每个组件由清晰的原子部件拼装，按需替换与组合。'],
+                      ['克制降噪美学', '参考 HeroUI Native 的低噪点画布、纯白浮层与三层微阴影，以自然光影层级替代冗余边框线。'],
+                      ['品牌高度统一', '通过统一管理的 Design Tokens（颜色、字体、布局、圆角、效果），保证官网、商城与移动端体验一致。'],
+                      ['细腻交互质感', '沿袭 HeroUI Native 的轻触微缩放（Scale Spring）与平滑过渡曲线，让表单、开关与弹窗反馈更具呼吸感。'],
+                      ['设计与代码同源', `${CATALOG_ITEMS.length} 项目录资产与 Merach Figma 源文件节点 1:1 映射，建档进度、状态标记与设计走查透明可追踪。`],
+                      ['面向业务沉淀', '不仅覆盖通用基础控件，更内置价格标签、Banner、产品卡片、品牌聚合、Teaser 与 EDM 等 Merach 业务模块。'],
+                      ['AI 辅助开发友好', '语义化命名、标准化目录结构与可复制提示词，便于快速生成符合 Merach 规范的页面代码。'],
                     ].map(([title, desc]) => (
                       <li key={title} className="flex items-start gap-2.5">
                         <span className="mt-[10px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--muted-subtle)]" />
@@ -640,16 +639,16 @@ export function App() {
                 </section>
 
                 {/* Section 2 */}
-                <section id="crafted-library" className="mt-12 scroll-mt-24">
+                <section id="evolving-system" className="mt-12 scroll-mt-24">
                   <h2 className="group flex items-center gap-2 text-[18.75px] font-semibold tracking-[-0.015em] text-[var(--foreground)]">
-                    <span>一个精心打造的组件库，而非复制粘贴</span>
+                    <span>面向演进的设计系统，而非零散拼贴</span>
                     <button
                       type="button"
-                      onClick={() => handleCopyAnchor('crafted-library')}
+                      onClick={() => handleCopyAnchor('evolving-system')}
                       aria-label="复制锚点链接"
                       className="cursor-pointer opacity-0 transition-opacity group-hover:opacity-100 text-[var(--muted)] hover:text-[var(--foreground)]"
                     >
-                      {copiedAnchor === 'crafted-library' ? (
+                      {copiedAnchor === 'evolving-system' ? (
                         <Check className="h-3.5 w-3.5 text-emerald-500" />
                       ) : (
                         <Link2 className="h-3.5 w-3.5" />
@@ -658,19 +657,19 @@ export function App() {
                   </h2>
 
                   <p className="mt-3.5 text-[15px] leading-[1.72] text-[var(--foreground)]/88">
-                    复制粘贴的代码在依赖停滞时会变成维护负担。
+                    零散复制粘贴的样式片段在多端业务高速迭代时，很快会演变为视觉割裂与维护负担。
                   </p>
                   <p className="mt-3 text-[15px] leading-[1.72] text-[var(--foreground)]/88">
-                    HeroUI Native 则不同，它是与你共同演进的组件库：
+                    Merach Design System 参考 HeroUI Native 的组件化演进思路，作为与品牌共同生长的底层资产：
                   </p>
 
                   <ul className="mt-3.5 space-y-2 text-[15px] leading-[1.7] text-[var(--foreground)]/88">
                     {[
-                      '自动更新和修复',
-                      '无需额外工作即可获得新功能',
-                      '组件与 React Native、Tailwind 与移动平台保持同步',
-                      '深度定制，而非浅层主题调整',
-                      '面向代码生成的 AI 友好 API',
+                      '集中维护原子层 Design Tokens，一次更新即可同步覆盖全站与亮暗模式',
+                      '清晰追踪每个组件的生命周期（已建档 / 进行中 / 已完成 / 待开始）',
+                      '从基础分子控件平滑演进到复杂业务区块与完整落地页模板',
+                      '持续吸收 HeroUI Native 等现代组件库的动效与无障碍细节，并适配 Merach 品牌场景',
+                      '配套标准化目录与 AI 提示词，大幅缩短从 Figma 到线上代码的交付周期',
                     ].map((point) => (
                       <li key={point} className="flex items-start gap-2.5">
                         <span className="mt-[10px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--muted-subtle)]" />
@@ -681,16 +680,16 @@ export function App() {
                 </section>
 
                 {/* Section 3 */}
-                <section id="ecosystem" className="mt-12 scroll-mt-24">
+                <section id="atomic-architecture" className="mt-12 scroll-mt-24">
                   <h2 className="group flex items-center gap-2 text-[18.75px] font-semibold tracking-[-0.015em] text-[var(--foreground)]">
-                    <span>HeroUI 生态</span>
+                    <span>原子设计五层体系</span>
                     <button
                       type="button"
-                      onClick={() => handleCopyAnchor('ecosystem')}
+                      onClick={() => handleCopyAnchor('atomic-architecture')}
                       aria-label="复制锚点链接"
                       className="cursor-pointer opacity-0 transition-opacity group-hover:opacity-100 text-[var(--muted)] hover:text-[var(--foreground)]"
                     >
-                      {copiedAnchor === 'ecosystem' ? (
+                      {copiedAnchor === 'atomic-architecture' ? (
                         <Check className="h-3.5 w-3.5 text-emerald-500" />
                       ) : (
                         <Link2 className="h-3.5 w-3.5" />
@@ -701,27 +700,27 @@ export function App() {
                   <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                     {[
                       {
-                        title: '原子层 Atoms (9)',
-                        desc: 'Colors、Typography、Layout、Radius、Icon、Effects 等全局样式',
+                        title: '原子层 Atoms (10)',
+                        desc: 'Logo、Colors、Typography、Layout、Radius、Icon、Effects 等全局样式规范',
                         badge: 'Atoms',
-                        action: () => navigateTo('atom-colors'),
+                        action: () => navigateTo('atom-logo'),
                       },
                       {
                         title: '分子层 Molecules (42)',
-                        desc: '通用按钮、输入、选择、数据展示、局部导航与通知反馈控件',
+                        desc: '通用按钮、输入、选择、数据展示、局部导航与通知反馈 6 大基础控件',
                         badge: 'Molecules',
                         action: () => navigateTo('mol-button'),
                       },
                       {
                         title: '组织层 Organisms (22)',
-                        desc: '通用复合组件与官网/商城业务区块（Banner、Product、Brand）',
+                        desc: '通用复合组件与官网/商城业务区块（Banner、Product、Brand、Accessory）',
                         badge: 'Organisms',
                         action: () => navigateTo('org-banner-fixed'),
                       },
                       {
                         title: '模板与页面层 (5)',
-                        desc: 'Teaser、EDM、Home page 模板与完整 Campaign 落地页',
-                        badge: 'Templates',
+                        desc: 'Teaser、EDM、Home page 复用模板与完整 Campaign / EDM 落地页',
+                        badge: 'Templates & Pages',
                         action: () => navigateTo('tpl-homepage'),
                       },
                     ].map((eco) => (
@@ -767,11 +766,26 @@ export function App() {
 
                   <div className="mt-4 space-y-5 text-[15px] leading-[1.7]">
                     {[
-                      ['HeroUI Native 是否免费？', '是的，基于 Apache License 2.0 完全免费且开源。'],
-                      ['是否可用于生产？', '可以。HeroUI v3 已经稳定，可放心用于生产环境。'],
-                      ['能否自定义组件？', '可以。可更新默认样式与动画，或重新组合子部件；每个插槽都可定制。'],
-                      ['是否支持 TypeScript？', '完整类型定义，IDE 体验与自动补全良好。'],
-                      ['无障碍方面如何？', '遵循移动端无障碍最佳实践，内置焦点管理、触控可达性与读屏支持。'],
+                      [
+                        'Merach Design System 与 HeroUI Native 是什么关系？',
+                        '我们在视觉语言（柔和画布、纯白浮层、三层微阴影、胶囊交互与轻触回弹动效）上参考了 HeroUI Native 的现代设计水准，并结合 Merach 品牌原则与官网/商城/移动端业务诉求，重新组织为五层原子组件库并持续演进。',
+                      ],
+                      [
+                        '组件目录如何与 Figma 源文件保持同步？',
+                        '左侧 78 项规范与组件均直接对应 Merach-Design-System Figma 文件中的页面节点，点击任意组件页右上角的「Figma 设计稿」按钮即可直达对应画布。',
+                      ],
+                      [
+                        '目前哪些规范与组件已就绪？',
+                        '原子层核心规范（Colors、Typography、Layout、Radius、Icon、Effects、Material）、Button/Link、Price Label、官网业务区块及模板/页面层共 24 项已建档或完成，其余组件正按优先级迭代。',
+                      ],
+                      [
+                        '如何演进与定制新组件？',
+                        '以原子层变量为基准，优先复用分子层基础控件进行插槽式组合；需要新增变体或业务区块时，遵循「灵活 · 降噪 · 统一」原则同步更新 Figma 与代码演示。',
+                      ],
+                      [
+                        '是否支持亮/暗模式与多端响应？',
+                        '支持。所有色彩与表面层级由 CSS 语义变量驱动，内置亮暗双色切换，并遵循 PC / Pad / MO 多端响应式布局规范。',
+                      ],
                     ].map(([q, a]) => (
                       <div key={q}>
                         <div className="font-semibold text-[var(--foreground)]">{q}</div>
@@ -782,16 +796,16 @@ export function App() {
                 </section>
 
                 {/* Section 5 */}
-                <section id="get-involved" className="mt-12 scroll-mt-24">
+                <section id="resources" className="mt-12 scroll-mt-24">
                   <h2 className="group flex items-center gap-2 text-[18.75px] font-semibold tracking-[-0.015em] text-[var(--foreground)]">
-                    <span>参与其中</span>
+                    <span>设计协作与资源</span>
                     <button
                       type="button"
-                      onClick={() => handleCopyAnchor('get-involved')}
+                      onClick={() => handleCopyAnchor('resources')}
                       aria-label="复制锚点链接"
                       className="cursor-pointer opacity-0 transition-opacity group-hover:opacity-100 text-[var(--muted)] hover:text-[var(--foreground)]"
                     >
-                      {copiedAnchor === 'get-involved' ? (
+                      {copiedAnchor === 'resources' ? (
                         <Check className="h-3.5 w-3.5 text-emerald-500" />
                       ) : (
                         <Link2 className="h-3.5 w-3.5" />
@@ -800,24 +814,31 @@ export function App() {
                   </h2>
 
                   <p className="mt-3 text-[15px] text-[var(--foreground)]/88">
-                    加入社区、分享反馈或参与贡献：
+                    访问 Merach Design System Figma 源文件、更新日志与设计参考资料：
                   </p>
                   <ul className="mt-3 space-y-2 text-[15px]">
-                    {['GitHub Discussions', 'Discord', 'X/Twitter', '贡献指南'].map((link) => (
-                      <li key={link} className="flex items-center gap-2.5">
+                    {[
+                      { label: 'Merach Design System Figma 封面', nodeId: '14-2' },
+                      { label: 'Catalog 组件总览目录', nodeId: '2-25570' },
+                      { label: 'Changelog 更新日志', nodeId: '2-25761' },
+                      { label: 'Resources 设计素材资源', nodeId: '7-1223' },
+                      { label: 'Reference 竞品与规范参考', nodeId: '7-1380' },
+                    ].map((res) => (
+                      <li key={res.label} className="flex items-center gap-2.5">
                         <span className="h-1.5 w-1.5 rounded-full bg-[var(--muted-subtle)]" />
                         <a
-                          href="#get-involved"
-                          onClick={(e) => e.preventDefault()}
+                          href={getFigmaUrl(res.nodeId)}
+                          target="_blank"
+                          rel="noreferrer"
                           className="docs-link"
                         >
-                          {link}
+                          {res.label}
                         </a>
                       </li>
                     ))}
                   </ul>
                   <p className="mt-6 text-[13.5px] text-[var(--muted)]">
-                    Merach Design System · 灵活 · 降噪 · 统一
+                    Merach Design System · 参考 HeroUI Native 视觉演进 · 灵活 · 降噪 · 统一
                   </p>
                 </section>
 
@@ -1011,7 +1032,7 @@ export function App() {
               <ul className="space-y-2 text-[12.5px]">
                 {[
                   { label: '0. 组件总览 Catalog', id: 'components' },
-                  { label: '1. 原子层 Atoms (9)', id: 'atom-colors' },
+                  { label: '1. 原子层 Atoms (10)', id: 'atom-logo' },
                   { label: '2. 分子层 Molecules (42)', id: 'mol-button' },
                   { label: '3. 组织层 Organisms (22)', id: 'org-banner-fixed' },
                   { label: '4. 模板层 Templates (3)', id: 'tpl-teaser' },
@@ -1042,7 +1063,7 @@ export function App() {
               Design System
             </div>
             <p className="mt-2 text-[12px] leading-relaxed text-[var(--muted)]">
-              灵活 · 降噪 · 统一（78 项规范）
+              灵活 · 降噪 · 统一（{CATALOG_ITEMS.length} 项规范）
             </p>
             <button
               type="button"

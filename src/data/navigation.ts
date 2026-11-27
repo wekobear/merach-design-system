@@ -39,7 +39,8 @@ export interface SidebarItem {
   subGroup?: string;
   status?: ItemStatus;
   figmaNodeId?: string;
-  interactiveDemo?: 'button' | 'switch' | 'input' | 'tabs' | 'accordion' | 'dialog' | 'tokens';
+  figmaUrl?: string;
+  interactiveDemo?: 'logo' | 'colors' | 'typography' | 'button' | 'switch' | 'input' | 'tabs' | 'accordion' | 'dialog' | 'tokens';
 }
 
 export interface SidebarSubGroup {
@@ -60,7 +61,8 @@ export interface SidebarGroup {
 export const FIGMA_BASE_URL =
   'https://www.figma.com/design/ICXusNGlhn3qUZk3WOcxEd/Merach-Design-System?node-id=';
 
-export function getFigmaUrl(nodeId?: string): string {
+export function getFigmaUrl(nodeId?: string, customUrl?: string): string {
+  if (customUrl) return customUrl;
   return `${FIGMA_BASE_URL}${nodeId || '1-3'}`;
 }
 
@@ -80,8 +82,44 @@ export const MERACH_SIDEBAR: SidebarGroup[] = [
     title: '原子层 Atoms',
     subtitle: '全局样式与基础元素',
     items: [
-      { id: 'atom-colors', label: 'Colors 颜色', enName: 'Colors', cnName: '颜色', icon: 'palette', layer: 'atoms', status: 'documented', figmaNodeId: '1-3', interactiveDemo: 'tokens', description: '品牌色、中性灰阶、语义状态色及亮暗模式色彩系统。' },
-      { id: 'atom-typography', label: 'Typography 字体', enName: 'Typography', cnName: '字体', icon: 'type', layer: 'atoms', status: 'documented', figmaNodeId: '1-34335', interactiveDemo: 'tokens', description: '中英文字体家族、字号阶梯、字重与行高排版规范。' },
+      {
+        id: 'atom-logo',
+        label: 'Logo 品牌标识',
+        enName: 'Logo',
+        cnName: '品牌标识',
+        icon: 'badge',
+        layer: 'atoms',
+        status: 'done',
+        figmaNodeId: '353-2',
+        figmaUrl: 'https://www.figma.com/design/GAiHYmyJlpXesnb53zE737/MARECH-%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83?node-id=353-2',
+        interactiveDemo: 'logo',
+        description: 'Merach 官方终版品牌标识规范，涵盖中英文标准字、图形标、App 多形态图标、国家体育总局训练局联名标与 M 辅助图形。',
+      },
+      {
+        id: 'atom-colors',
+        label: 'Colors 颜色',
+        enName: 'Colors',
+        cnName: '颜色',
+        icon: 'palette',
+        layer: 'atoms',
+        status: 'done',
+        figmaNodeId: '1-2',
+        figmaUrl: 'https://www.figma.com/design/GAiHYmyJlpXesnb53zE737/MARECH-%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83?node-id=1-2',
+        interactiveDemo: 'colors',
+        description: 'Merach 官方品牌色谱（11 阶无彩色与星河蓝/科技光）、画面色彩比例规范（≤6% / ≤30% / ≤3%）及 5 大运动性能辅助色。',
+      },
+      {
+        id: 'atom-typography',
+        label: 'Typography 字体',
+        enName: 'Typography',
+        cnName: '字体',
+        icon: 'type',
+        layer: 'atoms',
+        status: 'done',
+        figmaNodeId: '1-34335',
+        interactiveDemo: 'typography',
+        description: '全端采用开源无衬线字体 Inter（OFL 1.1 免费商用），定义 5 档字重、9 阶字号标尺、负字距标题规则及运动数据等宽数字规范。',
+      },
       { id: 'atom-layout', label: 'Layout 布局', enName: 'Layout', cnName: '布局 / 栅栏 / 断点 / 间距', icon: 'columns', layer: 'atoms', status: 'documented', figmaNodeId: '1-36530', description: '响应式栅格系统、PC / Pad / MO 断点规则与基础间距体系。' },
       { id: 'atom-radius', label: 'Radius 圆角', enName: 'Radius', cnName: '圆角', icon: 'corner', layer: 'atoms', status: 'documented', figmaNodeId: '1-64289', interactiveDemo: 'tokens', description: '按钮、输入框、卡片与浮层容器的统一圆角层级。' },
       { id: 'atom-icon', label: 'Icon 图标', enName: 'Icon', cnName: '图标', icon: 'shapes', layer: 'atoms', status: 'documented', figmaNodeId: '1-168953', description: '线性与面性图标栅格、描边粗细与尺寸规范。' },
@@ -269,20 +307,25 @@ export const ITEM_BY_ID: Record<string, SidebarItem> = Object.fromEntries(
 );
 
 export const INTRO_TOC = [
-  { id: 'why-heroui-native', label: '为什么选择 HeroUI Native?' },
-  { id: 'crafted-library', label: '一个精心打造的组件库，而非复制粘贴' },
-  { id: 'ecosystem', label: 'HeroUI 生态' },
+  { id: 'why-merach-ds', label: '为什么构建 Merach Design System？' },
+  { id: 'evolving-system', label: '面向演进的设计系统，而非零散拼贴' },
+  { id: 'atomic-architecture', label: '原子设计五层体系' },
   { id: 'faq', label: '常见问题' },
-  { id: 'get-involved', label: '参与其中' },
+  { id: 'resources', label: '设计协作与资源' },
 ];
 
-export const LLM_PROMPT_MARKDOWN = `# Merach Design System — 组件库规范
+export const LLM_PROMPT_MARKDOWN = `# Merach Design System — 设计系统与组件库规范
 
-遵循原子设计五层体系（Atoms → Molecules → Organisms → Templates → Pages），核心设计原则：灵活 · 降噪 · 统一。
+Merach 麦瑞克全端 UI 设计系统与组件库，参考 HeroUI Native 的视觉质感与微交互理念演进，遵循原子设计五层体系（Atoms → Molecules → Organisms → Templates → Pages）。
 
-## 目录结构统计
-- 原子层 Atoms：9 项（颜色、字体、布局、圆角、图标、效果、物料规范、图片、水印）
-- 分子层 Molecules：42 项（通用按钮 3、输入类 6、选择类 12、数据展示 6、局部导航 5、通知反馈 10）
-- 组织层 Organisms：22 项（通用复合组件 16、业务区块 6）
-- 模板层 Templates：3 项（Teaser、EDM、Home page）
-- 页面层 Pages：2 项（Campaign 落地页、EDM 邮件）`;
+## 核心设计原则
+- 灵活（Flexible）：通过原子化组合与插槽机制适配官网、商城、移动端及营销活动。
+- 降噪（Minimal）：柔和画布底色 (#F6F6F6 / Dark #0A0A0C) + 纯白浮层 (#FFFFFF) + 三层微阴影，克制去冗。
+- 统一（Consistent）：Design Tokens 与 Figma 源文件 1:1 映射，确保设计与研发高度一致。
+
+## 五层目录结构（共 78 项）
+- 原子层 Atoms (9)：Colors、Typography、Layout、Radius、Icon、Effects、Material、Image、Watermark
+- 分子层 Molecules (42)：通用按钮 (3)、输入类 (6)、选择类 (12)、数据展示 (6)、局部导航 (5)、通知反馈 (10)
+- 组织层 Organisms (22)：通用复合组件 (16)、业务区块 (6)
+- 模板层 Templates (3)：Teaser 预热活动模版、EDM 电子邮件行销、Home page 首页物料
+- 页面层 Pages (2)：Campaign 落地页、EDM 邮件`;

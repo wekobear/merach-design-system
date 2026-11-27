@@ -10,6 +10,9 @@ import {
 } from '../data/navigation';
 import { ComponentShowcase } from './ComponentShowcase';
 import { DesignTokensView } from './DesignTokensView';
+import { LogoSpecView } from './LogoSpecView';
+import { MerachColorsView } from './MerachColorsView';
+import { TypographySpecView } from './TypographySpecView';
 import type { AccentKey } from '../data/navigation';
 
 export const StatusBadge: React.FC<{ status?: ItemStatus; compact?: boolean }> = ({
@@ -75,13 +78,16 @@ export const CatalogOverview: React.FC<CatalogOverviewProps> = ({ onSelectItem }
     todo: CATALOG_ITEMS.filter((i) => i.status === 'todo').length,
   };
 
+  const countByLayer = (l: Exclude<LayerId, 'getting-started'>) =>
+    CATALOG_ITEMS.filter((i) => i.layer === l).length;
+
   const layers: Array<{ key: 'all' | Exclude<LayerId, 'getting-started'>; label: string }> = [
     { key: 'all', label: `全部 (${CATALOG_ITEMS.length})` },
-    { key: 'atoms', label: '原子层 (9)' },
-    { key: 'molecules', label: '分子层 (42)' },
-    { key: 'organisms', label: '组织层 (22)' },
-    { key: 'templates', label: '模板层 (3)' },
-    { key: 'pages', label: '页面层 (2)' },
+    { key: 'atoms', label: `原子层 (${countByLayer('atoms')})` },
+    { key: 'molecules', label: `分子层 (${countByLayer('molecules')})` },
+    { key: 'organisms', label: `组织层 (${countByLayer('organisms')})` },
+    { key: 'templates', label: `模板层 (${countByLayer('templates')})` },
+    { key: 'pages', label: `页面层 (${countByLayer('pages')})` },
   ];
 
   const filtered =
@@ -224,9 +230,9 @@ export const CatalogItemDetail: React.FC<CatalogItemDetailProps> = ({
         </div>
 
         <div className="flex items-center gap-2">
-          {item.figmaNodeId && (
+          {(item.figmaNodeId || item.figmaUrl) && (
             <a
-              href={getFigmaUrl(item.figmaNodeId)}
+              href={getFigmaUrl(item.figmaNodeId, item.figmaUrl)}
               target="_blank"
               rel="noreferrer"
               className="hero-pill inline-flex h-[32px] items-center gap-1.5 rounded-full px-3 text-[12px] font-medium"
@@ -279,7 +285,13 @@ export const CatalogItemDetail: React.FC<CatalogItemDetailProps> = ({
       </div>
 
       {/* Interactive Live Section when available */}
-      {item.interactiveDemo === 'tokens' ? (
+      {item.interactiveDemo === 'logo' ? (
+        <LogoSpecView />
+      ) : item.interactiveDemo === 'colors' ? (
+        <MerachColorsView />
+      ) : item.interactiveDemo === 'typography' ? (
+        <TypographySpecView />
+      ) : item.interactiveDemo === 'tokens' ? (
         <DesignTokensView
           accent={accent}
           onSelectAccent={onSelectAccent}

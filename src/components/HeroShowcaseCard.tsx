@@ -4,14 +4,16 @@ import { HeroWordmark } from './HeroLogo';
 
 interface HeroShowcaseCardProps {
   onOpenComponents: () => void;
-  onCycleAccent: () => void;
+  onOpenFoundations: () => void;
   platform: 'web' | 'native';
+  lang?: 'CN' | 'EN';
 }
 
 export const HeroShowcaseCard: React.FC<HeroShowcaseCardProps> = ({
   onOpenComponents,
-  onCycleAccent,
+  onOpenFoundations,
   platform,
+  lang = 'CN',
 }) => {
   const [phoneDark, setPhoneDark] = useState(false);
 
@@ -24,7 +26,7 @@ export const HeroShowcaseCard: React.FC<HeroShowcaseCardProps> = ({
         minHeight: '356px',
       }}
     >
-      {/* Subtle top-left isometric dashed wireframe background matching HeroUI banner */}
+      {/* Subtle top-left isometric dashed wireframe background */}
       <svg
         className="pointer-events-none absolute -top-2 -left-1 h-[240px] w-[260px] text-[var(--border)] opacity-75"
         viewBox="0 0 260 240"
@@ -58,9 +60,11 @@ export const HeroShowcaseCard: React.FC<HeroShowcaseCardProps> = ({
       <div className="relative z-10 flex h-full min-h-[356px] flex-col justify-between gap-8 px-8 pt-8 md:flex-row md:items-end md:px-10">
         {/* Bottom-left branding */}
         <div className="flex flex-col justify-end pb-9 pt-12 md:pt-0">
-          <HeroWordmark size="lg" badge={platform === 'native' ? 'Native' : 'v3 Web'} />
-          <p className="mt-4 text-[21px] font-medium tracking-[-0.025em] text-[var(--foreground)]">
-            Never start from scratch again.
+          <HeroWordmark size="lg" badge={platform === 'native' ? 'Native' : 'Web UI'} />
+          <p className="mt-4 text-[19px] font-medium tracking-[-0.02em] text-[var(--foreground)]">
+            {lang === 'CN'
+              ? '灵活 · 降噪 · 统一，让设计不再从零开始。'
+              : 'Flexible. Minimal. Consistent.'}
           </p>
         </div>
 
@@ -137,26 +141,26 @@ export const HeroShowcaseCard: React.FC<HeroShowcaseCardProps> = ({
                       Components
                     </div>
                     <div className="mt-0.5 text-[10px] opacity-60">
-                      Explore all components
+                      {lang === 'CN' ? '探索 78 项原子化组件' : 'Explore 78 Merach components'}
                     </div>
                   </div>
                   <ArrowUpRight className="h-3.5 w-3.5 opacity-60 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </div>
               </button>
 
-              {/* Themes Card */}
+              {/* Foundations / Tokens Card */}
               <button
                 type="button"
-                onClick={onCycleAccent}
+                onClick={onOpenFoundations}
                 className="phone-card-themes hero-pressable group relative flex h-[104px] w-full cursor-pointer flex-col justify-end overflow-hidden rounded-[16px] border border-black/[0.04] p-3.5 text-left shadow-[0_2px_10px_rgba(0,0,0,0.03)] dark:border-white/[0.07]"
               >
                 <div className="flex items-end justify-between">
                   <div>
                     <div className="text-[14px] font-semibold tracking-[-0.02em] leading-tight">
-                      Themes
+                      Foundations
                     </div>
                     <div className="mt-0.5 text-[10px] opacity-60">
-                      Try different themes
+                      {lang === 'CN' ? '色彩、圆角与表面阴影规范' : 'Colors, radius & shadows'}
                     </div>
                   </div>
                   <ArrowUpRight className="h-3.5 w-3.5 opacity-60 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

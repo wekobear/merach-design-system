@@ -39,31 +39,31 @@ export const ComponentShowcase: React.FC<ComponentShowcaseProps> = ({
   const sectionHeading: Record<string, { title: string; subtitle: string }> = {
     components: {
       title: '组件预览',
-      subtitle: '基于复刻的 HeroUI v3 视觉体系构建的交互式基础组件，可直接作为你自有组件库的样式基线。',
+      subtitle: 'Merach Design System 参考 HeroUI Native 柔和表面与微交互理念演进而来的基础交互组件。',
     },
     button: {
       title: 'Button 按钮',
-      subtitle: '具备轻触回弹动画（Scale Spring）、柔和表面阴影与清晰层次的交互按钮。',
+      subtitle: '参考 HeroUI Native 的轻触回弹动画（Scale Spring）、柔和表面阴影与清晰操作层级演进。',
     },
     switch: {
       title: 'Switch 开关',
-      subtitle: '面向触控与桌面双端优化的胶囊开关控件，平滑过渡状态色。',
+      subtitle: '面向 Merach 移动端与 Web 双端优化的胶囊开关控件，具备平滑阻尼切换体验。',
     },
     input: {
       title: 'Input 输入框',
-      subtitle: '采用 12px field-radius、极细表面阴影与平滑焦点环的表单输入组件。',
+      subtitle: '采用 12px field-radius、低噪点画布底色与平滑聚焦描边的 Merach 表单输入控件。',
     },
     tabs: {
-      title: 'Tabs 标签页',
-      subtitle: '胶囊分段容器与纯白浮起激活态，呼应 HeroUI 标志性分段切换视觉。',
+      title: 'Tabs 选项卡',
+      subtitle: '胶囊分段容器与纯白浮起激活态，延续降噪、克制的视觉层级。',
     },
     accordion: {
-      title: 'Accordion 手风琴',
-      subtitle: '用于 FAQ 与可折叠信息分组的轻量级容器。',
+      title: 'Collapse 折叠面板',
+      subtitle: '用于商品参数、FAQ 与可折叠信息分组的轻量级容器。',
     },
     dialog: {
-      title: 'Dialog 对话框',
-      subtitle: '使用 overlay-shadow 与高通透毛玻璃遮罩呈现聚焦操作。',
+      title: 'Dialog 弹窗',
+      subtitle: '采用 overlay-shadow 多层柔影与高通透毛玻璃遮罩，聚焦关键操作反馈。',
     },
   };
 
@@ -87,7 +87,7 @@ export const ComponentShowcase: React.FC<ComponentShowcaseProps> = ({
         <div className="mb-4 flex items-center justify-between">
           <div>
             <h2 className="text-[15px] font-semibold text-[var(--foreground)]">Button 按钮变体</h2>
-            <p className="text-[13px] text-[var(--muted)]">点击体验 HeroUI 标志性的轻触微缩放（scale 0.965）与配色系统</p>
+            <p className="text-[13px] text-[var(--muted)]">参考 HeroUI Native 轻触微缩放（scale 0.965）演进的 Merach 按钮交互态</p>
           </div>
           <span className="rounded-full bg-[var(--default)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--muted)]">
             Interactive
@@ -197,8 +197,8 @@ export const ComponentShowcase: React.FC<ComponentShowcaseProps> = ({
         {/* Tabs & Chips Card */}
         <section className="hero-surface flex flex-col justify-between rounded-[16px] p-6">
           <div>
-            <h2 className="text-[15px] font-semibold text-[var(--foreground)]">Tabs 分段标签页</h2>
-            <p className="mt-0.5 mb-5 text-[13px] text-[var(--muted)]">与左侧导航栏一致的胶囊分段体验</p>
+            <h2 className="text-[15px] font-semibold text-[var(--foreground)]">Tabs 分段选项卡</h2>
+            <p className="mt-0.5 mb-5 text-[13px] text-[var(--muted)]">与平台切换一致的胶囊浮起分段体验</p>
 
             <div className="inline-flex w-full rounded-full bg-[var(--default)] p-1">
               {(
@@ -258,7 +258,7 @@ export const ComponentShowcase: React.FC<ComponentShowcaseProps> = ({
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div>
             <label className="mb-1.5 block text-[12.5px] font-medium text-[var(--foreground)]">
-              组件库名称
+              产品或组件检索
             </label>
             <div className="relative">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" />
@@ -266,7 +266,7 @@ export const ComponentShowcase: React.FC<ComponentShowcaseProps> = ({
                 type="text"
                 value={inputVal}
                 onChange={(e) => setInputVal(e.target.value)}
-                placeholder="例如：AuraUI / Nova Design..."
+                placeholder="例如：Merach 产品卡片 / Price Label..."
                 className="h-10 w-full rounded-[12px] border border-[var(--border)] bg-[var(--background)] pl-9 pr-3 text-[13.5px] text-[var(--foreground)] placeholder:text-[var(--muted-subtle)] focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-soft)] transition-all"
               />
             </div>
@@ -274,13 +274,13 @@ export const ComponentShowcase: React.FC<ComponentShowcaseProps> = ({
 
           <div>
             <label className="mb-1.5 block text-[12.5px] font-medium text-[var(--foreground)]">
-              NPM 包作用域
+              Merach 组件包名
             </label>
             <div className="relative">
               <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" />
               <input
                 type="text"
-                defaultValue="@my-org/ui"
+                defaultValue="@merach/ui"
                 className="h-10 w-full rounded-[12px] border border-[var(--border)] bg-[var(--background)] pl-9 pr-3 font-mono text-[13px] text-[var(--foreground)] focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-soft)] transition-all"
               />
             </div>
@@ -289,7 +289,7 @@ export const ComponentShowcase: React.FC<ComponentShowcaseProps> = ({
 
         <div className="mt-5 flex items-center justify-between border-t border-[var(--separator)] pt-4">
           <span className="text-[13px] text-[var(--muted)]">
-            {inputVal ? `预览品牌名：${inputVal}` : '试试点击右侧按钮体验 HeroUI 风格 Dialog'}
+            {inputVal ? `当前检索：${inputVal}` : '点击右侧按钮预览 Merach Dialog 浮层交互'}
           </span>
           <button
             type="button"
@@ -301,22 +301,22 @@ export const ComponentShowcase: React.FC<ComponentShowcaseProps> = ({
         </div>
       </section>
 
-      {/* 4. Accordion */}
+      {/* 4. Collapse / Accordion */}
       <section className="hero-surface rounded-[16px] p-6">
-        <h2 className="mb-3 text-[15px] font-semibold text-[var(--foreground)]">Accordion 手风琴</h2>
+        <h2 className="mb-3 text-[15px] font-semibold text-[var(--foreground)]">Collapse 折叠面板</h2>
         <div className="divide-y divide-[var(--separator)]">
           {[
             {
-              q: '如何基于这套视觉风格扩展自己的组件库？',
-              a: '所有核心表面、圆角、阴影和主题色均已抽象到 src/index.css 的 CSS 变量中。只需修改 --accent、--radius 与品牌名称，即可一键换肤为你的专属组件库。',
+              q: 'Merach 组件库如何参考 HeroUI Native 进行演进？',
+              a: '吸收了 HeroUI Native 低噪点三层表面、微阴影卡片与弹性触控动效，同时结合 Merach 的原子设计五层体系扩展出价格标签、产品卡片、官网 Banner 与活动模板等专属业务模块。',
             },
             {
-              q: '为什么卡片看起来很通透但不显单薄？',
-              a: '关键在于 #F6F6F6 的柔和画布底色 + #FFFFFF 的纯白表面，再配合三层极细 --surface-shadow 模拟真实微抬升质感，而不是生硬的 1px 深灰边框。',
+              q: '为什么界面看起来通透克制而不显单薄？',
+              a: '依托「降噪」原则，使用 #F6F6F6 柔和画布底色 + #FFFFFF 纯白浮层，再配合三层极细 --surface-shadow 营造自然层次，替代传统生硬描边。',
             },
             {
-              q: '是否支持暗色模式与多主题色？',
-              a: '支持！点击右上角主题按钮或彩色圆点，可以实时切换亮色/暗色以及 6 套强调色预设。',
+              q: '如何保证设计与研发两端样式完全统一？',
+              a: '所有核心色板、圆角、阴影与断点均沉淀为统一 Design Tokens，并与 Merach-Design-System Figma 源文件节点一一对应。',
             },
           ].map((item, idx) => {
             const isOpen = openAccordion === idx;
@@ -357,7 +357,7 @@ export const ComponentShowcase: React.FC<ComponentShowcaseProps> = ({
           >
             <div className="flex items-start justify-between">
               <h3 className="text-[17px] font-semibold text-[var(--foreground)]">
-                创建你的组件库模板
+                Merach Dialog 交互预览
               </h3>
               <button
                 type="button"
@@ -368,7 +368,7 @@ export const ComponentShowcase: React.FC<ComponentShowcaseProps> = ({
               </button>
             </div>
             <p className="mt-2 text-[13.5px] leading-relaxed text-[var(--muted)]">
-              该 Dialog 使用了与 HeroUI 一致的 20px 圆角与多层柔和投影（overlay-shadow），兼具克制感与现代精致度。
+              该 Dialog 参考 HeroUI 浮层规范演进，采用 20px 圆角与多层柔和投影（overlay-shadow），兼顾清晰层级与品牌克制感。
             </p>
             <div className="mt-6 flex justify-end gap-2">
               <button
