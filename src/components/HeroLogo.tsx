@@ -10,6 +10,8 @@ interface HeroWordmarkProps {
  * MERACH Brand Wordmark using exact Figma-exported SVG assets
  * (node 131763:3578 black for light mode, 131763:3576 white for dark mode)
  */
+const BASE = import.meta.env.BASE_URL;
+
 export const HeroWordmark: React.FC<HeroWordmarkProps> = ({
   size = 'sm',
   badge,
@@ -21,7 +23,7 @@ export const HeroWordmark: React.FC<HeroWordmarkProps> = ({
     if (forceDark === true) {
       return (
         <img
-          src="/assets/merach-wordmark-light.svg"
+          src={`${BASE}assets/merach-wordmark-light.svg`}
           alt="MERACH"
           className={`${heightClass} w-auto object-contain`}
         />
@@ -30,7 +32,7 @@ export const HeroWordmark: React.FC<HeroWordmarkProps> = ({
     if (forceDark === false) {
       return (
         <img
-          src="/assets/merach-wordmark-dark.svg"
+          src={`${BASE}assets/merach-wordmark-dark.svg`}
           alt="MERACH"
           className={`${heightClass} w-auto object-contain`}
         />
@@ -39,12 +41,12 @@ export const HeroWordmark: React.FC<HeroWordmarkProps> = ({
     return (
       <>
         <img
-          src="/assets/merach-wordmark-dark.svg"
+          src={`${BASE}assets/merach-wordmark-dark.svg`}
           alt="MERACH"
           className={`${heightClass} w-auto object-contain block dark:hidden`}
         />
         <img
-          src="/assets/merach-wordmark-light.svg"
+          src={`${BASE}assets/merach-wordmark-light.svg`}
           alt="MERACH"
           className={`${heightClass} w-auto object-contain hidden dark:block`}
         />

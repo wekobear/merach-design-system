@@ -94,7 +94,7 @@ export const ProductCard: React.FC<MerachProductCardProps> = ({
           {image ?? (
             <div className="relative flex h-full w-full items-center justify-center overflow-hidden px-6" aria-hidden>
               <img
-                src="/assets/logo/logo-emblem.svg"
+                src={`${import.meta.env.BASE_URL}assets/logo/logo-emblem.svg`}
                 alt=""
                 className="pointer-events-none absolute -bottom-6 right-0 h-[110%] w-auto opacity-35 dark:opacity-20"
               />

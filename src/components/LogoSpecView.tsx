@@ -1,3 +1,4 @@
+const asset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
 import React, { useState } from 'react';
 import {
   Check,
@@ -177,13 +178,13 @@ export const LogoSpecView: React.FC = () => {
             subtitle="Primary English Wordmark"
             usage="适用于品牌官网导航栏、海外站、App 顶部标识及硬件产品丝印等主视觉场景。"
             dimensions="870.7 × 112.5"
-            downloadHref="/assets/logo/logo-en.svg"
+            downloadHref={asset('/assets/logo/logo-en.svg')}
             downloadName="merach-logo-en.svg"
             previewBg={previewBg}
             invertOnDark
           >
             <img
-              src="/assets/logo/logo-en.svg"
+              src={asset('/assets/logo/logo-en.svg')}
               alt="MERACH 英文标准字"
               className="max-h-[36px] max-w-[230px] w-auto object-contain"
             />
@@ -194,13 +195,13 @@ export const LogoSpecView: React.FC = () => {
             subtitle="Primary Chinese Wordmark"
             usage="适用于国内电商旗舰店、中文官网活动主图、线下门店及中文传播物料。"
             dimensions="607.6 × 142.6"
-            downloadHref="/assets/logo/logo-cn.svg"
+            downloadHref={asset('/assets/logo/logo-cn.svg')}
             downloadName="merach-logo-cn.svg"
             previewBg={previewBg}
             invertOnDark
           >
             <img
-              src="/assets/logo/logo-cn.svg"
+              src={asset('/assets/logo/logo-cn.svg')}
               alt="麦瑞克 中文标准字"
               className="max-h-[48px] max-w-[210px] w-auto object-contain"
             />
@@ -211,13 +212,13 @@ export const LogoSpecView: React.FC = () => {
             subtitle="Brand Icon Mark"
             usage="由动感折角与飞翼形态构成，日常海报与界面中以星河蓝（#14C3FF）与字形标捆绑使用。"
             dimensions="303.8 × 180"
-            downloadHref="/assets/logo/logo-symbol.svg"
+            downloadHref={asset('/assets/logo/logo-symbol.svg')}
             downloadName="merach-logo-symbol.svg"
             previewBg={previewBg}
             invertOnDark
           >
             <img
-              src="/assets/logo/logo-symbol.svg"
+              src={asset('/assets/logo/logo-symbol.svg')}
               alt="Merach 图形标志"
               className="max-h-[66px] w-auto object-contain"
             />
@@ -228,19 +229,19 @@ export const LogoSpecView: React.FC = () => {
             subtitle="Stacked Bilingual Lockup"
             usage="中英文黄金比例锁定组合，适用于产品外包装、品牌画册、展板及正式背书场合。"
             dimensions="436 × 180.5"
-            downloadHref="/assets/logo/logo-stacked-cn.svg"
+            downloadHref={asset('/assets/logo/logo-stacked-cn.svg')}
             downloadName="merach-logo-stacked-cn.svg"
             previewBg={previewBg}
             invertOnDark
           >
             <div className="relative w-[176px]" style={{ aspectRatio: '436 / 180.52' }}>
               <img
-                src="/assets/logo/logo-stacked-cn.svg"
+                src={asset('/assets/logo/logo-stacked-cn.svg')}
                 alt="麦瑞克"
                 className="absolute left-[0.15%] top-0 h-[56.61%] w-[99.85%] object-contain"
               />
               <img
-                src="/assets/logo/logo-stacked-en.svg"
+                src={asset('/assets/logo/logo-stacked-en.svg')}
                 alt="MERACH"
                 className="absolute bottom-0 left-0 h-[30.92%] w-[99.09%] object-contain"
               />
@@ -281,7 +282,7 @@ export const LogoSpecView: React.FC = () => {
               <div className="flex flex-col items-center gap-2">
                 <div className="flex items-center gap-2 border-y border-dashed border-[#006FEE]/40 py-1">
                   <img
-                    src="/assets/logo/logo-en.svg"
+                    src={asset('/assets/logo/logo-en.svg')}
                     alt="MERACH"
                     className="h-[24px] w-auto object-contain"
                   />
@@ -296,8 +297,8 @@ export const LogoSpecView: React.FC = () => {
                   <span
                     className="inline-block h-[30px] w-[51px] bg-[#14C3FF]"
                     style={{
-                      WebkitMaskImage: 'url(/assets/logo/logo-symbol.svg)',
-                      maskImage: 'url(/assets/logo/logo-symbol.svg)',
+                      WebkitMaskImage: `url(${asset('/assets/logo/logo-symbol.svg')})`,
+                      maskImage: `url(${asset('/assets/logo/logo-symbol.svg')})`,
                       WebkitMaskSize: 'contain',
                       maskSize: 'contain',
                       WebkitMaskRepeat: 'no-repeat',
@@ -335,7 +336,7 @@ export const LogoSpecView: React.FC = () => {
               <div className="flex flex-col items-center gap-2">
                 <div className="flex items-center gap-2 border-y border-dashed border-[#006FEE]/40 py-1">
                   <img
-                    src="/assets/logo/logo-cn.svg"
+                    src={asset('/assets/logo/logo-cn.svg')}
                     alt="麦瑞克"
                     className="h-[30px] w-auto object-contain"
                   />
@@ -350,8 +351,8 @@ export const LogoSpecView: React.FC = () => {
                   <span
                     className="inline-block h-[33px] w-[56px] bg-[#14C3FF]"
                     style={{
-                      WebkitMaskImage: 'url(/assets/logo/logo-symbol.svg)',
-                      maskImage: 'url(/assets/logo/logo-symbol.svg)',
+                      WebkitMaskImage: `url(${asset('/assets/logo/logo-symbol.svg')})`,
+                      maskImage: `url(${asset('/assets/logo/logo-symbol.svg')})`,
                       WebkitMaskSize: 'contain',
                       maskSize: 'contain',
                       WebkitMaskRepeat: 'no-repeat',
@@ -396,8 +397,8 @@ export const LogoSpecView: React.FC = () => {
                 <span
                   className="inline-block h-[22px] w-[37px] shrink-0 bg-[#14C3FF]"
                   style={{
-                    WebkitMaskImage: 'url(/assets/logo/logo-symbol.svg)',
-                    maskImage: 'url(/assets/logo/logo-symbol.svg)',
+                    WebkitMaskImage: `url(${asset('/assets/logo/logo-symbol.svg')})`,
+                    maskImage: `url(${asset('/assets/logo/logo-symbol.svg')})`,
                     WebkitMaskSize: 'contain',
                     maskSize: 'contain',
                     WebkitMaskRepeat: 'no-repeat',
@@ -406,14 +407,14 @@ export const LogoSpecView: React.FC = () => {
                     maskPosition: 'center',
                   }}
                 />
-                <img src="/assets/logo/logo-en.svg" alt="MERACH" className="h-[17px] w-auto" />
+                <img src={asset('/assets/logo/logo-en.svg')} alt="MERACH" className="h-[17px] w-auto" />
               </div>
               <div className="flex h-[96px] flex-col items-center justify-center gap-2 rounded-[12px] border border-[var(--border)] bg-white px-4">
                 <span
                   className="inline-block h-[24px] w-[40px] bg-[#14C3FF]"
                   style={{
-                    WebkitMaskImage: 'url(/assets/logo/logo-symbol.svg)',
-                    maskImage: 'url(/assets/logo/logo-symbol.svg)',
+                    WebkitMaskImage: `url(${asset('/assets/logo/logo-symbol.svg')})`,
+                    maskImage: `url(${asset('/assets/logo/logo-symbol.svg')})`,
                     WebkitMaskSize: 'contain',
                     maskSize: 'contain',
                     WebkitMaskRepeat: 'no-repeat',
@@ -422,7 +423,7 @@ export const LogoSpecView: React.FC = () => {
                     maskPosition: 'center',
                   }}
                 />
-                <img src="/assets/logo/logo-en.svg" alt="MERACH" className="h-[18px] w-auto" />
+                <img src={asset('/assets/logo/logo-en.svg')} alt="MERACH" className="h-[18px] w-auto" />
               </div>
             </div>
           </div>
@@ -436,8 +437,8 @@ export const LogoSpecView: React.FC = () => {
                 <span
                   className="inline-block h-[24px] w-[40px] shrink-0 bg-[#14C3FF]"
                   style={{
-                    WebkitMaskImage: 'url(/assets/logo/logo-symbol.svg)',
-                    maskImage: 'url(/assets/logo/logo-symbol.svg)',
+                    WebkitMaskImage: `url(${asset('/assets/logo/logo-symbol.svg')})`,
+                    maskImage: `url(${asset('/assets/logo/logo-symbol.svg')})`,
                     WebkitMaskSize: 'contain',
                     maskSize: 'contain',
                     WebkitMaskRepeat: 'no-repeat',
@@ -446,14 +447,14 @@ export const LogoSpecView: React.FC = () => {
                     maskPosition: 'center',
                   }}
                 />
-                <img src="/assets/logo/logo-cn.svg" alt="麦瑞克" className="h-[22px] w-auto" />
+                <img src={asset('/assets/logo/logo-cn.svg')} alt="麦瑞克" className="h-[22px] w-auto" />
               </div>
               <div className="flex h-[96px] flex-col items-center justify-center gap-2 rounded-[12px] border border-[var(--border)] bg-white px-4">
                 <span
                   className="inline-block h-[24px] w-[40px] bg-[#14C3FF]"
                   style={{
-                    WebkitMaskImage: 'url(/assets/logo/logo-symbol.svg)',
-                    maskImage: 'url(/assets/logo/logo-symbol.svg)',
+                    WebkitMaskImage: `url(${asset('/assets/logo/logo-symbol.svg')})`,
+                    maskImage: `url(${asset('/assets/logo/logo-symbol.svg')})`,
                     WebkitMaskSize: 'contain',
                     maskSize: 'contain',
                     WebkitMaskRepeat: 'no-repeat',
@@ -462,7 +463,7 @@ export const LogoSpecView: React.FC = () => {
                     maskPosition: 'center',
                   }}
                 />
-                <img src="/assets/logo/logo-cn.svg" alt="麦瑞克" className="h-[24px] w-auto" />
+                <img src={asset('/assets/logo/logo-cn.svg')} alt="麦瑞克" className="h-[24px] w-auto" />
               </div>
             </div>
           </div>
@@ -475,13 +476,13 @@ export const LogoSpecView: React.FC = () => {
             subtitle="NSTC × 麦瑞克 合作伙伴"
             usage="适用于国内新品发布会、电商详情页权威背书区块与线下体验店物料。"
             dimensions="601.5 × 257.1"
-            downloadHref="/assets/logo/logo-lockup-cn.svg"
+            downloadHref={asset('/assets/logo/logo-lockup-cn.svg')}
             downloadName="merach-nstc-lockup-cn.svg"
             previewBg={previewBg}
             forceLightCanvas
           >
             <img
-              src="/assets/logo/logo-lockup-cn.svg"
+              src={asset('/assets/logo/logo-lockup-cn.svg')}
               alt="体育·训练局合作伙伴 麦瑞克"
               className="max-h-[112px] max-w-[260px] w-auto object-contain"
             />
@@ -492,13 +493,13 @@ export const LogoSpecView: React.FC = () => {
             subtitle="NSTC × MERACH 合作伙伴"
             usage="适用于国际传播、英文产品包装背书及国际化官网页面展示。"
             dimensions="719.9 × 261.6"
-            downloadHref="/assets/logo/logo-lockup-en.svg"
+            downloadHref={asset('/assets/logo/logo-lockup-en.svg')}
             downloadName="merach-nstc-lockup-en.svg"
             previewBg={previewBg}
             forceLightCanvas
           >
             <img
-              src="/assets/logo/logo-lockup-en.svg"
+              src={asset('/assets/logo/logo-lockup-en.svg')}
               alt="体育·训练局合作伙伴 MERACH"
               className="max-h-[108px] max-w-[280px] w-auto object-contain"
             />
@@ -523,21 +524,21 @@ export const LogoSpecView: React.FC = () => {
               title: '方形标准标',
               sub: 'Square · 1:1',
               desc: '适用于桌面快捷图标、方形展示位及平台自动裁切源图。',
-              src: '/assets/logo/logo-app-square.svg',
+              src: asset('/assets/logo/logo-app-square.svg'),
               file: 'merach-app-square.svg',
             },
             {
               title: '圆角应用图标',
               sub: 'Rounded · App Icon',
               desc: '适用于 iOS / Android 应用商店、官网下载引导与系统卡片。',
-              src: '/assets/logo/logo-app-rounded.svg',
+              src: asset('/assets/logo/logo-app-rounded.svg'),
               file: 'merach-app-rounded.svg',
             },
             {
               title: '圆形头像图标',
               sub: 'Circle · Avatar',
               desc: '适用于公众号、小红书、抖音等社媒官方账号与客服头像。',
-              src: '/assets/logo/logo-app-circle.svg',
+              src: asset('/assets/logo/logo-app-circle.svg'),
               file: 'merach-app-circle.svg',
             },
           ].map((item) => (
@@ -604,13 +605,13 @@ export const LogoSpecView: React.FC = () => {
           subtitle="Brand Supergraphic · 科技光感（#B4DEFF 渐隐）"
           usage="仅建议用于画面影调与背景氛围延展（科技光感整体占比 ≤ 30%），配合人物或产品主体增强层次感。"
           dimensions="770.7 × 454.9"
-          downloadHref="/assets/logo/logo-emblem.svg"
+          downloadHref={asset('/assets/logo/logo-emblem.svg')}
           downloadName="merach-supergraphic-m.svg"
           previewBg={previewBg}
           forceLightCanvas
         >
           <img
-            src="/assets/logo/logo-emblem.svg"
+            src={asset('/assets/logo/logo-emblem.svg')}
             alt="Merach M 渐变辅助图形"
             className="max-h-[136px] w-auto object-contain"
           />
@@ -628,7 +629,7 @@ export const LogoSpecView: React.FC = () => {
           </div>
           <div className="bg-white p-3">
             <img
-              src="/assets/logo/supergraphic-3x4-example.png"
+              src={asset('/assets/logo/supergraphic-3x4-example.png')}
               alt="字母 M 符号裁切与识别一致性 3:4 应用示意"
               className="w-full rounded-[10px] object-contain"
             />
@@ -718,7 +719,7 @@ export const LogoSpecView: React.FC = () => {
 
             {videoVariant === 'wordmark' ? (
               <img
-                src="/assets/merach-wordmark-light.svg"
+                src={asset('/assets/merach-wordmark-light.svg')}
                 alt="MERACH 视频片尾"
                 style={{
                   width: videoOrientation === 'landscape' ? '27.4%' : '48.7%',
@@ -731,8 +732,8 @@ export const LogoSpecView: React.FC = () => {
                 style={{
                   width: videoOrientation === 'landscape' ? '10.4%' : '18.5%',
                   aspectRatio: '199.3 / 120',
-                  WebkitMaskImage: 'url(/assets/logo/logo-symbol.svg)',
-                  maskImage: 'url(/assets/logo/logo-symbol.svg)',
+                  WebkitMaskImage: `url(${asset('/assets/logo/logo-symbol.svg')})`,
+                  maskImage: `url(${asset('/assets/logo/logo-symbol.svg')})`,
                   WebkitMaskSize: 'contain',
                   maskSize: 'contain',
                   WebkitMaskRepeat: 'no-repeat',

@@ -108,7 +108,7 @@ export const HeroShowcaseCard: React.FC<HeroShowcaseCardProps> = ({
             <div className="relative flex items-center justify-center px-3.5 pt-1.5 pb-3">
               <div className="flex items-center">
                 <img
-                  src={phoneDark ? '/assets/merach-wordmark-light.svg' : '/assets/merach-wordmark-dark.svg'}
+                  src={`${import.meta.env.BASE_URL}${phoneDark ? 'assets/merach-wordmark-light.svg' : 'assets/merach-wordmark-dark.svg'}`}
                   alt="MERACH"
                   className="h-[11px] w-auto object-contain"
                 />
