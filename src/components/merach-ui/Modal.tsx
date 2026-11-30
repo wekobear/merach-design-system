@@ -34,7 +34,7 @@ function openModal(dialog: HTMLDialogElement) {
       value: style.getPropertyValue(property),
       priority: style.getPropertyPriority(property),
     }));
-    style.setProperty('overflow', 'hidden', 'important');
+    for (const { property } of overflow) style.setProperty(property, 'hidden', 'important');
     stack = {
       entries: [],
       restoreScroll: () => {

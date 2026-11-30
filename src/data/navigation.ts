@@ -51,13 +51,16 @@ export interface SidebarItem {
     | 'effects'
     | 'tokens'
     | 'accordion'
+    | 'image' | 'watermark'
     | 'button' | 'link' | 'empty'
-    | 'input' | 'input-number'
+    | 'input' | 'input-number' | 'search' | 'autocomplete' | 'input-tag' | 'upload'
     | 'switch' | 'radio' | 'checkbox' | 'rate' | 'slider'
+    | 'dropdown' | 'select' | 'cascader' | 'timepicker' | 'datepicker' | 'colorpicker' | 'treeselect'
     | 'avatar' | 'badge' | 'tag' | 'progress' | 'price'
-    | 'tabs' | 'breadcrumb' | 'steps' | 'pagination'
-    | 'dialog' | 'tooltip' | 'alert' | 'drawer' | 'skeleton'
-    | 'collapse' | 'card' | 'product-card';
+    | 'tabs' | 'breadcrumb' | 'steps' | 'anchor' | 'pagination'
+    | 'dialog' | 'message' | 'notification' | 'popover' | 'tooltip' | 'alert' | 'popconfirm' | 'drawer' | 'result' | 'skeleton'
+    | 'menu' | 'pageheader' | 'form' | 'transfer' | 'card' | 'table' | 'list' | 'descriptions'
+    | 'collapse' | 'comment' | 'carousel' | 'timeline' | 'tree' | 'calendar' | 'product-card';
 }
 
 export interface SidebarSubGroup {
@@ -142,8 +145,8 @@ export const MERACH_SIDEBAR: SidebarGroup[] = [
       { id: 'atom-icon', label: 'Icon 图标', enName: 'Icon', cnName: '图标', icon: 'shapes', layer: 'atoms', status: 'documented', figmaNodeId: '1-168953', description: '线性与面性图标栅格、描边粗细与尺寸规范。' },
       { id: 'atom-effects', label: 'Effects 效果', enName: 'Effects', cnName: '效果样式（投影/模糊等）', icon: 'sparkles', layer: 'atoms', status: 'review', figmaNodeId: '1-329211', interactiveDemo: 'effects', description: '对齐官网首页：悬停 -3px 抬升阴影、16px 模态强投影、吸顶毛玻璃 blur(12px)、Z-Index 四层栈与动效曲线。' },
       { id: 'atom-material', label: 'Material 物料规范', enName: 'Material', cnName: '物料规范', icon: 'layers', layer: 'atoms', status: 'documented', figmaNodeId: '2-46794', description: '品牌视觉物料比例、裁切安全区与导出标准。' },
-      { id: 'atom-image', label: 'Image 图片', enName: 'Image', cnName: '图片', icon: 'image', layer: 'atoms', status: 'todo', figmaNodeId: '7-583353', description: '图片占位、加载过渡、裁剪比例与错误处理规范。' },
-      { id: 'atom-watermark', label: 'Watermark 水印', enName: 'Watermark', cnName: '水印', icon: 'shield', layer: 'atoms', status: 'todo', figmaNodeId: '7-596770', description: '品牌保护水印的密度、角度与透明度标准。' },
+      { id: 'atom-image', label: 'Image 图片', enName: 'Image', cnName: '图片', icon: 'image', layer: 'atoms', status: 'review', figmaNodeId: '7-583353', interactiveDemo: 'image', description: '图片占位、加载过渡、裁剪比例、错误处理与灯箱放大预览规范。' },
+      { id: 'atom-watermark', label: 'Watermark 水印', enName: 'Watermark', cnName: '水印', icon: 'shield', layer: 'atoms', status: 'review', figmaNodeId: '7-596770', interactiveDemo: 'watermark', description: '品牌保护 SVG 平铺水印的密度、角度、透明度与深浅自适应标准。' },
     ],
   },
   {
@@ -168,10 +171,10 @@ export const MERACH_SIDEBAR: SidebarGroup[] = [
         items: [
           { id: 'mol-input-field', label: 'Input 输入框', enName: 'Input', cnName: '输入框', layer: 'molecules', subGroup: '输入类', status: 'review', figmaNodeId: '7-559356', interactiveDemo: 'input', description: '单行文本输入框、前缀/后缀插槽及校验反馈态。' },
           { id: 'mol-input-number', label: 'InputNumber 数字输入框', enName: 'InputNumber', cnName: '数字输入框', layer: 'molecules', subGroup: '输入类', status: 'review', figmaNodeId: '7-566484', interactiveDemo: 'input-number', description: '支持步进增减与范围限制的数值输入控件。' },
-          { id: 'mol-search', label: 'Search 搜索', enName: 'Search', cnName: '搜索', layer: 'molecules', subGroup: '输入类', status: 'todo', figmaNodeId: '7-566952', description: '带清除操作与快捷键提示的搜索输入控件。' },
-          { id: 'mol-autocomplete', label: 'AutoComplete 自动补全', enName: 'AutoComplete', cnName: '自动补全', layer: 'molecules', subGroup: '输入类', status: 'todo', figmaNodeId: '7-558458', description: '根据输入关键词动态联想候选项的输入框。' },
-          { id: 'mol-input-tag', label: 'InputTag 标签输入框', enName: 'InputTag', cnName: '标签输入框', layer: 'molecules', subGroup: '输入类', status: 'todo', figmaNodeId: '7-559357', description: '支持多项标签录入、回删与去重的复合输入框。' },
-          { id: 'mol-upload', label: 'Upload 上传', enName: 'Upload', cnName: '上传', layer: 'molecules', subGroup: '输入类', status: 'todo', figmaNodeId: '7-566959', description: '点击或拖拽上传文件、图片预览及上传进度展示。' },
+          { id: 'mol-search', label: 'Search 搜索', enName: 'Search', cnName: '搜索', layer: 'molecules', subGroup: '输入类', status: 'review', figmaNodeId: '7-566952', interactiveDemo: 'search', description: '对齐官网 200px 暖白胶囊搜索栏，支持清除、快捷键提示与热词推荐标签。' },
+          { id: 'mol-autocomplete', label: 'AutoComplete 自动补全', enName: 'AutoComplete', cnName: '自动补全', layer: 'molecules', subGroup: '输入类', status: 'review', figmaNodeId: '7-558458', interactiveDemo: 'autocomplete', description: '根据输入关键词动态联想候选项并高亮匹配子串的键盘无障碍输入框。' },
+          { id: 'mol-input-tag', label: 'InputTag 标签输入框', enName: 'InputTag', cnName: '标签输入框', layer: 'molecules', subGroup: '输入类', status: 'review', figmaNodeId: '7-559357', interactiveDemo: 'input-tag', description: '支持回车/逗号录入、回删、去重与上限控制的 4px 复合标签输入框。' },
+          { id: 'mol-upload', label: 'Upload 上传', enName: 'Upload', cnName: '上传', layer: 'molecules', subGroup: '输入类', status: 'review', figmaNodeId: '7-566959', interactiveDemo: 'upload', description: '点击与拖拽上传、图片卡片/列表双视图、进度条与文件大小限制。' },
         ],
       },
       {
@@ -181,16 +184,16 @@ export const MERACH_SIDEBAR: SidebarGroup[] = [
         items: [
           { id: 'mol-checkbox', label: 'Checkbox 复选框', enName: 'Checkbox', cnName: '复选框', layer: 'molecules', subGroup: '选择类', status: 'review', figmaNodeId: '7-558460', interactiveDemo: 'checkbox' },
           { id: 'mol-radio', label: 'Radio 单选框', enName: 'Radio', cnName: '单选框', layer: 'molecules', subGroup: '选择类', status: 'review', figmaNodeId: '7-566485', interactiveDemo: 'radio' },
-          { id: 'mol-dropdown', label: 'Dropdown 下拉菜单', enName: 'Dropdown', cnName: '下拉菜单', layer: 'molecules', subGroup: '选择类', status: 'todo', figmaNodeId: '7-542244' },
-          { id: 'mol-select', label: 'Select 选择器', enName: 'Select', cnName: '选择器', layer: 'molecules', subGroup: '选择类', status: 'todo', figmaNodeId: '7-566953' },
-          { id: 'mol-cascader', label: 'Cascader 级联选择器', enName: 'Cascader', cnName: '级联选择器', layer: 'molecules', subGroup: '选择类', status: 'todo', figmaNodeId: '7-558459' },
-          { id: 'mol-timepicker', label: 'TimePicker 时间选择器', enName: 'TimePicker', cnName: '时间选择器', layer: 'molecules', subGroup: '选择类', status: 'todo', figmaNodeId: '7-566956' },
-          { id: 'mol-datepicker', label: 'DatePicker 日期选择器', enName: 'DatePicker', cnName: '日期选择器', layer: 'molecules', subGroup: '选择类', status: 'todo', figmaNodeId: '7-559354' },
+          { id: 'mol-dropdown', label: 'Dropdown 下拉菜单', enName: 'Dropdown', cnName: '下拉菜单', layer: 'molecules', subGroup: '选择类', status: 'review', figmaNodeId: '7-542244', interactiveDemo: 'dropdown' },
+          { id: 'mol-select', label: 'Select 选择器', enName: 'Select', cnName: '选择器', layer: 'molecules', subGroup: '选择类', status: 'review', figmaNodeId: '7-566953', interactiveDemo: 'select' },
+          { id: 'mol-cascader', label: 'Cascader 级联选择器', enName: 'Cascader', cnName: '级联选择器', layer: 'molecules', subGroup: '选择类', status: 'review', figmaNodeId: '7-558459', interactiveDemo: 'cascader' },
+          { id: 'mol-timepicker', label: 'TimePicker 时间选择器', enName: 'TimePicker', cnName: '时间选择器', layer: 'molecules', subGroup: '选择类', status: 'review', figmaNodeId: '7-566956', interactiveDemo: 'timepicker' },
+          { id: 'mol-datepicker', label: 'DatePicker 日期选择器', enName: 'DatePicker', cnName: '日期选择器', layer: 'molecules', subGroup: '选择类', status: 'review', figmaNodeId: '7-559354', interactiveDemo: 'datepicker' },
           { id: 'mol-switch', label: 'Switch 开关', enName: 'Switch', cnName: '开关', layer: 'molecules', subGroup: '选择类', status: 'review', figmaNodeId: '7-566955', interactiveDemo: 'switch' },
-          { id: 'mol-colorpicker', label: 'ColorPicker 颜色选择器', enName: 'ColorPicker', cnName: '颜色选择器', layer: 'molecules', subGroup: '选择类', status: 'todo', figmaNodeId: '7-559353' },
+          { id: 'mol-colorpicker', label: 'ColorPicker 颜色选择器', enName: 'ColorPicker', cnName: '颜色选择器', layer: 'molecules', subGroup: '选择类', status: 'review', figmaNodeId: '7-559353', interactiveDemo: 'colorpicker' },
           { id: 'mol-rate', label: 'Rate 评分', enName: 'Rate', cnName: '评分', layer: 'molecules', subGroup: '选择类', status: 'review', figmaNodeId: '7-566951', interactiveDemo: 'rate' },
           { id: 'mol-slider', label: 'Slider 滑块', enName: 'Slider', cnName: '滑块', layer: 'molecules', subGroup: '选择类', status: 'review', figmaNodeId: '7-566954', interactiveDemo: 'slider' },
-          { id: 'mol-treeselect', label: 'TreeSelect 树选择', enName: 'TreeSelect', cnName: '树选择', layer: 'molecules', subGroup: '选择类', status: 'todo', figmaNodeId: '7-566958' },
+          { id: 'mol-treeselect', label: 'TreeSelect 树选择', enName: 'TreeSelect', cnName: '树选择', layer: 'molecules', subGroup: '选择类', status: 'review', figmaNodeId: '7-566958', interactiveDemo: 'treeselect' },
         ],
       },
       {
@@ -214,7 +217,7 @@ export const MERACH_SIDEBAR: SidebarGroup[] = [
           { id: 'mol-tabs', label: 'Tabs 选项卡', enName: 'Tabs', cnName: '选项卡', layer: 'molecules', subGroup: '局部导航', status: 'review', figmaNodeId: '7-557160', interactiveDemo: 'tabs' },
           { id: 'mol-breadcrumb', label: 'Breadcrumb 面包屑', enName: 'Breadcrumb', cnName: '面包屑', layer: 'molecules', subGroup: '局部导航', status: 'review', figmaNodeId: '7-542243', interactiveDemo: 'breadcrumb' },
           { id: 'mol-steps', label: 'Steps 步骤条', enName: 'Steps', cnName: '步骤条', layer: 'molecules', subGroup: '局部导航', status: 'review', figmaNodeId: '7-557159', interactiveDemo: 'steps' },
-          { id: 'mol-anchor', label: 'Anchor 锚点', enName: 'Anchor', cnName: '锚点', layer: 'molecules', subGroup: '局部导航', status: 'todo', figmaNodeId: '7-542242' },
+          { id: 'mol-anchor', label: 'Anchor 锚点', enName: 'Anchor', cnName: '锚点', layer: 'molecules', subGroup: '局部导航', status: 'review', figmaNodeId: '7-542242', interactiveDemo: 'anchor' },
           { id: 'mol-pagination', label: 'Pagination 分页', enName: 'Pagination', cnName: '分页', layer: 'molecules', subGroup: '局部导航', status: 'review', figmaNodeId: '7-557158', interactiveDemo: 'pagination' },
         ],
       },
@@ -224,14 +227,14 @@ export const MERACH_SIDEBAR: SidebarGroup[] = [
         defaultOpen: false,
         items: [
           { id: 'mol-dialog', label: 'Dialog 弹窗', enName: 'Dialog', cnName: '弹窗', layer: 'molecules', subGroup: '通知反馈', status: 'review', figmaNodeId: '7-596773', interactiveDemo: 'dialog' },
-          { id: 'mol-message', label: 'Message 全局提示', enName: 'Message', cnName: '全局提示', layer: 'molecules', subGroup: '通知反馈', status: 'todo', figmaNodeId: '7-611613' },
-          { id: 'mol-notification', label: 'Notification 消息通知框', enName: 'Notification', cnName: '消息通知框', layer: 'molecules', subGroup: '通知反馈', status: 'todo', figmaNodeId: '7-611614' },
-          { id: 'mol-popover', label: 'Popover 气泡卡片', enName: 'Popover', cnName: '气泡卡片', layer: 'molecules', subGroup: '通知反馈', status: 'todo', figmaNodeId: '7-583355' },
+          { id: 'mol-message', label: 'Message 全局提示', enName: 'Message', cnName: '全局提示', layer: 'molecules', subGroup: '通知反馈', status: 'review', figmaNodeId: '7-611613', interactiveDemo: 'message' },
+          { id: 'mol-notification', label: 'Notification 消息通知框', enName: 'Notification', cnName: '消息通知框', layer: 'molecules', subGroup: '通知反馈', status: 'review', figmaNodeId: '7-611614', interactiveDemo: 'notification' },
+          { id: 'mol-popover', label: 'Popover 气泡卡片', enName: 'Popover', cnName: '气泡卡片', layer: 'molecules', subGroup: '通知反馈', status: 'review', figmaNodeId: '7-583355', interactiveDemo: 'popover' },
           { id: 'mol-tooltip', label: 'Tooltip 文字提示', enName: 'Tooltip', cnName: '文字提示', layer: 'molecules', subGroup: '通知反馈', status: 'review', figmaNodeId: '7-595588', interactiveDemo: 'tooltip' },
           { id: 'mol-alert', label: 'Alert 警告', enName: 'Alert', cnName: '警告', layer: 'molecules', subGroup: '通知反馈', status: 'review', figmaNodeId: '7-596772', interactiveDemo: 'alert' },
-          { id: 'mol-popconfirm', label: 'Popconfirm 气泡确认框', enName: 'Popconfirm', cnName: '气泡确认框', layer: 'molecules', subGroup: '通知反馈', status: 'todo', figmaNodeId: '7-611615' },
+          { id: 'mol-popconfirm', label: 'Popconfirm 气泡确认框', enName: 'Popconfirm', cnName: '气泡确认框', layer: 'molecules', subGroup: '通知反馈', status: 'review', figmaNodeId: '7-611615', interactiveDemo: 'popconfirm' },
           { id: 'mol-drawer', label: 'Drawer 抽屉', enName: 'Drawer', cnName: '抽屉', layer: 'molecules', subGroup: '通知反馈', status: 'review', figmaNodeId: '7-611612', interactiveDemo: 'drawer' },
-          { id: 'mol-result', label: 'Result 结果', enName: 'Result', cnName: '结果', layer: 'molecules', subGroup: '通知反馈', status: 'todo', figmaNodeId: '7-611617' },
+          { id: 'mol-result', label: 'Result 结果', enName: 'Result', cnName: '结果', layer: 'molecules', subGroup: '通知反馈', status: 'review', figmaNodeId: '7-611617', interactiveDemo: 'result' },
           { id: 'mol-skeleton', label: 'Skeleton 骨架屏', enName: 'Skeleton', cnName: '骨架屏', layer: 'molecules', subGroup: '通知反馈', status: 'review', figmaNodeId: '7-611618', interactiveDemo: 'skeleton' },
         ],
       },
@@ -247,21 +250,21 @@ export const MERACH_SIDEBAR: SidebarGroup[] = [
         title: '通用复合组件',
         defaultOpen: false,
         items: [
-          { id: 'org-menu', label: 'Menu 导航菜单', enName: 'Menu', cnName: '导航菜单', layer: 'organisms', subGroup: '通用复合组件', status: 'todo', figmaNodeId: '7-557156' },
-          { id: 'org-pageheader', label: 'PageHeader 页头', enName: 'PageHeader', cnName: '页头', layer: 'organisms', subGroup: '通用复合组件', status: 'todo', figmaNodeId: '7-557157' },
+          { id: 'org-menu', label: 'Menu 导航菜单', enName: 'Menu', cnName: '导航菜单', layer: 'organisms', subGroup: '通用复合组件', status: 'review', figmaNodeId: '7-557156', interactiveDemo: 'menu' },
+          { id: 'org-pageheader', label: 'PageHeader 页头', enName: 'PageHeader', cnName: '页头', layer: 'organisms', subGroup: '通用复合组件', status: 'review', figmaNodeId: '7-557157', interactiveDemo: 'pageheader' },
           { id: 'org-footer', label: 'Footer 页脚', enName: 'Footer', cnName: '页脚', layer: 'organisms', subGroup: '通用复合组件', status: 'documented', figmaNodeId: '6-135479' },
-          { id: 'org-form', label: 'Form 表单', enName: 'Form', cnName: '表单', layer: 'organisms', subGroup: '通用复合组件', status: 'todo', figmaNodeId: '7-559355' },
-          { id: 'org-transfer', label: 'Transfer 数据穿梭框', enName: 'Transfer', cnName: '数据穿梭框', layer: 'organisms', subGroup: '通用复合组件', status: 'todo', figmaNodeId: '7-566957' },
+          { id: 'org-form', label: 'Form 表单', enName: 'Form', cnName: '表单', layer: 'organisms', subGroup: '通用复合组件', status: 'review', figmaNodeId: '7-559355', interactiveDemo: 'form' },
+          { id: 'org-transfer', label: 'Transfer 数据穿梭框', enName: 'Transfer', cnName: '数据穿梭框', layer: 'organisms', subGroup: '通用复合组件', status: 'review', figmaNodeId: '7-566957', interactiveDemo: 'transfer' },
           { id: 'org-card', label: 'Card 卡片', enName: 'Card', cnName: '卡片', layer: 'organisms', subGroup: '通用复合组件', status: 'review', figmaNodeId: '7-566964', interactiveDemo: 'card' },
-          { id: 'org-table', label: 'Table 表格', enName: 'Table', cnName: '表格', layer: 'organisms', subGroup: '通用复合组件', status: 'todo', figmaNodeId: '7-592869' },
-          { id: 'org-list', label: 'List 列表', enName: 'List', cnName: '列表', layer: 'organisms', subGroup: '通用复合组件', status: 'todo', figmaNodeId: '7-583354' },
-          { id: 'org-descriptions', label: 'Descriptions 描述列表', enName: 'Descriptions', cnName: '描述列表', layer: 'organisms', subGroup: '通用复合组件', status: 'todo', figmaNodeId: '7-583111' },
+          { id: 'org-table', label: 'Table 表格', enName: 'Table', cnName: '表格', layer: 'organisms', subGroup: '通用复合组件', status: 'review', figmaNodeId: '7-592869', interactiveDemo: 'table' },
+          { id: 'org-list', label: 'List 列表', enName: 'List', cnName: '列表', layer: 'organisms', subGroup: '通用复合组件', status: 'review', figmaNodeId: '7-583354', interactiveDemo: 'list' },
+          { id: 'org-descriptions', label: 'Descriptions 描述列表', enName: 'Descriptions', cnName: '描述列表', layer: 'organisms', subGroup: '通用复合组件', status: 'review', figmaNodeId: '7-583111', interactiveDemo: 'descriptions' },
           { id: 'org-collapse', label: 'Collapse 折叠面板', enName: 'Collapse', cnName: '折叠面板', layer: 'organisms', subGroup: '通用复合组件', status: 'review', figmaNodeId: '7-583109', interactiveDemo: 'collapse' },
-          { id: 'org-comment', label: 'Comment 评论', enName: 'Comment', cnName: '评论', layer: 'organisms', subGroup: '通用复合组件', status: 'todo', figmaNodeId: '7-583110' },
-          { id: 'org-carousel', label: 'Carousel 图片轮播', enName: 'Carousel', cnName: '图片轮播', layer: 'organisms', subGroup: '通用复合组件', status: 'todo', figmaNodeId: '7-583108' },
-          { id: 'org-timeline', label: 'Timeline 时间轴', enName: 'Timeline', cnName: '时间轴', layer: 'organisms', subGroup: '通用复合组件', status: 'todo', figmaNodeId: '7-595587' },
-          { id: 'org-tree', label: 'Tree 树结构', enName: 'Tree', cnName: '树结构', layer: 'organisms', subGroup: '通用复合组件', status: 'todo', figmaNodeId: '7-596769' },
-          { id: 'org-calendar', label: 'Calendar 日历', enName: 'Calendar', cnName: '日历', layer: 'organisms', subGroup: '通用复合组件', status: 'todo', figmaNodeId: '7-566963' },
+          { id: 'org-comment', label: 'Comment 评论', enName: 'Comment', cnName: '评论', layer: 'organisms', subGroup: '通用复合组件', status: 'review', figmaNodeId: '7-583110', interactiveDemo: 'comment' },
+          { id: 'org-carousel', label: 'Carousel 图片轮播', enName: 'Carousel', cnName: '图片轮播', layer: 'organisms', subGroup: '通用复合组件', status: 'review', figmaNodeId: '7-583108', interactiveDemo: 'carousel' },
+          { id: 'org-timeline', label: 'Timeline 时间轴', enName: 'Timeline', cnName: '时间轴', layer: 'organisms', subGroup: '通用复合组件', status: 'review', figmaNodeId: '7-595587', interactiveDemo: 'timeline' },
+          { id: 'org-tree', label: 'Tree 树结构', enName: 'Tree', cnName: '树结构', layer: 'organisms', subGroup: '通用复合组件', status: 'review', figmaNodeId: '7-596769', interactiveDemo: 'tree' },
+          { id: 'org-calendar', label: 'Calendar 日历', enName: 'Calendar', cnName: '日历', layer: 'organisms', subGroup: '通用复合组件', status: 'review', figmaNodeId: '7-566963', interactiveDemo: 'calendar' },
           { id: 'org-cascade', label: 'Cascade 瀑布流', enName: 'Cascade', cnName: '瀑布流', layer: 'organisms', subGroup: '通用复合组件', status: 'documented', figmaNodeId: '6-135478' },
         ],
       },

@@ -60,23 +60,23 @@ export type MerachDocKey =
 
 /* ----------------------------- Doc framework ----------------------------- */
 
-interface ApiRow {
+export interface ApiRow {
   name: string;
   type: string;
   def?: string;
   desc: string;
 }
 
-const EvolutionNote: React.FC<{ text: string }> = ({ text }) => (
+export const EvolutionNote: React.FC<{ text: string }> = ({ text }) => (
   <div className="flex flex-wrap items-center gap-2.5">
     <span className="shrink-0 rounded-full bg-[var(--default)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--muted)]">
-      NutUI React → Merach
+      NutUI / AntD → Merach
     </span>
     <p className="min-w-0 flex-1 text-[13px] leading-relaxed text-[var(--muted)]">{text}</p>
   </div>
 );
 
-const Section: React.FC<{ title: string; note?: string; children: ReactNode; className?: string }> = ({
+export const Section: React.FC<{ title: string; note?: string; children: ReactNode; className?: string }> = ({
   title,
   note,
   children,
@@ -91,7 +91,7 @@ const Section: React.FC<{ title: string; note?: string; children: ReactNode; cla
   </section>
 );
 
-const Preview: React.FC<{ children: ReactNode; column?: boolean; className?: string }> = ({
+export const Preview: React.FC<{ children: ReactNode; column?: boolean; className?: string }> = ({
   children,
   column = false,
   className,
@@ -105,7 +105,7 @@ const Preview: React.FC<{ children: ReactNode; column?: boolean; className?: str
   </div>
 );
 
-const Field: React.FC<{ label: string; children: ReactNode }> = ({ label, children }) => {
+export const Field: React.FC<{ label: string; children: ReactNode }> = ({ label, children }) => {
   const id = useId();
   return (
     <div role="group" aria-labelledby={id} className="flex flex-wrap items-center gap-3">
@@ -120,7 +120,7 @@ interface SegOption<T extends string> {
   label: string;
 }
 
-function Segmented<T extends string>({
+export function Segmented<T extends string>({
   options,
   value,
   onChange,
@@ -226,7 +226,7 @@ const CodeBlock: React.FC<{ code: string }> = ({ code }) => {
   );
 };
 
-const DocShell: React.FC<{
+export const DocShell: React.FC<{
   intro: string;
   evolution: string;
   api: ApiRow[];

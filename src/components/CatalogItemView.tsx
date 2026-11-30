@@ -15,10 +15,23 @@ import { MerachColorsView } from './MerachColorsView';
 import { TypographySpecView } from './TypographySpecView';
 import { EffectsSpecView, LayoutSpecView, RadiusSpecView } from './FoundationSpecsView';
 import { MERACH_DOC_KEYS, MerachComponentDocs } from './MerachComponentDocs';
+import { DOCS_MEDIA_INPUT } from './docs/MerachDocsMediaInput';
+import { DOCS_PICKERS } from './docs/MerachDocsPickers';
+import { DOCS_FEEDBACK_NAV } from './docs/MerachDocsFeedbackNav';
+import { DOCS_ORGANISMS_A } from './docs/MerachDocsOrganismsA';
+import { DOCS_ORGANISMS_B } from './docs/MerachDocsOrganismsB';
 import type { AccentKey } from '../data/navigation';
 
 /** Doc keys served by the Merach UI component library playground. */
 const COMPONENT_DOC_KEYS = new Set<string>(MERACH_DOC_KEYS);
+
+const EXTENDED_DOCS: Record<string, React.FC> = {
+  ...DOCS_MEDIA_INPUT,
+  ...DOCS_PICKERS,
+  ...DOCS_FEEDBACK_NAV,
+  ...DOCS_ORGANISMS_A,
+  ...DOCS_ORGANISMS_B,
+};
 
 export const StatusBadge: React.FC<{ status?: ItemStatus; compact?: boolean }> = ({
   status,
@@ -347,6 +360,8 @@ export const CatalogItemDetail: React.FC<CatalogItemDetailProps> = ({
         />
       ) : item.interactiveDemo && COMPONENT_DOC_KEYS.has(item.interactiveDemo) ? (
         <MerachComponentDocs docKey={item.interactiveDemo} />
+      ) : item.interactiveDemo && Object.hasOwn(EXTENDED_DOCS, item.interactiveDemo) ? (
+        React.createElement(EXTENDED_DOCS[item.interactiveDemo])
       ) : item.interactiveDemo ? (
         <ComponentShowcase focusSection={item.interactiveDemo} hideHeader />
       ) : (

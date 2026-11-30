@@ -1,6 +1,6 @@
 # Merach Design System
 
-Merach 官网设计规范、React Web 组件和交互式文档。组件库使用 React、TypeScript、Vite 和 Tailwind CSS。
+Merach 官网设计规范、63 个公开 React Web 组件和交互式文档。组件按 Atoms、Molecules、Organisms 三层组织，使用 React、TypeScript、Vite 和 Tailwind CSS。
 
 ## 本地运行
 
@@ -26,6 +26,7 @@ npm run dev
 | `src/components/` | 组件文档、设计规范和文档站页面模块 |
 | `src/data/navigation.ts` | 原子设计目录、审核状态和「Copy for LLM」入口 |
 | `src/index.css` | 主题、首页设计 token 和交互样式 |
+| [DESIGN_SYSTEM_SPEC.md](DESIGN_SYSTEM_SPEC.md) | 官网设计规范 |
 | `public/assets/` | Merach 品牌素材 |
 
 ## 组件调用

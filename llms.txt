@@ -32,52 +32,110 @@ import type { MerachButtonVariant, MerachCardSurface } from '@/components/merach
 
 ## 公开组件索引
 
-下面列出常用 props 与默认行为。完整枚举、嵌套类型、原生属性继承和可编译示例见 manifest。
+公开入口共 63 个组件。完整 props、默认值、嵌套类型和可编译示例见 manifest。
 
-### 分子层 · 操作与表单
+### Atoms · 原子层
 
-- Button — `variant="primary"`, `size="md"`, `shape="default"`, `type="button"`。支持 `loading`, `block`, `icon`, `iconRight`。
-- Link — `variant="default"`, `external={false}`。默认变体有常驻下划线，brand/quiet 在 hover 或 focus 时显示。导航用 `href`。
-- Input — `size="md"`, `shape="default"`, `status="default"`, `defaultValue=""`。支持 `label`, `helperText`, `clearable`, `prefix`, `suffix`。onChange 接收字符串。
-- InputNumber — `min={0}`, `max={9999}`, `step={1}`, `defaultValue={0}`, `size="md"`。digits 随步长和边界推导，可设 `unit`。
-- Checkbox — 独立使用时 `defaultChecked={false}`, `indeterminate={false}`。放入 CheckboxGroup 后由组管理选中状态。
-- CheckboxGroup — `defaultValue={[]}`, `direction="vertical"`。子项用唯一的 string/number value，可用 `max` 限制选择数。
-- Radio — 必须置于 RadioGroup 中，传入与组值对应的 `value`。
-- RadioGroup — `direction="horizontal"`, `variant="dot"`，初始未选中，可用 `defaultValue` 或 `value` 指定选项。
-- Switch — `defaultChecked={false}`, `size="md"`, `loading={false}`。传入 `label` 或 `ariaLabel`。
-- Rate — `count={5}`, `defaultValue={0}`, `size="md"`, `allowHalf={false}`。设置 `readOnly` 显示静态评分。
-- Slider — `min={0}`, `max={100}`, `step={1}`, 初值默认取 min。用 `marks`, `showValue`, `unit` 增加刻度和读数。
+- Image — 带占位、加载失败回退、说明和可选预览的图片。
+- Watermark — 容器或全屏的重复文本水印。
 
-### 分子层 · 数据展示
+### Molecules · 分子层
 
-- Avatar — `size={36}`, `shape="circle"`。图片缺失或加载失败时从 `name` 取前两个字符。
-- Badge — `intent="danger"`, `dot={false}`, `max={99}`。传 `value` 显示徽标，可放在触发项上。
-- Tag — `variant="soft"`, `intent="default"`, `size="md"`, `shape="default"`, `closeable={false}`。
-- Progress — 必填 `percent`（0–100），`showText={false}`, `strokeHeight={8}`，填充默认为星河蓝。
-- Price — 必填 `price`，`symbol="¥"`, `digits={2}`, `thousands={true}`, `size="md"`, `tone="default"`。可传 `originalPrice` 和 `tag`。
+#### 操作
 
-### 分子层 · 局部导航
+- Button — 按钮与 CTA，支持样式变体、图标和加载状态。
+- Link — 带语义样式的文本链接。
+- Dropdown — 用点击、悬停或键盘打开动作菜单。
 
-- Tabs — 必填 `items`，`variant="line"`，默认选中首个可用项。每项的 `content` 对应选项卡面板。
-- Breadcrumb — 必填有序 `items`，默认用右向箭头做分隔，最后一项为当前页。
-- Steps — 必填 `items` 与从 0 开始的 `current`，`direction="horizontal"`。
-- Pagination — 必填 `total`，`pageSize={10}`, `defaultCurrent={1}`, `showTotal={false}`。
+#### 表单控件
 
-### 分子层 · 反馈与浮层
+- Input — 支持标签、状态和清空的输入框。
+- InputNumber — 带步进、边界和单位的数值输入。
+- Search — 搜索框、建议词和搜索按钮。
+- AutoComplete — 可输入文本、过滤候选项并用键盘选择。
+- InputTag — 用 Enter 或中英文逗号添加标签。
+- Upload — 点击或拖放上传，支持文件行和图片卡片。
+- Checkbox — 单独使用或加入 CheckboxGroup 的复选框。
+- CheckboxGroup — 管理一组复选框的选中值。
+- Radio — RadioGroup 内的单选项。
+- RadioGroup — 管理单选值与原生键盘选项。
+- Select — 支持单选、多选、清空和搜索的下拉选择。
+- Cascader — 逐列浏览并选择多级路径。
+- TimePicker — 选择小时、分钟和可选的秒。
+- DatePicker — 从月历选择日期，支持日期范围。
+- ColorPicker — 用色板、原生颜色输入或 HEX 选择颜色。
+- TreeSelect — 从可展开树中单选或联动多选。
+- Switch — 开关，支持加载、受控及非受控选中态。
+- Rate — 星级评分，支持半星与只读。
+- Slider — 区间数值滑块，支持步长、单位和刻度。
 
-- Dialog — 必填 `open` 和 `onClose`，`confirmText="确定"`, `cancelText="取消"`, `showCancel={true}`。未传 onConfirm 时确认调用 onClose。
-- Drawer — 必填 `open` 和 `onClose`，`side="right"`, `tone="surface"`, `size={340}`, `closeable={true}`。size 为左右宽度或上下高度。
-- Alert — `intent="info"`, `closeable={false}`。传入 `title`, `description` 或正文内容。
-- Toast — 必填 `open`, `onClose`, `title`，`intent="success"`, `duration={3000}`，0 关闭计时。onClose 中把 open 设为 false。
-- Tooltip — 必填 `content` 和触发项 `children`，`placement="top"`，默认跟随悬停或聚焦。
-- Skeleton — `loading={true}`, `rows={3}`, `title={true}`, `avatar={false}`, `animated={true}`。loading 为 false 时显示 children。
-- Empty — `status="default"`。可设 `title`, `description`, `image`, `action`。
+#### 数据展示
 
-### 组织层 · 内容与商品
+- Avatar — 头像，图片失败时回退到姓名缩写。
+- Badge — 角标，支持计数、圆点和语义颜色。
+- Tag — 状态或类别标签，支持关闭。
+- Progress — 进度条与可选进度读数。
+- Price — 格式化当前价、原价和货币符号。
 
-- Card — `surface="white"`, `padded={true}`, `hoverable={false}`。支持 `title`, `subtitle`, `extra`, `footer` 和正文。
-- Collapse — 必填 `items`，`accordion={false}`, `defaultActiveKeys={[]}`。也支持受控 `activeKeys`。
-- ProductCard — 必填 `title` 与数值 `price`，`symbol="¥"`, `metrics={[]}`。传入 `onBuy` 或 `onDetail` 时显示对应操作，文案默认「加入购物车」和「查看详情」。
+#### 导航
+
+- Tabs — 选项卡导航与面板。
+- Breadcrumb — 页面层级路径与当前页。
+- Steps — 流程步骤与当前进度。
+- Anchor — 章节导航，点击滚动并随文档滚动更新高亮。
+- Pagination — 已知总量的页码导航。
+
+#### 反馈与浮层
+
+- Dialog — 带确认与取消操作的模态对话框。
+- Drawer — 从指定边缘打开的抽屉。
+- Alert — 页面内联的状态提示。
+- Toast — 可自动关闭的短时操作反馈。
+- Message — 在视口顶端显示一条胶囊消息。
+- MessageList — 堆叠显示多条独立计时的胶囊消息。
+- Notification — 视口四角的通知卡，可带标题、描述与操作。
+- Popover — 可承载内容和操作的锚定气泡卡。
+- Popconfirm — 在触发器旁确认或取消操作。
+- Tooltip — 悬停或聚焦时显示的说明。
+- Result — 用图标、标题和操作展示结果页或异常状态。
+- Skeleton — 加载时的内容占位。
+- Empty — 空数据、无搜索结果与错误占位。
+
+### Organisms · 组织层
+
+#### 导航
+
+- Menu — 水平或垂直导航，支持选中项与子菜单。
+
+#### 布局
+
+- PageHeader — 组合页面标题、面包屑、返回和动作。
+
+#### 表单
+
+- Form — 维护字段值与同步、异步校验的表单。
+- FormItem — 绑定表单字段、可见标签、帮助和错误信息。
+- Transfer — 在待选和已选列表之间移动选项。
+
+#### 数据展示
+
+- Table — 泛型数据表，支持排序和行选择。
+- Descriptions — 支持跨列的键值规格网格。
+- Timeline — 按时序展示事件，可左右交替排列。
+- Tree — 展开、选择和可选的级联勾选树。
+- Calendar — 月历与每日训练事件，可紧凑展示。
+
+#### 内容
+
+- Card — 带标题、插槽和可选 hover 的内容卡片。
+- List — 带页头、页脚的结构化行列表。
+- Collapse — 分组折叠面板，可用手风琴模式。
+- Comment — 展示评论、评分、点赞和回复。
+- Carousel — 带箭头、圆点和可选自动播放的轮播。
+
+#### 商品
+
+- ProductCard — 商品图片、营销标签、指标、价格与购买操作。
 
 ## 常用组合
 
