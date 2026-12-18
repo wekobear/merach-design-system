@@ -5,6 +5,10 @@ import { clamp, cn, decimalPlaces, finiteOr, formatFixed, normalizeDigits, norma
 /* 4px numeric field with precision-aware stepping and ArrowUp/ArrowDown support. */
 
 export interface MerachInputNumberProps extends MerachCommonProps {
+  /** Shopping bag stepper with an output between two 44px buttons. */
+  preset?: 'bag';
+  decreaseLabel?: string;
+  increaseLabel?: string;
   value?: number;
   /** @default 0 */
   defaultValue?: number;
@@ -46,6 +50,9 @@ const BUTTON_SIZE: Record<MerachSize, string> = {
 };
 
 export const InputNumber: React.FC<MerachInputNumberProps> = ({
+  preset,
+  decreaseLabel = '减少',
+  increaseLabel = '增加',
   value: valueProp,
   defaultValue = 0,
   onChange,
@@ -113,6 +120,16 @@ export const InputNumber: React.FC<MerachInputNumberProps> = ({
   const minusDisabled = disabled || readOnly || (draft === null && draftValue <= min);
   const plusDisabled = disabled || readOnly || (draft === null && draftValue >= max);
 
+  if (preset === 'bag') {
+    return (
+      <div className={cn('mv3-quantity', className)} style={style} role="group" aria-label={ariaLabel ?? '数量'}>
+        <button type="button" aria-label={decreaseLabel} disabled={minusDisabled} onClick={() => stepTo(-1)}>−</button>
+        <output id={id}>{format(value)}{unit}</output>
+        <button type="button" aria-label={increaseLabel} disabled={plusDisabled} onClick={() => stepTo(1)}>+</button>
+      </div>
+    );
+  }
+
   return (
     <div
       className={cn(
@@ -125,12 +142,12 @@ export const InputNumber: React.FC<MerachInputNumberProps> = ({
     >
       <button
         type="button"
-        aria-label="减少"
+        aria-label={decreaseLabel}
         disabled={minusDisabled}
         onMouseDown={(event) => event.preventDefault()}
         onClick={() => stepTo(-1)}
         className={cn(
-          'flex shrink-0 cursor-pointer items-center justify-center rounded-l-[3px] text-[var(--muted)] transition-colors hover:bg-[var(--default)] hover:text-[var(--foreground)]',
+          'flex shrink-0 cursor-pointer items-center justify-center rounded-l-[var(--merach-radius-control)] text-[var(--muted)] transition-colors hover:bg-[var(--default)] hover:text-[var(--foreground)]',
           'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#14C3FF]',
           'disabled:pointer-events-none disabled:opacity-35',
           BUTTON_SIZE[size],
@@ -184,12 +201,12 @@ export const InputNumber: React.FC<MerachInputNumberProps> = ({
 
       <button
         type="button"
-        aria-label="增加"
+        aria-label={increaseLabel}
         disabled={plusDisabled}
         onMouseDown={(event) => event.preventDefault()}
         onClick={() => stepTo(1)}
         className={cn(
-          'flex shrink-0 cursor-pointer items-center justify-center rounded-r-[3px] text-[var(--muted)] transition-colors hover:bg-[var(--default)] hover:text-[var(--foreground)]',
+          'flex shrink-0 cursor-pointer items-center justify-center rounded-r-[var(--merach-radius-control)] text-[var(--muted)] transition-colors hover:bg-[var(--default)] hover:text-[var(--foreground)]',
           'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#14C3FF]',
           'disabled:pointer-events-none disabled:opacity-35',
           BUTTON_SIZE[size],

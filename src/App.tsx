@@ -34,6 +34,7 @@ import {
 import { HeroWordmark } from './components/HeroLogo';
 import { HeroShowcaseCard } from './components/HeroShowcaseCard';
 import { DesignTokensView } from './components/DesignTokensView';
+import { ExampleViewport } from './components/docs/ExampleViewport';
 import { CatalogItemDetail, CatalogOverview, StatusBadge } from './components/CatalogItemView';
 import { SearchModal } from './components/Modals';
 import {
@@ -110,7 +111,10 @@ function getInitialOpenSubGroups(): Record<string, boolean> {
 
 export function App() {
   const [platform, setPlatform] = useState<Platform>('native');
-  const [activeId, setActiveId] = useState<string>('intro');
+  const [activeId, setActiveId] = useState(() => {
+    const doc = new URLSearchParams(window.location.search).get('doc');
+    return doc && Object.hasOwn(ITEM_BY_ID, doc) ? doc : 'intro';
+  });
   const [openSubGroups, setOpenSubGroups] = useState<Record<string, boolean>>(
     getInitialOpenSubGroups
   );
@@ -200,6 +204,9 @@ export function App() {
 
   const navigateTo = (itemId: string) => {
     setActiveId(itemId);
+    const url = new URL(window.location.href);
+    url.searchParams.set('doc', itemId);
+    history.replaceState(null, '', url);
     // Auto-expand parent subgroup if item lives in a collapsed subgroup
     for (const group of MERACH_SIDEBAR) {
       if (group.subGroups) {
@@ -265,6 +272,7 @@ export function App() {
       <div className="mb-6 inline-flex w-fit items-center rounded-full bg-[var(--default)] p-[3px]">
         <button
           type="button"
+          aria-pressed={platform === 'web'}
           onClick={() => setPlatform('web')}
           className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1 text-[12.5px] font-medium transition-all duration-150 ${
             platform === 'web'
@@ -277,6 +285,7 @@ export function App() {
         </button>
         <button
           type="button"
+          aria-pressed={platform === 'native'}
           onClick={() => setPlatform('native')}
           className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1 text-[12.5px] font-medium transition-all duration-150 ${
             platform === 'native'
@@ -623,7 +632,7 @@ export function App() {
                       ['克制降噪美学', '参考 HeroUI Native 的低噪点画布、纯白浮层与三层微阴影，以自然光影层级替代冗余边框线。'],
                       ['品牌高度统一', '通过统一管理的 Design Tokens（颜色、字体、布局、圆角、效果），保证官网、商城与移动端体验一致。'],
                       ['细腻交互质感', '沿袭 HeroUI Native 的轻触微缩放（Scale Spring）与平滑过渡曲线，让表单、开关与弹窗反馈更具呼吸感。'],
-                      ['设计与代码同源', `${CATALOG_ITEMS.length} 项目录资产与 Merach Figma 源文件节点 1:1 映射，建档进度、状态标记与设计走查透明可追踪。`],
+                      ['设计与代码同源', `${CATALOG_ITEMS.length} 项目录资产按原子设计分层，可查看交互示例、审核状态及已有的设计稿。`],
                       ['面向业务沉淀', '不仅覆盖通用基础控件，更内置价格标签、Banner、产品卡片、品牌聚合、Teaser 与 EDM 等 Merach 业务模块。'],
                       ['AI 辅助开发友好', '语义化命名、标准化目录结构与可复制提示词，便于快速生成符合 Merach 规范的页面代码。'],
                     ].map(([title, desc]) => (
@@ -706,22 +715,22 @@ export function App() {
                         action: () => navigateTo('atom-logo'),
                       },
                       {
-                        title: '分子层 Molecules (42)',
+                        title: '分子层 Molecules (44)',
                         desc: '通用按钮、输入、选择、数据展示、局部导航与通知反馈 6 大基础控件',
                         badge: 'Molecules',
                         action: () => navigateTo('mol-button'),
                       },
                       {
-                        title: '组织层 Organisms (22)',
+                        title: '组织层 Organisms (32)',
                         desc: '通用复合组件与官网/商城业务区块（Banner、Product、Brand、Accessory）',
                         badge: 'Organisms',
                         action: () => navigateTo('org-banner-fixed'),
                       },
                       {
                         title: '模板与页面层 (5)',
-                        desc: 'Teaser、EDM、Home page 复用模板与完整 Campaign / EDM 落地页',
+                        desc: 'Teaser、EDM 复用模板与完整首页、活动页、邮件',
                         badge: 'Templates & Pages',
-                        action: () => navigateTo('tpl-homepage'),
+                        action: () => navigateTo('tpl-teaser'),
                       },
                     ].map((eco) => (
                       <button
@@ -772,7 +781,7 @@ export function App() {
                       ],
                       [
                         '组件目录如何与 Figma 源文件保持同步？',
-                        '左侧 78 项规范与组件均直接对应 Merach-Design-System Figma 文件中的页面节点，点击任意组件页右上角的「Figma 设计稿」按钮即可直达对应画布。',
+                        '有设计稿映射的组件可从右上角打开对应画布。完整首页示例位于页面层。',
                       ],
                       [
                         '目前哪些规范与组件已就绪？',
@@ -913,7 +922,7 @@ export function App() {
                 <div className="hero-surface rounded-[16px] p-6">
                   <h2 className="text-[16px] font-semibold text-[var(--foreground)]">浏览组件体系</h2>
                   <p className="mt-2 text-[14px] leading-relaxed text-[var(--muted)]">
-                    从左侧导航或下方入口进入 <strong className="text-[var(--foreground)]">组件总览</strong>，即可按五层原子架构查看全部 78 个规范与组件的当前进度及 Figma 源文件。
+                    从左侧导航或下方入口进入 <strong className="text-[var(--foreground)]">组件总览</strong>，即可按五层原子架构查看全部 {CATALOG_ITEMS.length} 项规范和组件，查看当前进度与已有设计稿。
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2.5">
                     <button
@@ -988,14 +997,17 @@ export function App() {
             )}
 
             {activeItem && activeItem.layer !== 'getting-started' && (
-              <CatalogItemDetail
-                item={activeItem}
-                onNavigate={navigateTo}
-                accent={accent}
-                onSelectAccent={setAccent}
-                dark={darkMode}
-                onToggleDark={() => setDarkMode((d) => !d)}
-              />
+              <ExampleViewport platform={platform}>
+                <CatalogItemDetail
+                  item={activeItem}
+                  onNavigate={navigateTo}
+                  onPlatformChange={setPlatform}
+                  accent={accent}
+                  onSelectAccent={setAccent}
+                  dark={darkMode}
+                  onToggleDark={() => setDarkMode((d) => !d)}
+                />
+              </ExampleViewport>
             )}
           </article>
         </main>
@@ -1033,10 +1045,10 @@ export function App() {
                 {[
                   { label: '0. 组件总览 Catalog', id: 'components' },
                   { label: '1. 原子层 Atoms (10)', id: 'atom-logo' },
-                  { label: '2. 分子层 Molecules (42)', id: 'mol-button' },
-                  { label: '3. 组织层 Organisms (22)', id: 'org-banner-fixed' },
-                  { label: '4. 模板层 Templates (3)', id: 'tpl-teaser' },
-                  { label: '5. 页面层 Pages (2)', id: 'page-campaign' },
+                  { label: '2. 分子层 Molecules (44)', id: 'mol-button' },
+                  { label: '3. 组织层 Organisms (32)', id: 'org-banner-fixed' },
+                  { label: '4. 模板层 Templates (2)', id: 'tpl-teaser' },
+                  { label: '5. 页面层 Pages (3)', id: 'page-homepage' },
                 ].map((link) => (
                   <li key={link.id}>
                     <button

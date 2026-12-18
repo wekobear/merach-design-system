@@ -6,14 +6,19 @@
     "default": "null means the component has no explicit fixed default. See defaultExpression for context-dependent fallback behavior.",
     "nativeAttributes": "React attribute type inherited by the public props interface. Native props beyond those listed under props are available through that type.",
     "example": "Import example.imports as values and optional example.typeImports as types from importPath. Import optional example.reactImports from react. In a React function component, apply setup before returning tsx.",
-    "types": "Public supporting types are under types; component props interfaces are documented on their corresponding component entries."
+    "types": "Public supporting types are under types; component props interfaces are documented on their corresponding component entries.",
+    "variantProps": "When variantProps specifies a supporting type for a non-default variant, use that type instead of the default prop table."
   },
   "constraints": {
     "radiusPx": {
       "buttonInputTag": 4,
       "cardAlert": 6,
       "dialog": 16,
-      "pillInputTagButtonToast": 200
+      "pillInputTagButtonToast": 200,
+      "mobileDefaultButton": 6,
+      "subscribe": 8,
+      "defaultButton": 6,
+      "compactControl": 4
     },
     "colors": {
       "starRiverBlue": "#14C3FF",
@@ -55,6 +60,260 @@
           "level": "AA"
         }
       ]
+    },
+    "homepageV3": {
+      "source": "wekobear/merach-pages@cd770b7/homepage/v3.html",
+      "preview": "?doc=page-homepage",
+      "spec": "docs/homepage-v3.md",
+      "viewportPx": {
+        "phone": 390,
+        "desktop": 1920,
+        "phoneMax": 767
+      },
+      "contentPx": {
+        "phone": 358,
+        "desktop": 1440
+      },
+      "spacingStepPx": 4,
+      "radiusStepPx": 2,
+      "integerLengths": [
+        "font-size",
+        "line-height",
+        "fixed dimensions"
+      ],
+      "radiusPx": {
+        "segment": 4,
+        "sceneButton": 4,
+        "appButton": 4,
+        "compact": 4,
+        "category": 4,
+        "hero": 6,
+        "brand": 6,
+        "bundle": 6,
+        "benefit": 6,
+        "discount": 6,
+        "promo": 6,
+        "subscribe": 8,
+        "dialog": 16,
+        "scene": [
+          4,
+          6
+        ],
+        "review": [
+          8,
+          6
+        ],
+        "discountBadge": 4,
+        "dialogAction": 6,
+        "storeSearch": 4,
+        "bagQuantity": 4,
+        "bagBadge": 20
+      },
+      "tokens": [
+        "--merach-v3-gutter",
+        "--merach-v3-step",
+        "--merach-v3-section",
+        "--merach-v3-block",
+        "--merach-v3-gap",
+        "--merach-v3-font",
+        "--merach-v3-title",
+        "--merach-v3-body",
+        "--merach-primary",
+        "--merach-v3-focus",
+        "--merach-v3-ice",
+        "--merach-v3-option",
+        "--merach-v3-hover",
+        "--merach-v3-radius-sm",
+        "--merach-v3-radius-md",
+        "--merach-v3-radius-lg",
+        "--merach-v3-ink",
+        "--merach-v3-heading",
+        "--merach-v3-track",
+        "--merach-v3-track-scene",
+        "--merach-v3-dot",
+        "--merach-button-height",
+        "--merach-button-radius",
+        "--merach-button-radius-cta",
+        "--merach-button-radius-subscribe",
+        "--merach-button-height-phone",
+        "--merach-button-height-hero",
+        "--merach-button-height-bundle",
+        "--merach-button-height-bundle-secondary",
+        "--merach-button-height-brand",
+        "--merach-button-height-scene",
+        "--merach-button-height-app",
+        "--merach-button-height-subscribe",
+        "--merach-button-width-subscribe",
+        "--merach-input-height-subscribe",
+        "--merach-input-padding-subscribe",
+        "--merach-input-radius-subscribe",
+        "--merach-arrow-radius",
+        "--merach-arrow-size",
+        "--merach-arrow-icon",
+        "--merach-v3-h1",
+        "--merach-v3-h1-line",
+        "--merach-v3-h1-weight",
+        "--merach-v3-title-line",
+        "--merach-v3-price-size",
+        "--merach-v3-strike-size",
+        "--merach-v3-discount-size",
+        "--merach-v3-hit",
+        "--merach-v3-unit",
+        "--merach-v3-lead",
+        "--merach-button-padding",
+        "--merach-button-line",
+        "--merach-radius-control",
+        "--merach-radius-btn",
+        "--merach-button-height-dialog",
+        "--merach-v3-dialog-copy",
+        "--merach-v3-dialog-border",
+        "--merach-v3-toast-shadow",
+        "--merach-badge-bag-size",
+        "--merach-badge-bag-radius",
+        "--merach-search-placeholder",
+        "--merach-search-border",
+        "--merach-button-nav-icon"
+      ],
+      "interaction": "A default md Button responds to the viewport without a preset. Use preset for the specific CTA role. Keep a 44px touch area around the 38px mobile button. Segmented controls only change the cursor on hover. Use square feedback for paging arrows. Keep cards flat at rest and respect reduced motion.",
+      "buttonMetricsPx": {
+        "defaultMd": {
+          "phone": {
+            "height": 38,
+            "radius": 6
+          },
+          "desktop": {
+            "height": 44,
+            "radius": 6
+          }
+        },
+        "hero": {
+          "phone": {
+            "height": 38,
+            "radius": 6
+          },
+          "desktop": {
+            "height": 46,
+            "radius": 6
+          }
+        },
+        "bundle": {
+          "phone": {
+            "height": 38,
+            "radius": 6
+          },
+          "desktop": {
+            "height": 56,
+            "radius": 6
+          }
+        },
+        "bundleWhite": {
+          "phone": {
+            "height": 40,
+            "radius": 6
+          },
+          "desktop": {
+            "height": 56,
+            "radius": 6
+          }
+        },
+        "brand": {
+          "phone": {
+            "height": 38,
+            "radius": 6
+          },
+          "desktop": {
+            "height": 48,
+            "radius": 6
+          }
+        },
+        "scene": {
+          "phone": {
+            "height": 48,
+            "radius": 4
+          },
+          "desktop": {
+            "height": 47,
+            "radius": 4
+          }
+        },
+        "app": {
+          "phone": {
+            "height": 48,
+            "radius": 4
+          },
+          "desktop": {
+            "height": 56,
+            "radius": 4
+          }
+        },
+        "subscribe": {
+          "phone": {
+            "height": 42,
+            "radius": 8
+          },
+          "desktop": {
+            "height": 60,
+            "radius": 8
+          }
+        },
+        "dialog": {
+          "phone": {
+            "height": 46,
+            "radius": 6
+          },
+          "desktop": {
+            "height": 46,
+            "radius": 6
+          }
+        },
+        "nav": {
+          "phone": {
+            "height": 44,
+            "radius": 0
+          },
+          "desktop": {
+            "height": 44,
+            "radius": 0
+          }
+        }
+      },
+      "rhythmPx": {
+        "phone": {
+          "gutter": 16,
+          "section": 100,
+          "block": 32,
+          "gap": 12
+        },
+        "desktop": {
+          "gutter": 240,
+          "section": 160,
+          "block": 96,
+          "gap": 20
+        }
+      },
+      "typographyPx": {
+        "phone": {
+          "h1": [
+            32,
+            36
+          ],
+          "h2": [
+            32,
+            32
+          ]
+        },
+        "desktop": {
+          "h1": [
+            56,
+            68
+          ],
+          "h2": [
+            48,
+            58
+          ]
+        }
+      },
+      "controlsReport": "docs/homepage-v3/primitives.json"
     }
   },
   "types": {
@@ -302,7 +561,8 @@
     "MerachRadioVariant": {
       "values": [
         "dot",
-        "pill"
+        "pill",
+        "bundle"
       ]
     },
     "MerachDropdownItem": {
@@ -545,7 +805,8 @@
     "MerachTabsVariant": {
       "values": [
         "line",
-        "pill"
+        "pill",
+        "segmented"
       ]
     },
     "MerachBreadcrumbItem": {
@@ -1305,6 +1566,419 @@
           "description": "CSS fill color for the optional bar."
         }
       }
+    },
+    "MerachButtonPreset": {
+      "values": [
+        "hero",
+        "bundle",
+        "brand",
+        "scene",
+        "app",
+        "subscribe",
+        "dialog",
+        "nav"
+      ]
+    },
+    "MerachSegmentSize": {
+      "values": [
+        "category",
+        "scene",
+        "review"
+      ]
+    },
+    "MerachRailLayout": {
+      "values": [
+        "category",
+        "scene",
+        "benefit",
+        "review",
+        "discount",
+        "guide"
+      ]
+    },
+    "MerachAwardItem": {
+      "props": {
+        "key": {
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": "Stable ID."
+        },
+        "icon": {
+          "type": "ReactNode",
+          "required": true,
+          "default": null,
+          "description": "Decorative non-interactive artwork."
+        },
+        "label": {
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": "Award name."
+        }
+      }
+    },
+    "MerachBannerSlide": {
+      "props": {
+        "key": {
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": "Stable ID."
+        },
+        "title": {
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": "Heading."
+        },
+        "src": {
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": "Image URL."
+        },
+        "alt": {
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": "Alternative text."
+        },
+        "description": {
+          "type": "ReactNode",
+          "required": false,
+          "default": null,
+          "description": "Supporting copy."
+        },
+        "crop": {
+          "type": "'training' | 'cover'",
+          "required": false,
+          "default": "cover",
+          "description": "Training artboard crop or cover."
+        }
+      }
+    },
+    "MerachFeatureCardVariant": {
+      "values": [
+        "category",
+        "scene",
+        "discount",
+        "guide"
+      ]
+    },
+    "MerachProductStripProps": {
+      "props": {
+        "variant": {
+          "type": "'compact'",
+          "required": true,
+          "default": null,
+          "description": "Use MerachProductStripProps for a single-action recommendation. Omit for the existing price card (MerachProductCardProps)."
+        },
+        "title": {
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": "Product name."
+        },
+        "subtitle": {
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Short product description."
+        },
+        "image": {
+          "type": "ReactNode",
+          "required": false,
+          "default": null,
+          "description": "Optional decorative thumbnail. Omit for a text-only strip."
+        },
+        "detailText": {
+          "type": "string",
+          "required": false,
+          "default": "查看详情",
+          "description": "Secondary action label."
+        },
+        "onDetail": {
+          "type": "() => void",
+          "required": true,
+          "default": null,
+          "description": "Required single action for this variant."
+        },
+        "className": {
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Extra classes for the component’s styled element."
+        },
+        "style": {
+          "type": "CSSProperties",
+          "required": false,
+          "default": null,
+          "description": "Inline styles for the same element."
+        }
+      }
+    },
+    "MerachHotspot": {
+      "props": {
+        "key": {
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": "Unique ID used for selection."
+        },
+        "x": {
+          "type": "number",
+          "required": true,
+          "default": null,
+          "description": "Horizontal pin centre in percent of the visible frame, clamped to 0–100."
+        },
+        "y": {
+          "type": "number",
+          "required": true,
+          "default": null,
+          "description": "Vertical pin centre in percent of the visible frame, clamped to 0–100."
+        },
+        "mobileX": {
+          "type": "number",
+          "required": false,
+          "default": null,
+          "defaultExpression": "x",
+          "description": "Horizontal pin centre on phones, in percent."
+        },
+        "mobileY": {
+          "type": "number",
+          "required": false,
+          "default": null,
+          "defaultExpression": "y",
+          "description": "Vertical pin centre on phones, in percent."
+        },
+        "panelX": {
+          "type": "number",
+          "required": false,
+          "default": null,
+          "description": "Optional desktop callout left edge in percent. Keep this clear of other pins."
+        },
+        "panelY": {
+          "type": "number",
+          "required": false,
+          "default": null,
+          "description": "Optional desktop callout top edge in percent. Otherwise the panel sits above or below the pin."
+        },
+        "title": {
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": "Pin accessible name and callout heading."
+        },
+        "metric": {
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Short readout above the heading."
+        },
+        "description": {
+          "type": "ReactNode",
+          "required": true,
+          "default": null,
+          "description": "Inline content describing the highlighted feature."
+        },
+        "image": {
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Optional detail image URL."
+        },
+        "imageAlt": {
+          "type": "string",
+          "required": false,
+          "default": "",
+          "description": "Detail image alternative text. Supply it for non-decorative images."
+        }
+      }
+    },
+    "MerachBundleFact": {
+      "props": {
+        "label": {
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": "Short specification label."
+        },
+        "value": {
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": "Specification value."
+        }
+      }
+    },
+    "MerachBundleOption": {
+      "props": {
+        "key": {
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": "Stable unique option ID used in the group and callbacks."
+        },
+        "label": {
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": "Tier label."
+        },
+        "name": {
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": "Short product group name."
+        },
+        "ariaLabel": {
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Accessible name override for options with similar visible labels."
+        },
+        "disabled": {
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "description": "Prevent selecting this option."
+        },
+        "price": {
+          "type": "number",
+          "required": true,
+          "default": null,
+          "description": "Current unit price, before display formatting."
+        },
+        "originalPrice": {
+          "type": "number",
+          "required": false,
+          "default": null,
+          "description": "Optional struck-through comparison price."
+        },
+        "savings": {
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Formatted savings label. The component does not infer promotions."
+        },
+        "discount": {
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Optional discount badge on the bundle image."
+        },
+        "image": {
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": "Bundle image URL."
+        },
+        "imageAlt": {
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": "Bundle image alternative text."
+        },
+        "facts": {
+          "type": "MerachBundleFact[]",
+          "required": false,
+          "default": null,
+          "description": "Specification rows, typically three."
+        },
+        "summary": {
+          "type": "string",
+          "required": false,
+          "default": null,
+          "defaultExpression": "items.join(' + ')",
+          "description": "Collapsed list title."
+        },
+        "items": {
+          "type": "string[]",
+          "required": false,
+          "default": null,
+          "description": "Contents of the selected bundle. Empty or absent hides the disclosure."
+        }
+      }
+    },
+    "MerachStoreNavItem": {
+      "props": {
+        "label": {
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": "列表内唯一，也是图标链接的可访问名称。"
+        },
+        "href": {
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "有地址时保留原生链接，没有地址时渲染操作按钮。"
+        },
+        "onSelect": {
+          "type": "() => void",
+          "required": false,
+          "default": null,
+          "description": "链接跳转前、操作按钮点击时调用。"
+        },
+        "icon": {
+          "type": "ReactNode",
+          "required": false,
+          "default": null,
+          "description": "替换可见文字，例如下载徽章。"
+        },
+        "keywords": {
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "附加搜索词。"
+        }
+      }
+    },
+    "MerachStoreTool": {
+      "props": {
+        "label": {
+          "type": "string",
+          "required": true,
+          "default": null
+        },
+        "icon": {
+          "type": "ReactNode",
+          "required": true,
+          "default": null
+        },
+        "onClick": {
+          "type": "() => void",
+          "required": true,
+          "default": null
+        },
+        "count": {
+          "type": "number",
+          "required": false,
+          "default": null,
+          "description": "正整数显示购物袋角标，大于 99 时显示 99+。"
+        }
+      }
+    },
+    "MerachStoreFooterGroup": {
+      "props": {
+        "title": {
+          "type": "string",
+          "required": true,
+          "default": null
+        },
+        "items": {
+          "type": "MerachStoreNavItem[]",
+          "required": true,
+          "default": null
+        },
+        "moreItems": {
+          "type": "MerachStoreNavItem[]",
+          "required": false,
+          "default": null,
+          "description": "可选的第二列或第二组下载项。"
+        }
+      }
     }
   },
   "components": [
@@ -1515,20 +2189,21 @@
         "variant": {
           "type": "MerachButtonVariant",
           "required": false,
-          "default": "primary",
-          "description": "Visual action hierarchy and surface pairing."
+          "default": null,
+          "description": "Visual action hierarchy and surface pairing.",
+          "defaultExpression": "preset === 'nav' ? 'ghost' : 'primary'"
         },
         "size": {
           "type": "MerachSize",
           "required": false,
           "default": "md",
-          "description": "Button height, padding and icon scale."
+          "description": "Minimum heights for sm / md / lg are 32 / 38 / 48px on phones and 32 / 44 / 48px on desktop."
         },
         "shape": {
           "type": "MerachButtonShape",
           "required": false,
           "default": "default",
-          "description": "4px default and legacy rounded option, or 200px pill."
+          "description": "Default md has a 6px radius. sm and lg default to 4px. Explicit rounded keeps 4px and pill keeps 200px."
         },
         "type": {
           "type": "MerachButtonType",
@@ -1583,18 +2258,31 @@
           "required": false,
           "default": null,
           "description": "Inline styles for the same element."
+        },
+        "preset": {
+          "type": "MerachButtonPreset",
+          "required": false,
+          "default": null,
+          "description": "Homepage V3 CTA dimensions and corner radius. When set, overrides size and shape. Use variant for tone. For nav pass aria-label and an icon, 44px square with a 21px phone or 24px desktop glyph."
         }
       },
       "constraints": [
-        "4px default and rounded; 200px pill",
+        "Default md up to 767px: 38px high, 6px radius. Desktop: 44px high, 6px radius. Presets override size and shape. See constraints.homepageV3.buttonMetricsPx. The secondary white bundle button is 40px high on phones.",
         "Brand fill #14C3FF with black text; danger fill #D32F2F with white text",
-        "Use white and outline-white on dark hero media"
+        "Use white and outline-white on dark hero media",
+        "V3 hero: first action variant=\"brand\", second \"white\". Order in the DOM follows the breakpoint. Bundle: \"white\" for outlined secondary, \"primary\" for add."
       ],
       "example": {
         "imports": [
           "Button"
         ],
         "tsx": "<Button variant=\"primary\">查看详情</Button>"
+      },
+      "homepageExample": {
+        "imports": [
+          "Button"
+        ],
+        "tsx": "<Button preset=\"hero\" variant=\"brand\" onClick={() => {}}>Learn More</Button>"
       }
     },
     {
@@ -1641,6 +2329,12 @@
           "required": false,
           "default": null,
           "description": "Inline styles for the same element."
+        },
+        "preset": {
+          "type": "'app'",
+          "required": false,
+          "default": null,
+          "description": "App download anchor with trailing chevron. Overrides text variant. 228 × 48px on phones and 258 × 56px on desktop, radius 4px."
         }
       },
       "constraints": [
@@ -1651,6 +2345,12 @@
           "Link"
         ],
         "tsx": "<Link href=\"/support\" variant=\"brand\">查看支持</Link>"
+      },
+      "homepageExample": {
+        "imports": [
+          "Link"
+        ],
+        "tsx": "<Link preset=\"app\" href=\"#downloads\">Explore Our App</Link>"
       }
     },
     {
@@ -1762,10 +2462,16 @@
           "required": false,
           "default": null,
           "description": "Native inline styles for the input element."
+        },
+        "preset": {
+          "type": "'subscribe'",
+          "required": false,
+          "default": null,
+          "description": "8px radius. Height and inline padding are 53 / 16px on phones and 60 / 20px on desktop. Overrides size and shape. Pass type=\"email\" separately."
         }
       },
       "constraints": [
-        "4px default or 200px pill",
+        "4px default, 200px pill, 8px subscribe preset.",
         "Supports native input attributes except size, prefix and onChange, which use the Merach API",
         "For type=\"file\", read files through a native form or event; onChange returns a string"
       ],
@@ -1774,6 +2480,12 @@
           "Input"
         ],
         "tsx": "<Input label=\"电子邮箱\" type=\"email\" shape=\"pill\" clearable />"
+      },
+      "homepageExample": {
+        "imports": [
+          "Input"
+        ],
+        "tsx": "<Input preset=\"subscribe\" type=\"email\" aria-label=\"Email address\" placeholder=\"Enter your e-mail\" />"
       }
     },
     {
@@ -1874,6 +2586,24 @@
           "required": false,
           "default": null,
           "description": "Inline styles for the same element."
+        },
+        "preset": {
+          "type": "'bag'",
+          "required": false,
+          "default": null,
+          "description": "Shopping bag stepper with 44px buttons and a non-editable output."
+        },
+        "decreaseLabel": {
+          "type": "string",
+          "required": false,
+          "default": "减少",
+          "description": "Accessible name for the decrement action."
+        },
+        "increaseLabel": {
+          "type": "string",
+          "required": false,
+          "default": "增加",
+          "description": "Accessible name for the increment action."
         }
       },
       "constraints": [
@@ -1885,6 +2615,12 @@
           "InputNumber"
         ],
         "tsx": "<InputNumber ariaLabel=\"阻力\" min={1} max={32} defaultValue={8} unit=\"档\" />"
+      },
+      "homepageExample": {
+        "imports": [
+          "InputNumber"
+        ],
+        "tsx": "<InputNumber preset=\"bag\" defaultValue={1} ariaLabel=\"Quantity\" />"
       }
     },
     {
@@ -1981,10 +2717,22 @@
           "type": "CSSProperties",
           "required": false,
           "default": null
+        },
+        "preset": {
+          "type": "'store'",
+          "required": false,
+          "default": null,
+          "description": "Storefront search. 45px tall, 4px corners, 12px padding. Overrides shape and size."
+        },
+        "autoFocus": {
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "description": "Focus the search field on mount."
         }
       },
       "constraints": [
-        "默认胶囊圆角 200px，default 形状为 4px。",
+        "通用搜索默认为 200px 胶囊。preset=\"store\" 独立渲染 45px 高、4px 圆角的商城搜索框。",
         "加载中暂停提交和建议词操作。清空时 onSearch 收到空字符串。",
         "在独立搜索表单中使用。"
       ],
@@ -1993,6 +2741,12 @@
           "Search"
         ],
         "tsx": "<Search ariaLabel=\"搜索设备\" onSearch={(query) => console.log(query)} />"
+      },
+      "homepageExample": {
+        "imports": [
+          "Search"
+        ],
+        "tsx": "<Search preset=\"store\" ariaLabel=\"Search equipment\" />"
       }
     },
     {
@@ -2481,6 +3235,18 @@
           "required": false,
           "default": null,
           "description": "Inline styles for the same element."
+        },
+        "tierLabel": {
+          "type": "ReactNode",
+          "required": false,
+          "default": null,
+          "description": "Bundle heading next to the selected mark."
+        },
+        "amount": {
+          "type": "ReactNode",
+          "required": false,
+          "default": null,
+          "description": "Optional amount displayed below the bundle description."
         }
       },
       "constraints": [
@@ -2492,6 +3258,13 @@
           "Radio"
         ],
         "tsx": "<RadioGroup ariaLabel=\"颜色\" defaultValue=\"black\"><Radio value=\"black\">黑色</Radio></RadioGroup>"
+      },
+      "homepageExample": {
+        "imports": [
+          "Radio",
+          "RadioGroup"
+        ],
+        "tsx": "<RadioGroup variant=\"bundle\" defaultValue=\"2\" ariaLabel=\"Packages\">\n      <Radio value=\"1\" tierLabel=\"Standard\" amount=\"$399\">Corner Gym</Radio>\n      <Radio value=\"2\" tierLabel=\"Essential\" amount=\"$399\">Corner Gym</Radio>\n    </RadioGroup>"
       }
     },
     {
@@ -2530,7 +3303,7 @@
           "type": "MerachRadioVariant",
           "required": false,
           "default": "dot",
-          "description": "Native dot presentation or segmented pill presentation."
+          "description": "Native dot, pill or bundle tier selection. Bundle uses one to three columns with 4px mobile or 8px desktop gaps."
         },
         "disabled": {
           "type": "boolean",
@@ -2572,6 +3345,13 @@
           "Radio"
         ],
         "tsx": "<RadioGroup ariaLabel=\"颜色\" defaultValue=\"black\"><Radio value=\"black\">黑色</Radio></RadioGroup>"
+      },
+      "homepageExample": {
+        "imports": [
+          "Radio",
+          "RadioGroup"
+        ],
+        "tsx": "<RadioGroup variant=\"bundle\" defaultValue=\"2\" ariaLabel=\"Packages\">\n      <Radio value=\"1\" tierLabel=\"Standard\" amount=\"$399\">Corner Gym</Radio>\n      <Radio value=\"2\" tierLabel=\"Essential\" amount=\"$399\">Corner Gym</Radio>\n    </RadioGroup>"
       }
     },
     {
@@ -3319,8 +4099,9 @@
         "readOnly": {
           "type": "boolean",
           "required": false,
-          "default": false,
-          "description": "Show a static rating with an accessible value."
+          "default": null,
+          "description": "Show a static rating with an accessible value.",
+          "defaultExpression": "preset === 'review'"
         },
         "disabled": {
           "type": "boolean",
@@ -3352,6 +4133,12 @@
           "required": false,
           "default": null,
           "description": "Inline styles for the same element."
+        },
+        "preset": {
+          "type": "'review'",
+          "required": false,
+          "default": null,
+          "description": "White review stars on a dark image. Read-only by default."
         }
       },
       "constraints": [
@@ -3362,6 +4149,12 @@
           "Rate"
         ],
         "tsx": "<Rate value={4.5} allowHalf readOnly ariaLabel=\"用户评分\" />"
+      },
+      "homepageExample": {
+        "imports": [
+          "Rate"
+        ],
+        "tsx": "<Rate preset=\"review\" value={5} ariaLabel=\"Review\" />"
       }
     },
     {
@@ -3498,8 +4291,9 @@
         "size": {
           "type": "number",
           "required": false,
-          "default": 36,
-          "description": "Size in pixels."
+          "default": null,
+          "description": "Size in pixels.",
+          "defaultExpression": "preset === 'review' ? (phone ? 30 : 35) : 36"
         },
         "shape": {
           "type": "MerachAvatarShape",
@@ -3518,6 +4312,12 @@
           "required": false,
           "default": null,
           "description": "Inline styles for the same element."
+        },
+        "preset": {
+          "type": "'review'",
+          "required": false,
+          "default": null,
+          "description": "Circular review avatar. 30px phone, 35px desktop. Pass size to override."
         }
       },
       "constraints": [
@@ -3528,6 +4328,12 @@
           "Avatar"
         ],
         "tsx": "<Avatar name=\"Merach\" size={36} />"
+      },
+      "homepageExample": {
+        "imports": [
+          "Avatar"
+        ],
+        "tsx": "<Avatar preset=\"review\" name=\"Liam Wilson\" />"
       }
     },
     {
@@ -3558,8 +4364,9 @@
         "intent": {
           "type": "MerachBadgeIntent",
           "required": false,
-          "default": "danger",
-          "description": "Semantic foreground and background pairing."
+          "default": null,
+          "description": "Semantic foreground and background pairing.",
+          "defaultExpression": "preset === 'bag' ? 'brand' : 'danger'"
         },
         "children": {
           "type": "ReactNode",
@@ -3578,6 +4385,12 @@
           "required": false,
           "default": null,
           "description": "Inline styles for the dot or count bubble."
+        },
+        "preset": {
+          "type": "'bag'",
+          "required": false,
+          "default": null,
+          "description": "16px brand count. Hides a zero quantity."
         }
       },
       "constraints": [
@@ -3589,6 +4402,12 @@
           "Button"
         ],
         "tsx": "<Badge value={5}><Button aria-label=\"购物车，5 件商品\">购物车</Button></Badge>"
+      },
+      "homepageExample": {
+        "imports": [
+          "Badge"
+        ],
+        "tsx": "<Badge preset=\"bag\" value={1} />"
       }
     },
     {
@@ -3657,6 +4476,12 @@
           "required": false,
           "default": null,
           "description": "Inline styles for the same element."
+        },
+        "preset": {
+          "type": "'savings' | 'discount'",
+          "required": false,
+          "default": null,
+          "description": "V3 promo text preset. Overrides variant, intent, shape and size. Use savings for a 6px price tag and discount for a 4px image badge."
         }
       },
       "constraints": [
@@ -3668,6 +4493,12 @@
           "Tag"
         ],
         "tsx": "<Tag variant=\"solid\" intent=\"brand\">新品</Tag>"
+      },
+      "homepageExample": {
+        "imports": [
+          "Tag"
+        ],
+        "tsx": "<Tag preset=\"discount\">20% OFF</Tag>"
       }
     },
     {
@@ -3810,6 +4641,12 @@
           "required": false,
           "default": null,
           "description": "Inline styles for the same element."
+        },
+        "preset": {
+          "type": "'bundle'",
+          "required": false,
+          "default": null,
+          "description": "V3 full-size current and struck-through amounts with the optional tag. Overrides size only."
         }
       },
       "constraints": [
@@ -3820,6 +4657,13 @@
           "Price"
         ],
         "tsx": "<Price price={399} originalPrice={499} symbol=\"$\" tone=\"promo\" />"
+      },
+      "homepageExample": {
+        "imports": [
+          "Price",
+          "Tag"
+        ],
+        "tsx": "<Price preset=\"bundle\" price={399} originalPrice={498} symbol=\"$\" tag={<Tag preset=\"savings\">Save $99</Tag>} />"
       }
     },
     {
@@ -3858,7 +4702,7 @@
           "type": "MerachTabsVariant",
           "required": false,
           "default": "line",
-          "description": "Homepage underline or segmented pill presentation."
+          "description": "Underline, pill or V3 segmented switch."
         },
         "ariaLabel": {
           "type": "string",
@@ -3878,17 +4722,30 @@
           "required": false,
           "default": null,
           "description": "Inline styles for the tab list."
+        },
+        "segmentSize": {
+          "type": "MerachSegmentSize",
+          "required": false,
+          "default": "category",
+          "description": "Proportions for the segmented track only."
         }
       },
       "constraints": [
         "Use unique item keys; pair tab content with its item",
-        "Arrow keys, Home and End navigate enabled tabs"
+        "Arrow keys, Home and End navigate enabled tabs",
+        "With segmented and no panels use group + aria-pressed. With panels use tablist. Hover changes only the cursor."
       ],
       "example": {
         "imports": [
           "Tabs"
         ],
         "tsx": "<Tabs items={[{ key: \"specs\", label: \"参数\", content: \"32 档阻力\" }]} />"
+      },
+      "homepageExample": {
+        "imports": [
+          "Tabs"
+        ],
+        "tsx": "<Tabs variant=\"segmented\" segmentSize=\"category\" ariaLabel=\"Browse\" items={[{ key: \"equipment\", label: \"By Equipment\" }, { key: \"goal\", label: \"By Goal\" }]} />"
       }
     },
     {
@@ -4209,10 +5066,28 @@
           "required": false,
           "default": null,
           "description": "Inline styles for the dialog panel."
+        },
+        "preset": {
+          "type": "'store'",
+          "required": false,
+          "default": null,
+          "description": "Storefront panel, maximum width 440px. 16px corners with a 44px corner close button."
+        },
+        "closeLabel": {
+          "type": "string",
+          "required": false,
+          "default": "关闭",
+          "description": "Accessible name of corner close button."
+        },
+        "showActions": {
+          "type": "boolean",
+          "required": false,
+          "default": true,
+          "description": "Show footer actions. Disable for search, menu and information-only panels."
         }
       },
       "constraints": [
-        "16px panel radius, 520px max width, 24px padding and 4px backdrop blur",
+        "Default panel: 16px radius, 520px maximum, 24px padding, 4px backdrop blur. Store: 16px radius, 440px maximum, 32px padding (24px below 375px), no blur.",
         "Native modal focus and scroll management"
       ],
       "example": {
@@ -4224,6 +5099,16 @@
         ],
         "setup": "const [open, setOpen] = useState(false);",
         "tsx": "<Dialog open={open} onClose={() => setOpen(false)} title=\"移除商品？\" danger />"
+      },
+      "homepageExample": {
+        "imports": [
+          "Dialog"
+        ],
+        "tsx": "<Dialog preset=\"store\" open={open} onClose={() => setOpen(false)} title=\"Corner Gym\" showCancel={false} confirmText=\"Add to Cart\" />",
+        "reactImports": [
+          "useState"
+        ],
+        "setup": "const [open, setOpen] = useState(true);"
       }
     },
     {
@@ -4436,10 +5321,16 @@
           "required": false,
           "default": null,
           "description": "Inline styles for the visible toast pill."
+        },
+        "preset": {
+          "type": "'store'",
+          "required": false,
+          "default": null,
+          "description": "Bottom-aligned storefront notification. 24px offset plus safe area."
         }
       },
       "constraints": [
-        "200px pill, black in light mode and white in dark mode",
+        "200px pill. The store preset is a black bottom notification with a 24px safe-area offset. The default is top-aligned and adapts to the theme.",
         "Timer pauses while hovered by a non-touch pointer or focused"
       ],
       "example": {
@@ -4451,6 +5342,16 @@
         ],
         "setup": "const [open, setOpen] = useState(false);",
         "tsx": "<Toast open={open} onClose={() => setOpen(false)} title=\"已加入购物车\" />"
+      },
+      "homepageExample": {
+        "imports": [
+          "Toast"
+        ],
+        "tsx": "<Toast preset=\"store\" open={open} onClose={() => setOpen(false)} title=\"Added to bag\" />",
+        "reactImports": [
+          "useState"
+        ],
+        "setup": "const [open, setOpen] = useState(true);"
       }
     },
     {
@@ -6375,17 +7276,1033 @@
           "required": false,
           "default": null,
           "description": "Inline styles for the same element."
+        },
+        "variant": {
+          "type": "'default' | 'compact'",
+          "required": false,
+          "default": "default",
+          "description": "Use MerachProductStripProps for a single-action recommendation. Omit for the existing price card (MerachProductCardProps)."
         }
       },
       "constraints": [
         "6px card, 4px media and actions, shared hover elevation",
-        "Compose richer configurations with Price, Rate, Tag and Progress"
+        "Compose richer configurations with Price, Rate, Tag and Progress",
+        "Without variant, MerachProductCardProps requires price and all original behavior is preserved.",
+        "With variant=\"compact\", use MerachProductStripProps. Only title and onDetail are required in addition to variant. Do not pass price, metrics, cart, badges or shadow. Only the outline and detail text change on hover."
       ],
       "example": {
         "imports": [
           "ProductCard"
         ],
         "tsx": "<ProductCard title=\"Merach Q1S 健身车\" price={399} symbol=\"$\" onDetail={() => {}} />"
+      },
+      "variantProps": {
+        "default": "MerachProductCardProps",
+        "compact": "MerachProductStripProps"
+      },
+      "homepageExample": {
+        "imports": [
+          "ProductCard"
+        ],
+        "tsx": "<ProductCard variant=\"compact\" title=\"T12\" detailText=\"Learn More\" onDetail={() => {}} />"
+      }
+    },
+    {
+      "name": "CarouselControls",
+      "category": "navigation",
+      "layer": "molecules",
+      "file": "src/components/merach-ui/CarouselControls.tsx",
+      "propsType": "MerachCarouselControlsProps",
+      "props": {
+        "count": {
+          "type": "number",
+          "required": true,
+          "default": null,
+          "description": "Number of pages. Renders nothing below 2."
+        },
+        "activeIndex": {
+          "type": "number",
+          "required": true,
+          "default": null,
+          "description": "Selected page (zero-based)."
+        },
+        "onChange": {
+          "type": "(index: number) => void",
+          "required": true,
+          "default": null,
+          "description": "Request page by index."
+        },
+        "ariaLabel": {
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": "Accessible name for the region or group."
+        },
+        "variant": {
+          "type": "'standard' | 'hero'",
+          "required": false,
+          "default": "standard",
+          "description": "Dot style."
+        },
+        "showArrows": {
+          "type": "boolean",
+          "required": false,
+          "default": null,
+          "description": "Defaults to desktop arrows on standard pagers. Pass true or false to override.",
+          "defaultExpression": "variant !== 'hero' && !phone"
+        },
+        "loop": {
+          "type": "boolean",
+          "required": false,
+          "default": true,
+          "description": "Wrap at both ends."
+        },
+        "labels": {
+          "type": "string[]",
+          "required": false,
+          "default": null,
+          "description": "Optional accessible names for each page."
+        },
+        "previousLabel": {
+          "type": "string",
+          "required": false,
+          "default": "Previous",
+          "description": "Previous action."
+        },
+        "nextLabel": {
+          "type": "string",
+          "required": false,
+          "default": "Next",
+          "description": "Next action."
+        },
+        "className": {
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Extra classes for the component's styled element."
+        },
+        "style": {
+          "type": "CSSProperties",
+          "required": false,
+          "default": null,
+          "description": "Inline styles for the same element."
+        }
+      },
+      "constraints": [
+        "40px square feedback, 44px hit area, 24px icon. Hover #E9EDF0, active #14C3FF, focus #0077A8 inset.",
+        "Page buttons support ArrowLeft, ArrowRight, Home and End. Set showArrows={false} for dots only.",
+        "Standard pagers automatically hide arrows on phones. Hero pagers use dots. Override with showArrows."
+      ],
+      "example": {
+        "imports": [
+          "CarouselControls"
+        ],
+        "reactImports": [
+          "useState"
+        ],
+        "setup": "const [page, setPage] = useState(0);",
+        "tsx": "<CarouselControls count={3} activeIndex={page} onChange={setPage} ariaLabel=\"Scenes\" />"
+      }
+    },
+    {
+      "name": "CardRail",
+      "category": "navigation",
+      "layer": "organisms",
+      "file": "src/components/merach-ui/CardRail.tsx",
+      "propsType": "MerachCardRailProps",
+      "props": {
+        "layout": {
+          "type": "MerachRailLayout",
+          "required": true,
+          "default": null,
+          "description": "Responsive grid and pagination behavior."
+        },
+        "ariaLabel": {
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": "Accessible name for the region or group."
+        },
+        "children": {
+          "type": "ReactNode",
+          "required": true,
+          "default": null,
+          "description": "One keyed element per card."
+        },
+        "onPageChange": {
+          "type": "(index: number) => void",
+          "required": false,
+          "default": null,
+          "description": "Receives a zero-based page index."
+        },
+        "className": {
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Extra classes for the component's styled element."
+        },
+        "style": {
+          "type": "CSSProperties",
+          "required": false,
+          "default": null,
+          "description": "Inline styles for the same element."
+        }
+      },
+      "constraints": [
+        "Use within .mv3-wrap except for full-width discount. Change the React key on filter changes to reset scroll. Phone benefits group three per page. Desktop scene and discount rotate."
+      ],
+      "example": {
+        "imports": [
+          "CardRail",
+          "FeatureCard"
+        ],
+        "tsx": "<div className=\"mv3-wrap\"><CardRail layout=\"category\" ariaLabel=\"Catalog\">{[\"Bike\", \"Rower\", \"Pad\"].map(title => <FeatureCard key={title} variant=\"category\" title={title} src={title + \".png\"} onClick={() => {}} />)}</CardRail></div>"
+      }
+    },
+    {
+      "name": "MediaBanner",
+      "category": "content",
+      "layer": "organisms",
+      "file": "src/components/merach-ui/MediaBanner.tsx",
+      "propsType": "MerachMediaBannerProps",
+      "props": {
+        "slides": {
+          "type": "MerachBannerSlide[]",
+          "required": true,
+          "default": null,
+          "description": "Artwork and text per slide."
+        },
+        "ariaLabel": {
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": "Accessible name for the region or group."
+        },
+        "variant": {
+          "type": "'hero' | 'brand'",
+          "required": false,
+          "default": "hero",
+          "description": "Hero renders h1, brand renders h2."
+        },
+        "activeIndex": {
+          "type": "number",
+          "required": false,
+          "default": null,
+          "description": "Controlled zero-based slide index."
+        },
+        "defaultIndex": {
+          "type": "number",
+          "required": false,
+          "default": 0,
+          "description": "Initial index."
+        },
+        "onChange": {
+          "type": "(index: number) => void",
+          "required": false,
+          "default": null,
+          "description": "Slide selection callback."
+        },
+        "actions": {
+          "type": "(slide: MerachBannerSlide, phone: boolean) => ReactNode",
+          "required": false,
+          "default": null,
+          "description": "Return actions in visual and keyboard order."
+        },
+        "className": {
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Extra classes for the component's styled element."
+        },
+        "style": {
+          "type": "CSSProperties",
+          "required": false,
+          "default": null,
+          "description": "Inline styles for the same element."
+        }
+      },
+      "constraints": [
+        "Use one hero per page. Keep brand content at heading level 2."
+      ],
+      "example": {
+        "imports": [
+          "MediaBanner",
+          "Button"
+        ],
+        "tsx": "<MediaBanner ariaLabel=\"Featured\" slides={[{ key: \"gym\", title: \"Home Gym\", src: \"gym.jpg\", alt: \"Gym\" }]} actions={(_, phone) => <Button preset=\"hero\" variant=\"brand\">{phone ? \"Shop Now\" : \"Learn More\"}</Button>} />"
+      }
+    },
+    {
+      "name": "AwardStrip",
+      "category": "content",
+      "layer": "organisms",
+      "file": "src/components/merach-ui/AwardStrip.tsx",
+      "propsType": "MerachAwardStripProps",
+      "props": {
+        "items": {
+          "type": "MerachAwardItem[]",
+          "required": true,
+          "default": null,
+          "description": "One group, no repeated items required."
+        },
+        "ariaLabel": {
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": "Accessible name for the region or group."
+        },
+        "duration": {
+          "type": "number",
+          "required": false,
+          "default": 28,
+          "description": "Seconds per group. Zero disables animation."
+        },
+        "className": {
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Extra classes for the component's styled element."
+        },
+        "style": {
+          "type": "CSSProperties",
+          "required": false,
+          "default": null,
+          "description": "Inline styles for the same element."
+        }
+      },
+      "constraints": [
+        "Pauses on pointer hover, focus or press. Reduced motion disables looping. Clones are inert."
+      ],
+      "example": {
+        "imports": [
+          "AwardStrip"
+        ],
+        "tsx": "<AwardStrip ariaLabel=\"Recognition\" items={[{ key: \"idea\", label: \"IDEA Award\", icon: <img src=\"idea.svg\" alt=\"\" /> }]} />"
+      }
+    },
+    {
+      "name": "FeatureCard",
+      "category": "content",
+      "layer": "organisms",
+      "file": "src/components/merach-ui/FeatureCard.tsx",
+      "propsType": "MerachFeatureCardProps",
+      "props": {
+        "variant": {
+          "type": "MerachFeatureCardVariant",
+          "required": true,
+          "default": null,
+          "description": "Select the layout and interaction of the card."
+        },
+        "title": {
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": "Visible card heading."
+        },
+        "src": {
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": "Image URL supplied by the caller."
+        },
+        "alt": {
+          "type": "string",
+          "required": false,
+          "default": "",
+          "description": "Alternate text, empty for a decorative image."
+        },
+        "description": {
+          "type": "ReactNode",
+          "required": false,
+          "default": null,
+          "description": "Optional non-interactive copy for guide or scene."
+        },
+        "actionText": {
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Visible scene button text.",
+          "defaultExpression": "title"
+        },
+        "ariaLabel": {
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Accessible action name. Include the visible label.",
+          "defaultExpression": "variant === 'scene' ? (actionText ?? title) : title"
+        },
+        "onClick": {
+          "type": "() => void",
+          "required": true,
+          "default": null,
+          "description": "Action invoked by keyboard, touch or mouse."
+        },
+        "className": {
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Extra classes for the component’s styled element."
+        },
+        "style": {
+          "type": "CSSProperties",
+          "required": false,
+          "default": null,
+          "description": "Inline styles for the same element."
+        }
+      },
+      "constraints": [
+        "Category enlarges only its image, discount highlights the centered chevron, guide changes only the chevron color.",
+        "Scene uses the inset Button preset with a 4px radius. All other variants expose one full-card action."
+      ],
+      "example": {
+        "imports": [
+          "FeatureCard"
+        ],
+        "tsx": "<FeatureCard variant=\"scene\" title=\"Home studio\" src=\"scene.jpg\" description=\"A quiet workout space.\" actionText=\"Learn More\" onClick={() => {}} />"
+      }
+    },
+    {
+      "name": "BenefitCard",
+      "category": "content",
+      "layer": "organisms",
+      "file": "src/components/merach-ui/BenefitCard.tsx",
+      "propsType": "MerachBenefitCardProps",
+      "props": {
+        "icon": {
+          "type": "ReactNode",
+          "required": true,
+          "default": null,
+          "description": "Decorative picture or currentColor icon."
+        },
+        "title": {
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": "Visible card heading."
+        },
+        "description": {
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": "Visible benefit copy."
+        },
+        "ariaLabel": {
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Accessible name of the optional action.",
+          "defaultExpression": "title"
+        },
+        "onClick": {
+          "type": "() => void",
+          "required": false,
+          "default": null,
+          "description": "Action invoked by keyboard, touch or mouse."
+        },
+        "className": {
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Extra classes for the component’s styled element."
+        },
+        "style": {
+          "type": "CSSProperties",
+          "required": false,
+          "default": null,
+          "description": "Inline styles for the same element."
+        }
+      },
+      "constraints": [
+        "Omit onClick for static content. Interactive cards change icon, outline and surface on fine pointer hover.",
+        "Use CardRail layout=\"benefit\" for up to three cards per mobile page."
+      ],
+      "example": {
+        "imports": [
+          "BenefitCard"
+        ],
+        "tsx": "<BenefitCard title=\"Membership\" description=\"Explore the benefits.\" icon={<img src=\"reward.svg\" alt=\"\" />} onClick={() => {}} />"
+      }
+    },
+    {
+      "name": "ReviewCard",
+      "category": "content",
+      "layer": "organisms",
+      "file": "src/components/merach-ui/ReviewCard.tsx",
+      "propsType": "MerachReviewCardProps",
+      "props": {
+        "author": {
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": "Reviewer name, also used as the avatar fallback."
+        },
+        "avatar": {
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Optional avatar URL."
+        },
+        "src": {
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": "Image URL supplied by the caller."
+        },
+        "alt": {
+          "type": "string",
+          "required": false,
+          "default": "",
+          "description": "Alternate text, empty for a decorative image."
+        },
+        "rating": {
+          "type": "number",
+          "required": false,
+          "default": null,
+          "description": "Read-only rating out of five. Omit to hide."
+        },
+        "ariaLabel": {
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": "Accessible name of the review action."
+        },
+        "onOpen": {
+          "type": "() => void",
+          "required": true,
+          "default": null,
+          "description": "Open details or invoke the caller’s media action."
+        },
+        "product": {
+          "type": "ReactNode",
+          "required": false,
+          "default": null,
+          "description": "Independent recommendation slot. Prefer ProductCard variant=\"compact\"."
+        },
+        "className": {
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Extra classes for the component’s styled element."
+        },
+        "style": {
+          "type": "CSSProperties",
+          "required": false,
+          "default": null,
+          "description": "Inline styles for the same element."
+        }
+      },
+      "constraints": [
+        "The review action and product action are sibling controls. Neither action assumes a player, a cart, or a backend.",
+        "Review uses 6px desktop and 8px mobile corners. The product strip uses 4px."
+      ],
+      "example": {
+        "imports": [
+          "ReviewCard",
+          "ProductCard"
+        ],
+        "tsx": "<ReviewCard author=\"Liam\" src=\"story.jpg\" rating={5} ariaLabel=\"Open Liam’s review\" onOpen={() => {}} product={<ProductCard variant=\"compact\" title=\"T12\" detailText=\"Learn More\" onDetail={() => {}} />} />"
+      }
+    },
+    {
+      "name": "ImageHotspots",
+      "category": "data-display",
+      "layer": "organisms",
+      "file": "src/components/merach-ui/ImageHotspots.tsx",
+      "propsType": "MerachImageHotspotsProps",
+      "props": {
+        "src": {
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": "Scene image URL."
+        },
+        "alt": {
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": "Scene image alternative text."
+        },
+        "points": {
+          "type": "MerachHotspot[]",
+          "required": true,
+          "default": null,
+          "description": "Feature annotations positioned against the visible image."
+        },
+        "mobileKey": {
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "At 767px and below show just this pin. Omit to keep all pins."
+        },
+        "value": {
+          "type": "string | null",
+          "required": false,
+          "default": null,
+          "description": "Controlled open point key. Use null to dismiss."
+        },
+        "defaultValue": {
+          "type": "string | null",
+          "required": false,
+          "default": null,
+          "description": "Initial open key in uncontrolled mode. Defaults to closed."
+        },
+        "onChange": {
+          "type": "(key: string | null) => void",
+          "required": false,
+          "default": null,
+          "description": "Receives pin changes, mobile fallback and dismissal."
+        },
+        "children": {
+          "type": "ReactNode",
+          "required": false,
+          "default": null,
+          "description": "Bottom overlay for an optional heading and action."
+        },
+        "className": {
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Extra classes for the component's styled element."
+        },
+        "style": {
+          "type": "CSSProperties",
+          "required": false,
+          "default": null,
+          "description": "Inline styles for the same element."
+        }
+      },
+      "constraints": [
+        "Pin coordinates use percentages of the visible stage, not source image pixels. Use mobileX and mobileY to compensate for a new crop.",
+        "Repeat click, Escape or stage background closes the active annotation. Pulsing stops with reduced motion."
+      ],
+      "example": {
+        "imports": [
+          "ImageHotspots"
+        ],
+        "tsx": "<ImageHotspots src=\"/gym.webp\" alt=\"Training system\" defaultValue=\"frame\" mobileKey=\"frame\" points={[{ key: \"frame\", x: 55, y: 68, mobileX: 27, mobileY: 44, title: \"Steel frame\", description: \"See how the frame is built.\" }]} />"
+      }
+    },
+    {
+      "name": "BundlePicker",
+      "category": "commerce",
+      "layer": "organisms",
+      "file": "src/components/merach-ui/BundlePicker.tsx",
+      "propsType": "MerachBundlePickerProps",
+      "props": {
+        "title": {
+          "type": "string",
+          "required": true,
+          "default": null,
+          "description": "Bundle heading."
+        },
+        "subtitle": {
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Secondary heading, on a separate line on phones."
+        },
+        "options": {
+          "type": "MerachBundleOption[]",
+          "required": true,
+          "default": null,
+          "description": "Selectable configurations with image, price and contents. Empty returns null."
+        },
+        "symbol": {
+          "type": "string",
+          "required": false,
+          "default": "$",
+          "description": "Currency symbol for option and total prices."
+        },
+        "value": {
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Controlled option key."
+        },
+        "defaultValue": {
+          "type": "string",
+          "required": false,
+          "default": null,
+          "defaultExpression": "first enabled option key",
+          "description": "Initial option key."
+        },
+        "onChange": {
+          "type": "(key: string) => void",
+          "required": false,
+          "default": null,
+          "description": "Called when an enabled option is chosen."
+        },
+        "ariaLabel": {
+          "type": "string",
+          "required": false,
+          "default": null,
+          "defaultExpression": "title",
+          "description": "Radio group name."
+        },
+        "detailText": {
+          "type": "string",
+          "required": false,
+          "default": "Learn More",
+          "description": "Secondary action label."
+        },
+        "addText": {
+          "type": "string",
+          "required": false,
+          "default": "Add to Cart",
+          "description": "Primary action label."
+        },
+        "onDetail": {
+          "type": "(option: MerachBundleOption) => void",
+          "required": false,
+          "default": null,
+          "description": "Receives the displayed option. Omit to hide the details button."
+        },
+        "onAdd": {
+          "type": "(option: MerachBundleOption) => void",
+          "required": false,
+          "default": null,
+          "description": "Receives the selected enabled option. Omit to hide the add button."
+        },
+        "className": {
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Extra classes for the component's styled element."
+        },
+        "style": {
+          "type": "CSSProperties",
+          "required": false,
+          "default": null,
+          "description": "Inline styles for the same element."
+        }
+      },
+      "constraints": [
+        "Composes Image, RadioGroup, Radio, Price, Tag and Button. The host owns cart and detail behaviour.",
+        "The disclosure initially opens on desktop. It resets when crossing the 767/768px breakpoint.",
+        "Supply individual prices, contents and labels per tier. No automatic savings calculation."
+      ],
+      "example": {
+        "imports": [
+          "BundlePicker"
+        ],
+        "tsx": "<BundlePicker title=\"Home Gym\" defaultValue=\"plus\" options={[{ key: \"base\", label: \"Base\", name: \"Bike\", image: \"/bike.webp\", imageAlt: \"Bike\", price: 299 }, { key: \"plus\", label: \"Plus\", name: \"Bike + Mat\", image: \"/set.webp\", imageAlt: \"Bike and mat\", price: 329, originalPrice: 349, savings: \"Save $20\", items: [\"Bike\", \"Mat\"] }]} onAdd={() => {}} />"
+      }
+    },
+    {
+      "name": "StoreHeader",
+      "category": "navigation",
+      "layer": "organisms",
+      "file": "src/components/merach-ui/StoreHeader.tsx",
+      "propsType": "MerachStoreHeaderProps",
+      "props": {
+        "logo": {
+          "type": "ReactNode",
+          "required": true,
+          "default": null,
+          "description": "文字或具备可访问名称的品牌图。"
+        },
+        "homeHref": {
+          "type": "string",
+          "required": true,
+          "default": null
+        },
+        "announcement": {
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        "announcementHref": {
+          "type": "string",
+          "required": false,
+          "default": null
+        },
+        "overlay": {
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "description": "桌面导航覆盖后续主视觉，手机导航保持在文档流中。"
+        },
+        "items": {
+          "type": "MerachStoreNavItem[]",
+          "required": true,
+          "default": null
+        },
+        "menuItems": {
+          "type": "MerachStoreNavItem[]",
+          "required": false,
+          "default": null,
+          "description": "移动菜单及搜索默认项目。",
+          "defaultExpression": "items"
+        },
+        "searchItems": {
+          "type": "MerachStoreNavItem[]",
+          "required": false,
+          "default": [],
+          "description": "输入关键字后，与菜单项一起按 label 及 keywords 过滤。"
+        },
+        "region": {
+          "type": "MerachStoreTool",
+          "required": false,
+          "default": null,
+          "description": "仅桌面展示。"
+        },
+        "account": {
+          "type": "MerachStoreTool",
+          "required": false,
+          "default": null
+        },
+        "bag": {
+          "type": "MerachStoreTool",
+          "required": false,
+          "default": null
+        },
+        "menuIcon": {
+          "type": "ReactNode",
+          "required": false,
+          "default": null,
+          "defaultExpression": "<Menu /> from lucide-react"
+        },
+        "searchIcon": {
+          "type": "ReactNode",
+          "required": false,
+          "default": null,
+          "defaultExpression": "<SearchIcon /> from lucide-react"
+        },
+        "navLabel": {
+          "type": "string",
+          "required": false,
+          "default": "Main navigation"
+        },
+        "menuLabel": {
+          "type": "string",
+          "required": false,
+          "default": "Menu"
+        },
+        "searchLabel": {
+          "type": "string",
+          "required": false,
+          "default": "Search"
+        },
+        "searchPlaceholder": {
+          "type": "string",
+          "required": false,
+          "default": "Search equipment and collections"
+        },
+        "emptyText": {
+          "type": "string",
+          "required": false,
+          "default": "No results found."
+        },
+        "closeLabel": {
+          "type": "string",
+          "required": false,
+          "default": "Close"
+        },
+        "className": {
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Extra classes for the component's styled element."
+        },
+        "style": {
+          "type": "CSSProperties",
+          "required": false,
+          "default": null,
+          "description": "Inline styles for the same element."
+        },
+        "searchTitle": {
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Search dialog heading. Defaults to searchLabel."
+        }
+      },
+      "constraints": [
+        "菜单与补充搜索数据使用不同的 label，每项提供 href 或 onSelect。",
+        "公告及徽标只放展示内容。菜单与搜索复用 Dialog，支持 Esc 和焦点恢复。"
+      ],
+      "example": {
+        "imports": [
+          "StoreHeader"
+        ],
+        "tsx": "<StoreHeader homeHref=\"#home\" logo=\"MERACH\" items={[{ label: \"Sale\", href: \"#bundle\" }]} announcement=\"Spring sale\" announcementHref=\"#bundle\" />"
+      }
+    },
+    {
+      "name": "StoreFooter",
+      "category": "navigation",
+      "layer": "organisms",
+      "file": "src/components/merach-ui/StoreFooter.tsx",
+      "propsType": "MerachStoreFooterProps",
+      "props": {
+        "id": {
+          "type": "string",
+          "required": false,
+          "default": null
+        },
+        "support": {
+          "type": "MerachStoreFooterGroup",
+          "required": false,
+          "default": null
+        },
+        "policy": {
+          "type": "MerachStoreFooterGroup",
+          "required": false,
+          "default": null
+        },
+        "company": {
+          "type": "MerachStoreFooterGroup",
+          "required": false,
+          "default": null
+        },
+        "newsletterTitle": {
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        "newsletter": {
+          "type": "ReactNode",
+          "required": false,
+          "default": null,
+          "description": "订阅区域，优先传 SubscribeForm。"
+        },
+        "social": {
+          "type": "MerachStoreNavItem[]",
+          "required": false,
+          "default": null
+        },
+        "region": {
+          "type": "MerachStoreNavItem",
+          "required": false,
+          "default": null
+        },
+        "downloads": {
+          "type": "MerachStoreFooterGroup",
+          "required": false,
+          "default": null
+        },
+        "downloadsId": {
+          "type": "string",
+          "required": false,
+          "default": null
+        },
+        "legal": {
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        "payments": {
+          "type": "ReactNode",
+          "required": false,
+          "default": null
+        },
+        "className": {
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Extra classes for the component's styled element."
+        },
+        "style": {
+          "type": "CSSProperties",
+          "required": false,
+          "default": null,
+          "description": "Inline styles for the same element."
+        }
+      },
+      "constraints": [
+        "链接或操作由调用方指定，图标入口必须具备可访问名称。",
+        "支持双列政策链接，下载和地区入口会随断点重排。"
+      ],
+      "example": {
+        "imports": [
+          "StoreFooter",
+          "SubscribeForm"
+        ],
+        "tsx": "<StoreFooter support={{ title: \"Support\", items: [{ label: \"Contact\", href: \"#contact\" }] }} newsletterTitle=\"Subscribe\" newsletter={<SubscribeForm description=\"Preview only\" onSubscribe={() => {}} />} legal=\"© MERACH\" />"
+      }
+    },
+    {
+      "name": "SubscribeForm",
+      "category": "forms",
+      "layer": "molecules",
+      "file": "src/components/merach-ui/SubscribeForm.tsx",
+      "propsType": "MerachSubscribeFormProps",
+      "props": {
+        "value": {
+          "type": "string",
+          "required": false,
+          "default": null
+        },
+        "defaultValue": {
+          "type": "string",
+          "required": false,
+          "default": ""
+        },
+        "onChange": {
+          "type": "(email: string) => void",
+          "required": false,
+          "default": null
+        },
+        "onSubscribe": {
+          "type": "(email: string) => void | Promise<void>",
+          "required": true,
+          "default": null,
+          "description": "原生必填及邮箱校验后调用。组件不会自行请求网络。"
+        },
+        "label": {
+          "type": "string",
+          "required": false,
+          "default": "Email address"
+        },
+        "placeholder": {
+          "type": "string",
+          "required": false,
+          "default": "Enter your e-mail"
+        },
+        "submitText": {
+          "type": "string",
+          "required": false,
+          "default": "Submit"
+        },
+        "description": {
+          "type": "ReactNode",
+          "required": false,
+          "default": null,
+          "description": "关联到输入框的常驻说明。"
+        },
+        "failureText": {
+          "type": "string",
+          "required": false,
+          "default": "Unable to subscribe. Please try again.",
+          "description": "提交回调抛错或返回被拒绝的 Promise 时显示。"
+        },
+        "disabled": {
+          "type": "boolean",
+          "required": false,
+          "default": false
+        },
+        "className": {
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Extra classes for the component's styled element."
+        },
+        "style": {
+          "type": "CSSProperties",
+          "required": false,
+          "default": null,
+          "description": "Inline styles for the same element."
+        }
+      },
+      "constraints": [
+        "输入框与按钮间隔 8px，默认按钮水平内边距 20px，圆角均为 8px。",
+        "等待回调期间防止重复提交。示例须明确说明仅供本地演示。"
+      ],
+      "example": {
+        "imports": [
+          "SubscribeForm"
+        ],
+        "tsx": "<SubscribeForm label=\"电子邮箱\" placeholder=\"请输入邮箱\" submitText=\"订阅\" description=\"仅本地演示，不会发送邮箱。\" onSubscribe={() => {}} />"
       }
     }
   ]

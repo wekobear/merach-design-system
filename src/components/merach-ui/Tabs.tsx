@@ -1,9 +1,10 @@
 import { useId, useRef, useState } from 'react';
 import { cn, useControllableState, type MerachCommonProps } from './utils';
 
-/* Homepage underline tabs with an alternate segmented pill variant and keyboard navigation. */
+/* Line and pill tabs plus the responsive V3 segment controls. */
 
-export type MerachTabsVariant = 'line' | 'pill';
+export type MerachTabsVariant = 'line' | 'pill' | 'segmented';
+export type MerachSegmentSize = 'category' | 'scene' | 'review';
 
 export interface MerachTabItem {
   key: string;
@@ -23,9 +24,12 @@ export interface MerachTabsProps extends MerachCommonProps {
   onChange?: (key: string) => void;
   /**
    * `line` = official homepage .tab-switcher (#D9D9D6 track + #000000 active bar).
+   * `segmented` uses pressed buttons for filters, or tabs when items supply panels.
    * @default "line"
    */
   variant?: MerachTabsVariant;
+  /** Track proportions for the segmented variant. @default "category" */
+  segmentSize?: MerachSegmentSize;
   /** @default 选项卡 */
   ariaLabel?: string;
 }
@@ -36,6 +40,7 @@ export const Tabs: React.FC<MerachTabsProps> = ({
   defaultValue,
   onChange,
   variant = 'line',
+  segmentSize = 'category',
   className,
   style,
   ariaLabel,
@@ -58,6 +63,8 @@ export const Tabs: React.FC<MerachTabsProps> = ({
   const tabStop = isEnabled(focusedKey) ? focusedKey : selectedKey;
   const pill = variant === 'pill';
   const hasPanels = items.some((item) => item.content !== undefined);
+  const segmented = variant === 'segmented';
+  const group = segmented && !hasPanels;
   const tabId = (index: number) => `${id}-tab-${index}`;
   const panelId = (index: number) => `${id}-panel-${index}`;
 
@@ -75,7 +82,7 @@ export const Tabs: React.FC<MerachTabsProps> = ({
     }
     if (!next) return;
     event.preventDefault();
-    listRef.current?.querySelectorAll<HTMLButtonElement>('button[role="tab"]')[items.indexOf(next)]?.focus();
+    listRef.current?.querySelectorAll<HTMLButtonElement>(':scope > button')[items.indexOf(next)]?.focus();
     setValue(next.key);
   };
 
@@ -83,16 +90,16 @@ export const Tabs: React.FC<MerachTabsProps> = ({
     <>
       <div
         ref={listRef}
-        role="tablist"
+        role={group ? 'group' : 'tablist'}
         aria-label={ariaLabel ?? '选项卡'}
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) setFocusedKey(undefined);
         }}
         className={cn(
-          'max-w-full overflow-x-auto overflow-y-hidden',
-          pill
+          segmented ? 'mv3-segments mv3-segments-' + segmentSize : 'max-w-full overflow-x-auto overflow-y-hidden',
+          !segmented && (pill
             ? 'inline-flex w-fit items-center gap-1 rounded-[4px] bg-[var(--default)] p-1'
-            : 'flex w-full items-center gap-6 border-b border-[var(--merach-gray-3)]',
+            : 'flex w-full items-center gap-6 border-b border-[var(--merach-gray-3)]'),
           className,
         )}
         style={style}
@@ -104,15 +111,16 @@ export const Tabs: React.FC<MerachTabsProps> = ({
               key={item.key}
               id={tabId(index)}
               type="button"
-              role="tab"
-              aria-selected={active}
+              role={group ? undefined : 'tab'}
+              aria-pressed={group ? active : undefined}
+              aria-selected={group ? undefined : active}
               aria-controls={hasPanels ? panelId(index) : undefined}
               disabled={item.disabled}
-              tabIndex={item.key === tabStop ? 0 : -1}
+              tabIndex={group || item.key === tabStop ? 0 : -1}
               onFocus={() => setFocusedKey(item.key)}
               onKeyDown={(event) => onKeyDown(event, item)}
               onClick={() => setValue(item.key)}
-              className={cn(
+              className={segmented ? 'mv3-segment' : cn(
                 'inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap font-medium tracking-[-0.02em] transition-colors',
                 'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#14C3FF]',
                 pill ? 'h-8 rounded-[4px] px-3.5 text-[13px]' : 'relative h-10 px-0.5 text-[14px]',
@@ -127,14 +135,14 @@ export const Tabs: React.FC<MerachTabsProps> = ({
               {item.count !== undefined && (
                 <span className={cn(
                   'tabular-nums',
-                  pill
+                  segmented ? 'ms-1' : pill
                     ? 'rounded-[4px] bg-[#14C3FF]/12 px-1.5 py-px text-[11px] text-[#006B99] dark:text-[#14C3FF]'
                     : 'text-[12px] text-[var(--merach-gray-7)] dark:text-[var(--merach-gray-6)]',
                 )}>
                   {item.count}
                 </span>
               )}
-              {!pill && active && (
+              {variant === 'line' && active && (
                 <span aria-hidden className="absolute inset-x-0 bottom-0 h-[2px] bg-black dark:bg-white" />
               )}
             </button>

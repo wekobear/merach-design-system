@@ -1,10 +1,11 @@
 import { createContext, useContext, useId } from 'react';
 import type { ReactNode } from 'react';
+import { Check } from 'lucide-react';
 import { cn, useControllableState, type MerachCommonProps } from './utils';
 
-/* Grouped native radio controls with dot and segmented pill variants. */
+/* Grouped native radio controls with dot, pill and bundle variants. */
 
-export type MerachRadioVariant = 'dot' | 'pill';
+export type MerachRadioVariant = 'dot' | 'pill' | 'bundle';
 
 interface RadioGroupContextValue {
   value: unknown;
@@ -60,7 +61,7 @@ export function RadioGroup<T = unknown>(props: MerachRadioGroupProps<T>) {
       aria-label={ariaLabel}
       aria-disabled={disabled || undefined}
       className={cn(
-        direction === 'horizontal'
+        variant === 'bundle' ? 'mv3-bundle-tiers' : direction === 'horizontal'
           ? 'flex flex-wrap items-center gap-x-5 gap-y-2.5'
           : 'flex flex-col gap-3',
         className,
@@ -85,11 +86,14 @@ export function RadioGroup<T = unknown>(props: MerachRadioGroupProps<T>) {
 export interface MerachRadioProps extends MerachCommonProps {
   value: unknown;
   children?: ReactNode;
+  /** Heading and trailing value for a bundle option. */
+  tierLabel?: ReactNode;
+  amount?: ReactNode;
   ariaLabel?: string;
   disabled?: boolean;
 }
 
-export const Radio: React.FC<MerachRadioProps> = ({ value, children, ariaLabel, disabled = false, className, style }) => {
+export const Radio: React.FC<MerachRadioProps> = ({ value, children, tierLabel, amount, ariaLabel, disabled = false, className, style }) => {
   const group = useContext(RadioGroupContext);
   if (!group) {
     throw new Error('[Merach UI] <Radio> must be used inside a <RadioGroup>.');
@@ -102,7 +106,7 @@ export const Radio: React.FC<MerachRadioProps> = ({ value, children, ariaLabel, 
   return (
     <label
       className={cn(
-        'inline-flex min-h-6 items-center gap-2',
+        group.variant === 'bundle' ? 'mv3-bundle-tier' : 'inline-flex min-h-6 items-center gap-2',
         isDisabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer',
         className,
       )}
@@ -117,7 +121,16 @@ export const Radio: React.FC<MerachRadioProps> = ({ value, children, ariaLabel, 
         disabled={isDisabled}
         onChange={() => group.onSelect(value)}
       />
-      {group.variant === 'dot' ? (
+      {group.variant === 'bundle' ? (
+        <>
+          <span className="mv3-bundle-label">
+            <Check aria-hidden strokeWidth={3} />
+            {tierLabel}
+          </span>
+          <span>{children}</span>
+          {amount != null && <strong>{amount}</strong>}
+        </>
+      ) : group.variant === 'dot' ? (
         <span
           aria-hidden
           className={cn(

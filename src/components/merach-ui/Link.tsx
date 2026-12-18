@@ -1,5 +1,5 @@
 import type { AnchorHTMLAttributes, CSSProperties, ReactNode } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ChevronRight } from 'lucide-react';
 import { cn } from './utils';
 
 /* Anchor with a dedicated brand text color for each theme. */
@@ -7,6 +7,8 @@ import { cn } from './utils';
 export type MerachLinkVariant = 'default' | 'brand' | 'quiet';
 
 export interface MerachLinkProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'className'> {
+  /** App download CTA with a trailing arrow. Keeps native anchor behavior. */
+  preset?: 'app';
   /** @default "default" */
   variant?: MerachLinkVariant;
   /**
@@ -35,6 +37,7 @@ const VARIANT_CLASSES = {
 } as const;
 
 export const Link: React.FC<MerachLinkProps> = ({
+  preset,
   variant = 'default',
   underline,
   external = false,
@@ -49,7 +52,7 @@ export const Link: React.FC<MerachLinkProps> = ({
     <a
       target={external ? '_blank' : target}
       rel={external ? [...new Set([...(rel?.split(/\s+/).filter(Boolean) ?? []), 'noopener', 'noreferrer'])].join(' ') : rel}
-      className={cn(
+      className={preset === 'app' ? cn('mv3-cta mv3-cta-app', underline && 'underline', className) : cn(
         'inline-flex cursor-pointer items-center gap-1 tracking-[-0.02em] transition-[color,opacity] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14C3FF]',
         VARIANT_CLASSES[variant],
         (underline ?? variant === 'default') ? 'underline' : 'hover:underline focus-visible:underline',
@@ -59,7 +62,9 @@ export const Link: React.FC<MerachLinkProps> = ({
       {...rest}
     >
       {children}
-      {external && <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />}
+      {preset === 'app'
+        ? <ChevronRight aria-hidden size={24} strokeWidth={2.5} />
+        : external && <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />}
     </a>
   );
 };

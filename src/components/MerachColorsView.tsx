@@ -140,6 +140,34 @@ export const MerachColorsView: React.FC = () => {
 
   return (
     <div className="space-y-11">
+      <section className="hero-surface space-y-4 rounded-[6px] border border-[var(--separator)] p-5">
+        <h2 className="text-base font-semibold">首页方案 3 · 控件状态色</h2>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {[
+            ['主操作 / 按下', '--merach-primary', '#14C3FF'],
+            ['浅底焦点 / 强调', '--merach-v3-focus', '#0077A8'],
+            ['分段文字', '--merach-v3-option', '#080A0F'],
+            ['分段选中项', '--merach-white', '#FFFFFF'],
+            ['分类与评价分段底色', '--merach-v3-track', '#F7F7F7'],
+            ['训练场景分段底色', '--merach-v3-track-scene', '#F0F0F0'],
+            ['分类标题 / 手机订阅按钮', '--merach-v3-ink', '#101820'],
+            ['训练场景标题', '--merach-v3-heading', '#333333'],
+            ['翻页悬停', '--merach-v3-hover', '#E9EDF0'],
+            ['权益卡悬停', '--merach-v3-ice', '#F5FBFF'],
+            ['优惠文字', '--merach-v3-promo-text', '#F93A01'],
+            ['优惠底色', '--merach-v3-promo-bg', '#FFF4F0'],
+          ].map(([label, token, hex]) => (
+            <div key={token} className="flex items-center gap-3">
+              <div className="h-11 w-11 shrink-0 rounded-[4px] border border-[var(--separator)]" style={{ backgroundColor: 'var(' + token + ')' }} />
+              <div className="min-w-0 text-sm">
+                <span className="font-medium">{label}</span> <code className="text-xs">{hex}</code>
+                <code className="block text-xs text-[var(--muted)] [overflow-wrap:anywhere]">{token}</code>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p className="text-sm text-[var(--muted)]">优惠文字与浅橙底对比度约 3.45∶1，低于普通文字 4.5∶1 的目标。需要提高对比度时可使用 #B93812。</p>
+      </section>
       {/* 1. 品牌基础色阶 11 色 (From 品牌色 VI 规范 26:609) */}
       <section className="space-y-4">
         <div>

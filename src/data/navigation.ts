@@ -1,3 +1,4 @@
+import { homepageCatalog } from '../components/v3/catalog';
 import llmPromptMarkdown from '../../llms.txt?raw';
 
 export type ItemStatus = 'done' | 'review' | 'documented' | 'in-progress' | 'todo';
@@ -43,12 +44,13 @@ export interface SidebarItem {
   figmaNodeId?: string;
   figmaUrl?: string;
   interactiveDemo?:
+    | 'homepage-v3' | 'CarouselControls' | 'CardRail' | 'MediaBanner' | 'AwardStrip' | 'FeatureCard' | 'BenefitCard' | 'ReviewCard' | 'ImageHotspots' | 'BundlePicker' | 'StoreHeader' | 'StoreFooter' | 'SubscribeForm'
     | 'logo'
     | 'colors'
     | 'typography'
     | 'layout'
     | 'radius'
-    | 'effects'
+    | 'effects' | 'icon' | 'material'
     | 'tokens'
     | 'accordion'
     | 'image' | 'watermark'
@@ -140,11 +142,11 @@ export const MERACH_SIDEBAR: SidebarGroup[] = [
         interactiveDemo: 'typography',
         description: '全端采用开源无衬线字体 Inter（OFL 1.1 免费商用），定义 5 档字重、9 阶字号标尺、负字距标题规则及运动数据等宽数字规范。',
       },
-      { id: 'atom-layout', label: 'Layout 布局', enName: 'Layout', cnName: '布局 / 栅栏 / 断点 / 间距', icon: 'columns', layer: 'atoms', status: 'review', figmaNodeId: '1-36530', interactiveDemo: 'layout', description: '对齐官网首页 DESIGN_SPEC_V1：1280–1920px 流式布局引擎、五档断点、1600px 安全宽与 clamp() 间距节奏。' },
-      { id: 'atom-radius', label: 'Radius 圆角', enName: 'Radius', cnName: '圆角', icon: 'corner', layer: 'atoms', status: 'review', figmaNodeId: '1-64289', interactiveDemo: 'radius', description: '对齐官网首页约束：4px 按钮/控件、6px 主展台与卡片、16px 强浮层弹窗、200px/50% 胶囊搜索与 Toast。' },
-      { id: 'atom-icon', label: 'Icon 图标', enName: 'Icon', cnName: '图标', icon: 'shapes', layer: 'atoms', status: 'documented', figmaNodeId: '1-168953', description: '线性与面性图标栅格、描边粗细与尺寸规范。' },
-      { id: 'atom-effects', label: 'Effects 效果', enName: 'Effects', cnName: '效果样式（投影/模糊等）', icon: 'sparkles', layer: 'atoms', status: 'review', figmaNodeId: '1-329211', interactiveDemo: 'effects', description: '对齐官网首页：悬停 -3px 抬升阴影、16px 模态强投影、吸顶毛玻璃 blur(12px)、Z-Index 四层栈与动效曲线。' },
-      { id: 'atom-material', label: 'Material 物料规范', enName: 'Material', cnName: '物料规范', icon: 'layers', layer: 'atoms', status: 'documented', figmaNodeId: '2-46794', description: '品牌视觉物料比例、裁切安全区与导出标准。' },
+      { id: 'atom-layout', label: 'Layout 布局', enName: 'Layout', cnName: '布局 / 栅栏 / 断点 / 间距', icon: 'columns', layer: 'atoms', status: 'review', figmaNodeId: '1-36530', interactiveDemo: 'layout', description: '手机以 390px 为基准，常规内容宽 358px。桌面以 1920px 为基准，常规内容宽 1440px。间距采用 4px 网格。' },
+      { id: 'atom-radius', label: 'Radius 圆角', enName: 'Radius', cnName: '圆角', icon: 'corner', layer: 'atoms', status: 'review', figmaNodeId: '1-64289', interactiveDemo: 'radius', description: '按使用场景选择圆角。首屏、套餐和品牌使用 6px，场景与 App 使用 4px，订阅使用 8px。' },
+      { id: 'atom-icon', label: 'Icon 图标', enName: 'Icon', cnName: '图标', icon: 'shapes', layer: 'atoms', status: 'review', interactiveDemo: 'icon', figmaNodeId: '1-168953', description: '导航、翻页图标的尺寸与触控范围。' },
+      { id: 'atom-effects', label: 'Effects 效果', enName: 'Effects', cnName: '效果样式（投影/模糊等）', icon: 'sparkles', layer: 'atoms', status: 'review', figmaNodeId: '1-329211', interactiveDemo: 'effects', description: '分段切换、方形翻页、卡片悬停与键盘焦点反馈。保留各组件的独立状态。' },
+      { id: 'atom-material', label: 'Material 物料规范', enName: 'Material', cnName: '物料规范', icon: 'layers', layer: 'atoms', status: 'review', interactiveDemo: 'material', figmaNodeId: '2-46794', description: '首页卡片的图片比例与双端裁切。' },
       { id: 'atom-image', label: 'Image 图片', enName: 'Image', cnName: '图片', icon: 'image', layer: 'atoms', status: 'review', figmaNodeId: '7-583353', interactiveDemo: 'image', description: '图片占位、加载过渡、裁剪比例、错误处理与灯箱放大预览规范。' },
       { id: 'atom-watermark', label: 'Watermark 水印', enName: 'Watermark', cnName: '水印', icon: 'shield', layer: 'atoms', status: 'review', figmaNodeId: '7-596770', interactiveDemo: 'watermark', description: '品牌保护 SVG 平铺水印的密度、角度、透明度与深浅自适应标准。' },
     ],
@@ -159,8 +161,8 @@ export const MERACH_SIDEBAR: SidebarGroup[] = [
         title: '通用按钮',
         defaultOpen: true,
         items: [
-          { id: 'mol-button', label: 'Button 按钮', enName: 'Button', cnName: '按钮', layer: 'molecules', subGroup: '通用按钮', status: 'review', figmaNodeId: '2-186726', interactiveDemo: 'button', description: '主按钮、次按钮、柔和态与幽灵按钮的尺寸、状态及触控反馈规范。' },
-          { id: 'mol-link', label: 'Link 超链接', enName: 'Link', cnName: '超链接', layer: 'molecules', subGroup: '通用按钮', status: 'review', figmaNodeId: '4-395013', interactiveDemo: 'link', description: '文本内嵌与独立跳转链接的悬停、访问态与外链图标规范。' },
+          { id: 'mol-button', label: 'Button 按钮', enName: 'Button', cnName: '按钮', layer: 'molecules', subGroup: '通用按钮', status: 'review', figmaNodeId: '2-186726', interactiveDemo: 'button', description: '手机默认按钮高 38px、圆角 6px。切换场景查看首屏、套餐、品牌、场景、App、订阅、弹窗和导航按钮。' },
+          { id: 'mol-link', label: 'Link 超链接', enName: 'Link', cnName: '超链接', layer: 'molecules', subGroup: '通用按钮', status: 'review', figmaNodeId: '4-395013', interactiveDemo: 'link', description: 'App 下载入口、正文链接与新窗口外链。' },
           { id: 'mol-empty', label: 'Empty 空状态', enName: 'Empty', cnName: '空状态', layer: 'molecules', subGroup: '通用按钮', status: 'review', figmaNodeId: '7-583112', interactiveDemo: 'empty', description: '无数据、搜索为空或初始引导场景的占位展示。' },
         ],
       },
@@ -169,9 +171,10 @@ export const MERACH_SIDEBAR: SidebarGroup[] = [
         title: '输入类',
         defaultOpen: true,
         items: [
-          { id: 'mol-input-field', label: 'Input 输入框', enName: 'Input', cnName: '输入框', layer: 'molecules', subGroup: '输入类', status: 'review', figmaNodeId: '7-559356', interactiveDemo: 'input', description: '单行文本输入框、前缀/后缀插槽及校验反馈态。' },
+          { id: 'mol-subscribe-form', label: 'SubscribeForm 订阅表单', enName: 'SubscribeForm', cnName: homepageCatalog.SubscribeForm.label, layer: 'molecules', subGroup: '输入类', status: 'review', interactiveDemo: 'SubscribeForm', description: homepageCatalog.SubscribeForm.desc },
+          { id: 'mol-input-field', label: 'Input 输入框', enName: 'Input', cnName: '输入框', layer: 'molecules', subGroup: '输入类', status: 'review', figmaNodeId: '7-559356', interactiveDemo: 'input', description: '通用输入框、首页邮件订阅、前后置插槽及校验反馈。' },
           { id: 'mol-input-number', label: 'InputNumber 数字输入框', enName: 'InputNumber', cnName: '数字输入框', layer: 'molecules', subGroup: '输入类', status: 'review', figmaNodeId: '7-566484', interactiveDemo: 'input-number', description: '支持步进增减与范围限制的数值输入控件。' },
-          { id: 'mol-search', label: 'Search 搜索', enName: 'Search', cnName: '搜索', layer: 'molecules', subGroup: '输入类', status: 'review', figmaNodeId: '7-566952', interactiveDemo: 'search', description: '对齐官网 200px 暖白胶囊搜索栏，支持清除、快捷键提示与热词推荐标签。' },
+          { id: 'mol-search', label: 'Search 搜索', enName: 'Search', cnName: '搜索', layer: 'molecules', subGroup: '输入类', status: 'review', figmaNodeId: '7-566952', interactiveDemo: 'search', description: '商城搜索输入框高 45px、圆角 4px，另保留通用胶囊搜索与热词建议。' },
           { id: 'mol-autocomplete', label: 'AutoComplete 自动补全', enName: 'AutoComplete', cnName: '自动补全', layer: 'molecules', subGroup: '输入类', status: 'review', figmaNodeId: '7-558458', interactiveDemo: 'autocomplete', description: '根据输入关键词动态联想候选项并高亮匹配子串的键盘无障碍输入框。' },
           { id: 'mol-input-tag', label: 'InputTag 标签输入框', enName: 'InputTag', cnName: '标签输入框', layer: 'molecules', subGroup: '输入类', status: 'review', figmaNodeId: '7-559357', interactiveDemo: 'input-tag', description: '支持回车/逗号录入、回删、去重与上限控制的 4px 复合标签输入框。' },
           { id: 'mol-upload', label: 'Upload 上传', enName: 'Upload', cnName: '上传', layer: 'molecules', subGroup: '输入类', status: 'review', figmaNodeId: '7-566959', interactiveDemo: 'upload', description: '点击与拖拽上传、图片卡片/列表双视图、进度条与文件大小限制。' },
@@ -183,7 +186,7 @@ export const MERACH_SIDEBAR: SidebarGroup[] = [
         defaultOpen: false,
         items: [
           { id: 'mol-checkbox', label: 'Checkbox 复选框', enName: 'Checkbox', cnName: '复选框', layer: 'molecules', subGroup: '选择类', status: 'review', figmaNodeId: '7-558460', interactiveDemo: 'checkbox' },
-          { id: 'mol-radio', label: 'Radio 单选框', enName: 'Radio', cnName: '单选框', layer: 'molecules', subGroup: '选择类', status: 'review', figmaNodeId: '7-566485', interactiveDemo: 'radio' },
+          { id: 'mol-radio', label: 'Radio 单选框', enName: 'Radio', cnName: '单选框', layer: 'molecules', subGroup: '选择类', status: 'review', figmaNodeId: '7-566485', interactiveDemo: 'radio', description: '套餐选配、圆点单选与胶囊选项，支持方向键切换。' },
           { id: 'mol-dropdown', label: 'Dropdown 下拉菜单', enName: 'Dropdown', cnName: '下拉菜单', layer: 'molecules', subGroup: '选择类', status: 'review', figmaNodeId: '7-542244', interactiveDemo: 'dropdown' },
           { id: 'mol-select', label: 'Select 选择器', enName: 'Select', cnName: '选择器', layer: 'molecules', subGroup: '选择类', status: 'review', figmaNodeId: '7-566953', interactiveDemo: 'select' },
           { id: 'mol-cascader', label: 'Cascader 级联选择器', enName: 'Cascader', cnName: '级联选择器', layer: 'molecules', subGroup: '选择类', status: 'review', figmaNodeId: '7-558459', interactiveDemo: 'cascader' },
@@ -204,7 +207,7 @@ export const MERACH_SIDEBAR: SidebarGroup[] = [
           { id: 'mol-avatar', label: 'Avatar 头像', enName: 'Avatar', cnName: '头像', layer: 'molecules', subGroup: '数据展示', status: 'review', figmaNodeId: '7-566961', interactiveDemo: 'avatar' },
           { id: 'mol-badge', label: 'Badge 徽标', enName: 'Badge', cnName: '徽标', layer: 'molecules', subGroup: '数据展示', status: 'review', figmaNodeId: '7-566962', interactiveDemo: 'badge' },
           { id: 'mol-medal', label: 'Badge 奖章', enName: 'Badge (Medal)', cnName: '奖章', layer: 'molecules', subGroup: '数据展示', status: 'documented', figmaNodeId: '6-135480' },
-          { id: 'mol-tag', label: 'Tag 标签', enName: 'Tag', cnName: '标签', layer: 'molecules', subGroup: '数据展示', status: 'review', figmaNodeId: '7-595586', interactiveDemo: 'tag' },
+          { id: 'mol-tag', label: 'Tag 标签', enName: 'Tag', cnName: '标签', layer: 'molecules', subGroup: '数据展示', status: 'review', figmaNodeId: '7-595586', interactiveDemo: 'tag', description: '图片折扣、节省金额和通用标签。' },
           { id: 'mol-progress', label: 'Progress 进度条', enName: 'Progress', cnName: '进度条', layer: 'molecules', subGroup: '数据展示', status: 'review', figmaNodeId: '7-611616', interactiveDemo: 'progress' },
           { id: 'mol-price-label', label: 'Price Label 价格标签', enName: 'Price Label', cnName: '价格标签', layer: 'molecules', subGroup: '数据展示', status: 'review', figmaNodeId: '7-583356', interactiveDemo: 'price', description: '电商商品现价、划线价与折扣促销价格组合规范。' },
         ],
@@ -214,7 +217,8 @@ export const MERACH_SIDEBAR: SidebarGroup[] = [
         title: '局部导航',
         defaultOpen: false,
         items: [
-          { id: 'mol-tabs', label: 'Tabs 选项卡', enName: 'Tabs', cnName: '选项卡', layer: 'molecules', subGroup: '局部导航', status: 'review', figmaNodeId: '7-557160', interactiveDemo: 'tabs' },
+          { id: 'mol-carousel-controls', label: 'CarouselControls 轮播控制', enName: 'CarouselControls', cnName: homepageCatalog.CarouselControls.label, layer: 'molecules', subGroup: '局部导航', status: 'review', interactiveDemo: 'CarouselControls', description: homepageCatalog.CarouselControls.desc },
+          { id: 'mol-tabs', label: 'Tabs 选项卡', enName: 'Tabs', cnName: '选项卡', layer: 'molecules', subGroup: '局部导航', status: 'review', figmaNodeId: '7-557160', interactiveDemo: 'tabs', description: '首页分类、训练场景和评价来源的分段切换。悬停只显示手型，白底跟随选中项。' },
           { id: 'mol-breadcrumb', label: 'Breadcrumb 面包屑', enName: 'Breadcrumb', cnName: '面包屑', layer: 'molecules', subGroup: '局部导航', status: 'review', figmaNodeId: '7-542243', interactiveDemo: 'breadcrumb' },
           { id: 'mol-steps', label: 'Steps 步骤条', enName: 'Steps', cnName: '步骤条', layer: 'molecules', subGroup: '局部导航', status: 'review', figmaNodeId: '7-557159', interactiveDemo: 'steps' },
           { id: 'mol-anchor', label: 'Anchor 锚点', enName: 'Anchor', cnName: '锚点', layer: 'molecules', subGroup: '局部导航', status: 'review', figmaNodeId: '7-542242', interactiveDemo: 'anchor' },
@@ -269,6 +273,23 @@ export const MERACH_SIDEBAR: SidebarGroup[] = [
         ],
       },
       {
+        id: 'org-home-v3',
+        title: '商城展示与导购',
+        defaultOpen: true,
+        items: [
+          { id: 'org-card-rail', label: 'CardRail 多卡轨道', enName: 'CardRail', cnName: homepageCatalog.CardRail.label, layer: 'organisms', subGroup: '商城展示与导购', status: 'review', interactiveDemo: 'CardRail', description: homepageCatalog.CardRail.desc },
+          { id: 'org-media-banner', label: 'MediaBanner 首屏与品牌横幅', enName: 'MediaBanner', cnName: homepageCatalog.MediaBanner.label, layer: 'organisms', subGroup: '商城展示与导购', status: 'review', interactiveDemo: 'MediaBanner', description: homepageCatalog.MediaBanner.desc },
+          { id: 'org-award-strip', label: 'AwardStrip 奖项滚动带', enName: 'AwardStrip', cnName: homepageCatalog.AwardStrip.label, layer: 'organisms', subGroup: '商城展示与导购', status: 'review', interactiveDemo: 'AwardStrip', description: homepageCatalog.AwardStrip.desc },
+          { id: 'org-feature-card', label: 'FeatureCard 图文卡', enName: 'FeatureCard', cnName: homepageCatalog.FeatureCard.label, layer: 'organisms', subGroup: '商城展示与导购', status: 'review', interactiveDemo: 'FeatureCard', description: homepageCatalog.FeatureCard.desc },
+          { id: 'org-benefit-card', label: 'BenefitCard 权益卡', enName: 'BenefitCard', cnName: homepageCatalog.BenefitCard.label, layer: 'organisms', subGroup: '商城展示与导购', status: 'review', interactiveDemo: 'BenefitCard', description: homepageCatalog.BenefitCard.desc },
+          { id: 'org-review-card', label: 'ReviewCard 评价卡', enName: 'ReviewCard', cnName: homepageCatalog.ReviewCard.label, layer: 'organisms', subGroup: '商城展示与导购', status: 'review', interactiveDemo: 'ReviewCard', description: homepageCatalog.ReviewCard.desc },
+          { id: 'org-image-hotspots', label: 'ImageHotspots 图片热点', enName: 'ImageHotspots', cnName: homepageCatalog.ImageHotspots.label, layer: 'organisms', subGroup: '商城展示与导购', status: 'review', interactiveDemo: 'ImageHotspots', description: homepageCatalog.ImageHotspots.desc },
+          { id: 'org-bundle-picker', label: 'BundlePicker 套餐选配', enName: 'BundlePicker', cnName: homepageCatalog.BundlePicker.label, layer: 'organisms', subGroup: '商城展示与导购', status: 'review', interactiveDemo: 'BundlePicker', description: homepageCatalog.BundlePicker.desc },
+          { id: 'org-store-header', label: 'StoreHeader 商城导航', enName: 'StoreHeader', cnName: homepageCatalog.StoreHeader.label, layer: 'organisms', subGroup: '商城展示与导购', status: 'review', interactiveDemo: 'StoreHeader', description: homepageCatalog.StoreHeader.desc },
+          { id: 'org-store-footer', label: 'StoreFooter 商城页脚', enName: 'StoreFooter', cnName: homepageCatalog.StoreFooter.label, layer: 'organisms', subGroup: '商城展示与导购', status: 'review', interactiveDemo: 'StoreFooter', description: homepageCatalog.StoreFooter.desc },
+        ],
+      },
+      {
         id: 'org-business',
         title: '业务区块',
         defaultOpen: true,
@@ -290,7 +311,6 @@ export const MERACH_SIDEBAR: SidebarGroup[] = [
     items: [
       { id: 'tpl-teaser', label: 'Teaser 预热活动模版', enName: 'Teaser Template', cnName: '预热活动模版', icon: 'template', layer: 'templates', status: 'documented', figmaNodeId: '6-82705', description: '预热活动组件与移动端订阅模板。' },
       { id: 'tpl-edm', label: 'EDM 电子邮件行销', enName: 'EDM Template', cnName: '电子邮件行销模板', icon: 'mail', layer: 'templates', status: 'documented', figmaNodeId: '6-58913', description: 'EDM 营销邮件通用模板框架。' },
-      { id: 'tpl-homepage', label: 'Home page 首页物料', enName: 'Home Page Template', cnName: '官网首页物料模板', icon: 'layout', layer: 'templates', status: 'documented', figmaNodeId: '6-177759', description: 'PC / Pad / MO 官网首页物料排版模板。' },
     ],
   },
   {
@@ -298,6 +318,7 @@ export const MERACH_SIDEBAR: SidebarGroup[] = [
     title: '页面层 Pages',
     subtitle: '完整品牌落地页',
     items: [
+      { id: 'page-homepage', interactiveDemo: 'homepage-v3', label: 'Home page 首页方案 3', enName: 'Home Page', cnName: '官网首页方案 3', icon: 'layout', layer: 'pages', status: 'review', figmaUrl: 'https://www.figma.com/design/6csT1OpXRMYAZvlRFreE4x/?node-id=5723-6407', description: '在完整首页中切换手机和桌面尺寸，按组件定位到对应区块。' },
       { id: 'page-campaign', label: 'Campaign 落地页', enName: 'Campaign Page', cnName: 'Campaign 落地页', icon: 'file', layer: 'pages', status: 'documented', figmaNodeId: '6-86282', description: '完整活动落地页（含 KV、倒计时、多语言文案组件）。' },
       { id: 'page-edm', label: 'EDM 邮件', enName: 'EDM Page', cnName: 'EDM 邮件完整稿', icon: 'mail', layer: 'pages', status: 'documented', figmaNodeId: '6-218832', description: '完整 EDM 邮件设计稿、页面延展与交互状态。' },
     ],

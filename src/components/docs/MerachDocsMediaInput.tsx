@@ -1,7 +1,11 @@
 import React, { useState } from 'react';
 import { DocShell, Section, Preview, Field, Segmented, type ApiRow } from '../MerachComponentDocs';
+import { asset } from '../v3/shared';
+import { useExamplePhone } from './ExampleViewport';
 import {
   Image,
+  Switch,
+  Tabs,
   Watermark,
   Search,
   AutoComplete,
@@ -23,7 +27,6 @@ const art = (label: string, bg: string) =>
   )}`;
 
 const TREADMILL = art('MR-517 跑步机', '#F1F0EC');
-const ROWER = art('MR-901 划船机', '#E4E8EB');
 
 /* --------------------------------- Image --------------------------------- */
 
@@ -44,57 +47,52 @@ const IMAGE_API: ApiRow[] = [
   { name: 'className / style', type: 'string / CSSProperties', desc: '应用至 <figure>' },
 ];
 
-const IMAGE_CODE = `import { Image } from '@/components/merach-ui';
-
-<Image
-  src={cover}
-  alt="Merach MR-517 跑步机"
-  width={220}
-  aspectRatio="4 / 3"
-  fit="cover"
-  radius="sm"
-  previewable
-  caption="MR-517 跑步机 · 4:3 画框"
-/>
-
-// 失败回退 + 自定义占位
-<Image src={broken} width={140} height={140} radius="md"
-  placeholder={<span>加载中…</span>}
-  fallback={<span>图片不可用</span>}
-/>`;
-
 const ImageDoc: React.FC = () => {
+  const phone = useExamplePhone();
   const [fit, setFit] = useState<'cover' | 'contain'>('cover');
-  const [radius, setRadius] = useState<'sm' | 'md' | 'full'>('sm');
-  const [preview, setPreview] = useState<'on' | 'off'>('on');
+  const [radius, setRadius] = useState<'sm' | 'md' | 'full'>('md');
+  const [preview, setPreview] = useState(true);
+  const [width, height] = phone ? [117, 116] : [273, 233];
+  const code = `import { Image } from '@/components/merach-ui';
+
+export function HotspotImage({ src }: { src: string }) {
+  return (
+    <Image src={src} alt="P16 滑轮臂"
+      width={${width}} height={${height}} fit="${fit}" radius="${radius}"${preview ? ' previewable' : ''}
+      placeholder={<span>加载中…</span>}
+      fallback={<span>图片不可用</span>}
+    />
+  );
+}`;
   return (
     <DocShell
-      intro="图片：画框固定 aspect-ratio 占位避免布局抖动，默认懒加载；加载中显示脉冲占位，失败回退为 ImageOff 图标，可选图注与键盘可达的全屏预览。"
-      evolution="承接 NutUI Image 的 lazy / placeholder / error 状态，预览改为 80% 黑遮罩 + 右上 40px 关闭按钮，焦点环统一 #14C3FF。"
+      intro="使用固定宽高或 aspectRatio 预留空间。默认懒加载，支持占位、失败回退和全屏预览。"
+      evolution="热点说明图采用 cover 裁切和 6px 圆角。商品条中的器械图采用 contain，保留完整轮廓。"
       api={IMAGE_API}
-      code={IMAGE_CODE}
+      code={code}
     >
-      <Section title="基础用法" note="切换适应方式与圆角，点击图片打开全屏预览（点击遮罩关闭）。">
-        <Preview column>
-          <Field label="适应方式">
-            <Segmented options={[{ value: 'cover', label: 'cover 裁切' }, { value: 'contain', label: 'contain 完整' }]} value={fit} onChange={setFit} />
-          </Field>
-          <Field label="圆角">
-            <Segmented options={[{ value: 'sm', label: 'sm 4px' }, { value: 'md', label: 'md 6px' }, { value: 'full', label: 'full' }]} value={radius} onChange={setRadius} />
-          </Field>
-          <Field label="点击预览">
-            <Segmented options={[{ value: 'on', label: '开启' }, { value: 'off', label: '关闭' }]} value={preview} onChange={setPreview} />
-          </Field>
-        </Preview>
-        <Preview className="mt-3">
-          <Image src={TREADMILL} alt="Merach MR-517 跑步机" width={224} aspectRatio="4 / 3" fit={fit} radius={radius} previewable={preview === 'on'} caption="MR-517 跑步机 · 4:3 画框" />
-          <Image src={ROWER} alt="Merach MR-901 划船机" width={168} aspectRatio="1 / 1" fit={fit} radius={radius} previewable={preview === 'on'} caption="MR-901 划船机 · 1:1" />
-        </Preview>
+      <Section className="mv3-doc-control" title="首页方案 3 · 热点说明图">
+        <div className="grid justify-items-center gap-4">
+          <Image src={asset('v3/pulley.png')} alt="P16 滑轮臂" width={width} height={height}
+            fit={fit} radius={radius} previewable={preview} />
+          <output className="text-sm">{width} × {height} px · {fit} · {radius}</output>
+          <div className="flex flex-wrap justify-center gap-3">
+            <Tabs variant="segmented" ariaLabel="适应方式" value={fit}
+              items={[{ key: 'cover', label: 'cover 裁切' }, { key: 'contain', label: 'contain 完整' }]}
+              onChange={key => setFit(key === 'cover' ? 'cover' : 'contain')} />
+            <Tabs variant="segmented" ariaLabel="图片圆角" value={radius}
+              items={[{ key: 'sm', label: '4px' }, { key: 'md', label: '6px' }, { key: 'full', label: 'full' }]}
+              onChange={key => setRadius(key === 'sm' || key === 'md' ? key : 'full')} />
+          </div>
+          <Switch checked={preview} onChange={setPreview} label="点击或按 Enter 键预览原图" />
+        </div>
       </Section>
-      <Section title="占位与失败回退" note="左：自定义 placeholder；右：故意使用不存在的地址触发 fallback。">
-        <Preview>
-          <Image src={TREADMILL} alt="MR-517" width={140} height={140} radius="md" lazy={false} placeholder={<span className="text-[12px] text-[var(--muted)]">加载中…</span>} />
-          <Image src="/assets/does-not-exist.png" alt="" width={140} height={140} radius="md" fallback={<span className="text-[12px] text-[var(--muted)]">图片不可用</span>} />
+      <Section title="商品图片与失败回退" note="商品条使用 106px 方形图片。右图使用无效数据演示加载失败。">
+        <Preview className="justify-center">
+          <Image src={asset('cat-treadmills.png')} alt="MERACH T12 跑步机" width={106} aspectRatio={1}
+            fit="contain" radius="none" lazy={false} placeholder={<span className="text-xs">加载中…</span>} />
+          <Image src="data:image/png;base64,AA==" alt="" width={106} height={106}
+            radius="none" fallback={<span className="text-xs">图片不可用</span>} />
         </Preview>
       </Section>
     </DocShell>
@@ -167,6 +165,8 @@ const WatermarkDoc: React.FC = () => {
 const HOT_WORDS = ['划船机', '跑步机', '动感单车', '椭圆机'];
 
 const SEARCH_API: ApiRow[] = [
+  { name: 'preset', type: 'store', desc: '商城搜索框高 45px、圆角 4px，优先于 shape 与 size' },
+  { name: 'autoFocus', type: 'boolean', def: 'false', desc: '挂载时聚焦输入框' },
   { name: 'value / defaultValue', type: 'string', def: '""', desc: '受控 / 非受控输入值' },
   { name: 'onChange', type: '(value: string) => void', desc: '输入变化时触发' },
   { name: 'onSearch', type: '(value: string) => void', desc: 'Enter、操作按钮或建议词点击时触发；清空时收到 ""' },
@@ -184,6 +184,8 @@ const SEARCH_API: ApiRow[] = [
 ];
 
 const SEARCH_CODE = `import { Search } from '@/components/merach-ui';
+
+<Search preset="store" ariaLabel="搜索器械" />
 
 <Search
   shape="pill"
@@ -203,12 +205,15 @@ const SearchDoc: React.FC = () => {
   const [last, setLast] = useState('');
   return (
     <DocShell
-      intro="搜索框：对齐官网首页 200px 胶囊 + #F9F8F5 暖灰底形态，支持 ⌘K 快捷键提示、建议词胶囊与右侧操作按钮；聚焦统一 #14C3FF 描边 + 20% 光环。"
+      intro="导航弹窗使用 4px 圆角的商城搜索框。通用搜索保留胶囊、快捷键提示、建议词和右侧操作。"
       evolution="沿用 AntD Input.Search 的 onSearch / loading / enterButton 语义，按钮文案改名 actionText；补充 shortcut 与 suggestions 以承接首页搜索场景。"
       api={SEARCH_API}
       code={SEARCH_CODE}
     >
-      <Section title="首页搜索框" note="按 Enter、点击按钮或建议词提交；清空按钮也会触发 onSearch('')。">
+      <Section title="商城搜索框" note="输入框高 45px，左右内边距 12px。仅在本地演示。">
+        <Search preset="store" ariaLabel="搜索器械" />
+      </Section>
+      <Section title="通用搜索框" note="按 Enter、点击按钮或建议词提交；清空按钮也会触发 onSearch('')。">
         <Preview column>
           <Field label="形态">
             <Segmented options={[{ value: 'pill', label: 'pill 胶囊' }, { value: 'default', label: 'default 4px' }]} value={shape} onChange={setShape} />

@@ -1,0 +1,55 @@
+/* Leave 340px inside a 390px catalog viewport without scaling the controls. */
+@media (max-width: 520px) {
+  .hero-surface.mv3-doc-control { margin-inline: -8px; padding-inline: 12px; }
+  .mv3-doc-control .mv3-subscription-preview { padding-inline: 0; }
+}
+
+.mv3-doc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.mv3-doc-picker, .mv3-doc-toolbar, .mv3-doc-toolbar [role="group"], .mv3-doc-toolbar a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.mv3-doc-picker select, .mv3-doc-preview {
+  max-width: 100%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--merach-v3-radius-md);
+}
+.mv3-doc-picker select { min-height: var(--merach-v3-hit); padding-inline: 12px; }
+.mv3-doc-toolbar { justify-content: space-between; padding: 8px 16px; border-bottom: 1px solid var(--border); }
+.mv3-doc-toolbar :is(button, a) { cursor: pointer; padding: 0 12px; min-height: var(--merach-v3-hit); }
+.mv3-doc-toolbar [aria-pressed=true] { border-radius: var(--merach-v3-radius-sm); color: var(--surface); background: var(--foreground); }
+.mv3-doc-toolbar a { color: var(--merach-primary-text); }
+.mv3-doc-preview { background-color: var(--surface-secondary); }
+.mv3-doc-viewport { overflow: clip; }
+.mv3-doc-viewport iframe { max-width: none; transform-origin: top left; margin-inline: auto; }
+.mv3-doc-note { color: var(--muted); }
+
+.mv3-doc > * { min-width: 0; }
+.mv3-banner-example, .mv3-award-example { container-type: inline-size; }
+.mv3-banner-example .mv3-brand {
+  --merach-v3-gutter: 24px;
+  min-height: 360px;
+  border-radius: var(--merach-radius-card);
+}
+.mv3-banner-example .mv3-message { padding-block: 64px 96px; }
+.mv3-banner-example .mv3-brand .mv3-actions { margin-top: 24px; }
+.mv3-award-example {
+  background: var(--merach-white);
+  color: var(--merach-black);
+  padding-block: 24px;
+  border-radius: var(--merach-radius-card);
+}
+.mv3-award-example .mv3-awards { width: 100%; }
+@container (max-width: 560px) {
+  .mv3-award-example .mv3-awards li { width: round(up, 100cqw / 3, 1px); }
+  .mv3-award-example .mv3-awards li > span { width: 60px; }
+}

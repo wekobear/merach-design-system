@@ -22,6 +22,8 @@ export interface MerachPriceProps extends MerachCommonProps {
   size?: MerachPriceSize;
   /** @default "default" */
   tone?: MerachPriceTone;
+  /** Full-size amount, compare-at price and savings in a responsive row. */
+  preset?: 'bundle';
   /** Slot for a Tag (e.g. 限时直降). */
   tag?: ReactNode;
 }
@@ -54,6 +56,7 @@ export const Price: React.FC<MerachPriceProps> = ({
   thousands = true,
   size = 'md',
   tone = 'default',
+  preset,
   tag,
   className,
   style,
@@ -69,6 +72,20 @@ export const Price: React.FC<MerachPriceProps> = ({
   const originalNumeric = originalPrice === undefined ? undefined : parsePrice(originalPrice);
   const original = originalNumeric === undefined ? undefined : format(originalNumeric);
   const fallback = typeof price === 'string' ? price.trim() || '—' : '—';
+  if (preset === 'bundle') {
+    const amount = (value: ReturnType<typeof format>) =>
+      value.sign + symbol + value.integer + (value.decimal === undefined ? '' : '.' + value.decimal);
+    return (
+      <div className={cn('mv3-bundle-price', className)} style={style}>
+        <strong className={tone === 'default' ? undefined : TONES[tone]}>
+          {formatted ? amount(formatted) : fallback}
+        </strong>
+        {original && <s>{amount(original)}</s>}
+        {tag}
+      </div>
+    );
+  }
+
   const s = SIZES[size];
 
   return (

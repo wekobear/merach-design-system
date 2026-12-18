@@ -7,6 +7,8 @@ import { clamp, cn, finiteOr, useControllableState, type MerachCommonProps } fro
 export type MerachRateSize = 'sm' | 'md' | 'lg';
 
 export interface MerachRateProps extends MerachCommonProps {
+  /** Compact white stars for dark review artwork. Overrides size. */
+  preset?: 'review';
   value?: number;
   /** @default 0 */
   defaultValue?: number;
@@ -18,7 +20,7 @@ export interface MerachRateProps extends MerachCommonProps {
   count?: number;
   /** @default false */
   allowHalf?: boolean;
-  /** @default false */
+  /** Defaults to true for review stars and false otherwise. */
   readOnly?: boolean;
   /** @default false */
   disabled?: boolean;
@@ -40,13 +42,24 @@ const GAP = {
   lg: 'gap-1.5',
 } as const;
 
+// The V3 artwork uses a rounded five-point star stretched across each repeat.
+function ReviewStar({ className, style }: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none" className={className} style={style}>
+      <path fill="currentColor" stroke="currentColor" strokeWidth="6.4" strokeLinejoin="round"
+        d="M50 9.5 59.2 38 89.3 38 65 55.6 74.3 84.3 50 66.5 25.7 84.3 35 55.6 10.7 38 40.8 38Z" />
+    </svg>
+  );
+}
+
 export const Rate: React.FC<MerachRateProps> = ({
+  preset,
   value: valueProp,
   defaultValue = 0,
   onChange,
   count: countProp = 5,
   allowHalf = false,
-  readOnly = false,
+  readOnly = preset === 'review',
   disabled = false,
   size = 'md',
   className,
@@ -56,6 +69,9 @@ export const Rate: React.FC<MerachRateProps> = ({
   const count = clamp(Math.trunc(finiteOr(countProp, 5)), 1, 100);
   const tick = allowHalf ? 0.5 : 1;
   const interactive = !readOnly && !disabled;
+  const review = preset === 'review';
+  const Glyph = review ? ReviewStar : Star;
+  const glyphSize = review ? 'mv3-review-star' : STAR_SIZE[size];
   const normalize = (value: number) => {
     const bounded = clamp(finiteOr(value, 0), 0, count);
     return interactive ? Math.round(bounded / tick) * tick : bounded;
@@ -111,7 +127,7 @@ export const Rate: React.FC<MerachRateProps> = ({
       onMouseLeave={() => setHover(null)}
       className={cn(
         'inline-flex w-fit flex-wrap items-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foreground)]',
-        GAP[size],
+        review ? 'mv3-review-stars' : GAP[size],
         interactive ? 'cursor-pointer' : 'cursor-default',
         disabled && 'opacity-50',
         className,
@@ -131,17 +147,17 @@ export const Rate: React.FC<MerachRateProps> = ({
               setValue(valueFromEvent(e, i));
             } : undefined}
           >
-            <Star
-              className={cn(STAR_SIZE[size], 'fill-[var(--default)] text-[var(--muted)]')}
+            <Glyph
+              className={cn(glyphSize, review ? 'opacity-30' : 'fill-[var(--default)] text-[var(--muted)]')}
               strokeWidth={1.5}
             />
             {fill > 0 && (
               <span className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                <span className={cn('relative block', STAR_SIZE[size])}>
-                  <Star
+                <span className={cn('relative block', glyphSize)}>
+                  <Glyph
                     className={cn(
-                      STAR_SIZE[size],
-                      'fill-[#0369A1] text-[#0369A1] dark:fill-[#14C3FF] dark:text-[#14C3FF]',
+                      glyphSize,
+                      !review && 'fill-[#0369A1] text-[#0369A1] dark:fill-[#14C3FF] dark:text-[#14C3FF]',
                       '[clip-path:inset(0_var(--star-clip)_0_0)] rtl:[clip-path:inset(0_0_0_var(--star-clip))]',
                     )}
                     strokeWidth={1.5}

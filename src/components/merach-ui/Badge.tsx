@@ -7,6 +7,8 @@ export type MerachBadgeIntent = MerachIntent;
 
 export interface MerachBadgeProps extends MerachCommonProps {
   value?: number | string;
+  /** V3 shopping bag counter. Hides a numeric zero and sits inside a supplied trigger. */
+  preset?: 'bag';
   /**
    * Clamp numeric values, rendered as `99+`.
    * @default 99
@@ -17,7 +19,7 @@ export interface MerachBadgeProps extends MerachCommonProps {
    * @default false
    */
   dot?: boolean;
-  /** @default "danger" */
+  /** Defaults to "danger", or "brand" with the bag preset. */
   intent?: MerachBadgeIntent;
   /** Trigger content; when omitted the badge renders standalone. */
   children?: ReactNode;
@@ -26,7 +28,7 @@ export interface MerachBadgeProps extends MerachCommonProps {
 const INTENT_CLASSES: Record<MerachBadgeIntent, string> = {
   default: 'bg-[var(--default-hover)] text-[var(--foreground)] dark:bg-[#33333b]',
   // Black on Star River Blue has a 10.28:1 contrast ratio (AAA).
-  brand: 'bg-[#14C3FF] text-black',
+  brand: 'bg-[var(--merach-primary)] text-black',
   success: 'bg-[#08D994] text-black',
   warning: 'bg-[#FF7049] text-black',
   danger: 'bg-[#D32F2F] text-white',
@@ -35,9 +37,10 @@ const INTENT_CLASSES: Record<MerachBadgeIntent, string> = {
 
 export const Badge: React.FC<MerachBadgeProps> = ({
   value,
+  preset,
   max = 99,
   dot = false,
-  intent = 'danger',
+  intent = preset === 'bag' ? 'brand' : 'danger',
   children,
   className,
   style,
@@ -46,9 +49,11 @@ export const Badge: React.FC<MerachBadgeProps> = ({
   const display = typeof value === 'number'
     ? Number.isFinite(value) ? (value > cap ? `${cap}+` : value) : undefined
     : value;
-  if (!dot && (display == null || display === '')) return <>{children}</>;
+  const bag = preset === 'bag';
+  const empty = !dot && (display == null || display === '' || (bag && display === 0));
+  if (empty && !bag) return <>{children}</>;
 
-  const bubble = dot ? (
+  const bubble = empty ? null : dot ? (
     <span
       style={style}
       aria-hidden
@@ -62,7 +67,7 @@ export const Badge: React.FC<MerachBadgeProps> = ({
     <span
       style={style}
       className={cn(
-        'inline-flex h-[18px] min-w-[18px] items-center justify-center px-1 text-[11px] font-semibold leading-none tabular-nums rounded-full',
+        bag ? 'mv3-badge-bag' : 'inline-flex h-[18px] min-w-[18px] items-center justify-center px-1 text-[11px] font-semibold leading-none tabular-nums rounded-full',
         INTENT_CLASSES[intent],
         className,
       )}
@@ -76,7 +81,13 @@ export const Badge: React.FC<MerachBadgeProps> = ({
   return (
     <span className="relative inline-flex">
       {children}
-      <span className="absolute -right-1.5 -top-1.5 flex items-center justify-center">
+      <span
+        aria-live={bag ? 'polite' : undefined}
+        className={cn(
+          'absolute flex items-center justify-center',
+          bag ? 'pointer-events-none right-1 top-1' : '-right-1.5 -top-1.5',
+        )}
+      >
         {bubble}
       </span>
     </span>

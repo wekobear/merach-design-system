@@ -12,6 +12,8 @@ export type MerachTagShape = 'default' | 'pill';
 export interface MerachTagProps extends MerachCommonProps {
   /** @default "soft" */
   variant?: MerachTagVariant;
+  /** V3 fixed promo styles override intent, variant, shape and size. */
+  preset?: 'savings' | 'discount';
   /** @default "default" */
   intent?: MerachIntent;
   /** @default "md" */
@@ -69,6 +71,7 @@ const TONES: Record<MerachIntent, Tone> = {
 
 export const Tag: React.FC<MerachTagProps> = ({
   variant = 'soft',
+  preset,
   intent = 'default',
   size = 'md',
   shape = 'default',
@@ -85,10 +88,13 @@ export const Tag: React.FC<MerachTagProps> = ({
   return (
     <span
       className={cn(
-        'inline-flex w-fit select-none items-center gap-1 whitespace-nowrap font-medium tracking-[-0.01em]',
-        shape === 'pill' ? 'rounded-[200px]' : 'rounded-[4px]',
-        size === 'sm' ? 'h-5.5 px-2 text-[11px]' : 'h-6.5 px-2.5 text-[12px]',
-        tone[variant],
+        'inline-flex w-fit select-none items-center gap-1',
+        preset ? `mv3-tag-${preset}` : cn(
+          'whitespace-nowrap font-medium tracking-[-0.01em]',
+          shape === 'pill' ? 'rounded-[200px]' : 'rounded-[4px]',
+          size === 'sm' ? 'h-5.5 px-2 text-[11px]' : 'h-6.5 px-2.5 text-[12px]',
+          tone[variant],
+        ),
         className,
       )}
       style={style}

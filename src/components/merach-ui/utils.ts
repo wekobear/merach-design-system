@@ -67,7 +67,10 @@ export const MERACH = {
   paper: '#FFFFFF',
   /** Homepage corner radii, in pixels. */
   radius: {
-    button: 4,
+    button: 6,
+    control: 4,
+    action: 6,
+    subscribe: 8,
     card: 6,
     modal: 16,
     pill: 200,

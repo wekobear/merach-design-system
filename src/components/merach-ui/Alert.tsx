@@ -74,6 +74,8 @@ Alert.displayName = 'Merach.Alert';
 export type MerachToastIntent = MerachAlertIntent;
 
 export interface MerachToastProps extends MerachCommonProps {
+  /** Text-only bottom notification used by storefront actions. */
+  preset?: 'store';
   open: boolean;
   onClose: () => void;
   /** @default "success" */
@@ -91,6 +93,7 @@ export const Toast: React.FC<MerachToastProps> = ({
   open,
   onClose,
   intent = 'success',
+  preset,
   title,
   description,
   duration = 3000,
@@ -111,13 +114,16 @@ export const Toast: React.FC<MerachToastProps> = ({
     return () => window.clearTimeout(timer);
   }, [open, duration, hovered, focused, close]);
 
+  const store = preset === 'store';
   const { iconDark, Icon } = INTENT_STYLE[intent];
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-5 z-[120] flex justify-center px-4">
+    <div className={cn('pointer-events-none fixed inset-x-0 z-[120] flex justify-center px-4',
+      store ? 'mv3-toast-position' : 'top-5')}>
       <div
         className={cn(
-          open && 'pointer-events-auto flex max-w-[min(92vw,460px)] items-center gap-2.5 rounded-[200px] bg-black px-5 py-2.5 text-white shadow-[0_12px_30px_rgba(0,0,0,0.22)] dark:bg-white dark:text-black motion-safe:animate-[merach-slide-down_180ms_cubic-bezier(0.22,1,0.36,1)]',
+          open && store && 'mv3-toast pointer-events-auto',
+          open && !store && 'pointer-events-auto flex max-w-[min(92vw,460px)] items-center gap-2.5 rounded-[200px] bg-black px-5 py-2.5 text-white shadow-[0_12px_30px_rgba(0,0,0,0.22)] dark:bg-white dark:text-black motion-safe:animate-[merach-slide-down_180ms_cubic-bezier(0.22,1,0.36,1)]',
           open && className,
         )}
         style={open ? style : undefined}
@@ -128,20 +134,20 @@ export const Toast: React.FC<MerachToastProps> = ({
           if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
         }}
       >
-        {open && <Icon className={cn('h-[17px] w-[17px] shrink-0', iconDark)} aria-hidden />}
+        {open && !store && <Icon className={cn('h-[17px] w-[17px] shrink-0', iconDark)} aria-hidden />}
         <div role="status" className="min-w-0 flex-1">
           {open && (
             <>
-              <div className="text-[13.5px] font-medium leading-snug tracking-[-0.01em]">{title}</div>
+              <div className={store ? undefined : 'text-[13.5px] font-medium leading-snug tracking-[-0.01em]'}>{title}</div>
               {description && (
-                <div className="mt-0.5 text-[12px] leading-snug opacity-75">
+                <div className={store ? 'mt-1' : 'mt-0.5 text-[12px] leading-snug opacity-75'}>
                   {description}
                 </div>
               )}
             </>
           )}
         </div>
-        {open && <button
+        {open && (!store || duration <= 0 || !Number.isFinite(duration)) && <button
           type="button"
           aria-label="关闭通知"
           onClick={onClose}

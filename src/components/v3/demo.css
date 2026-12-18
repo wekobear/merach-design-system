@@ -1,0 +1,195 @@
+.mv3-demo {
+  color: var(--merach-black);
+  background: var(--merach-white);
+  font: 400 16px/19px var(--merach-v3-font);
+  font-feature-settings: normal;
+}
+.mv3-demo #awards { padding-block: var(--merach-v3-section); }
+.mv3-bag-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 20px; }
+.mv3-bag-row > span { flex: 1 1 120px; }
+@media (prefers-reduced-motion: reduce) {
+  html:has(.mv3-demo) { scroll-behavior: auto; }
+}
+@media (max-width: 767px) {
+  .mv3-demo main { background: var(--merach-v3-ice); }
+}
+
+.mv3-devices { --merach-v3-app-base: #d8e8fd; }
+#smart-connectivity .mv3-card-header { padding-top: 12px; }
+.mv3-devices {
+  position: relative;
+  overflow: hidden;
+  margin-top: 48px;
+  height: round(547 * var(--merach-v3-unit), 1px);
+  background: linear-gradient(transparent, var(--merach-v3-app-base) 86.3%);
+}
+
+.mv3-devices > * {
+  position: absolute;
+  left: round(50% + var(--offset) * var(--merach-v3-unit), 1px);
+  width: round(var(--width) * var(--merach-v3-unit), 1px);
+  height: round(var(--height) * var(--merach-v3-unit), 1px);
+  top: round(var(--top) * var(--merach-v3-unit), 1px);
+  transform: translateX(round(-50%, 1px));
+}
+.mv3-challenges { --offset: -755; --width: 158; --height: 320; --top: 74; }
+.mv3-routes { --offset: -511; --width: 264; --height: 314; --top: 77; }
+.mv3-equipment { --offset: -266; --width: 158; --height: 320; --top: 74; }
+.mv3-hand { --offset: 12; --width: 366; --height: 528; --top: 20; }
+.mv3-training { --offset: 333; --width: 158; --height: 320; --top: 77; }
+.mv3-classes { --offset: 545; --width: 177; --height: 313; --top: 80; }
+.mv3-stats { --offset: 756; --width: 156; --height: 315; --top: 79; }
+.mv3-routes, .mv3-classes {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  gap: round(8 * var(--merach-v3-unit), var(--merach-v3-step));
+}
+.mv3-routes img { height: round(152 * var(--merach-v3-unit), 1px); }
+.mv3-classes img { height: round(100 * var(--merach-v3-unit), 1px); }
+.mv3-hand > img { width: 100%; height: 100%; }
+.mv3-phone-logo {
+  display: grid;
+  justify-items: center;
+  position: absolute;
+  left: round(59.8%, 1px);
+  top: round(65%, 1px);
+  width: round(138 * var(--merach-v3-unit), 1px);
+  transform: translateX(-50%);
+  color: var(--merach-white);
+  font-size: round(9 * var(--merach-v3-unit), 1px);
+  line-height: 1;
+  white-space: nowrap;
+}
+.mv3-phone-logo img { margin-bottom: 4px; width: round(97 * var(--merach-v3-unit), 1px); height: round(13 * var(--merach-v3-unit), 1px); }
+
+@media (max-width: 1199px) { .mv3-devices { margin-top: 32px; } }
+@media (max-width: 767px) {
+  #smart-connectivity .mv3-card-header { padding: 0; gap: 20px; }
+  .mv3-devices { margin: 0; height: round(100vw * 266 / 390, 1px); }
+  .mv3-devices > * { --merach-v3-unit: calc(100vw / 390); }
+  .mv3-hand { --width: 165; --height: 238; --top: 28; --offset: 0; }
+  .mv3-routes, .mv3-classes, .mv3-phone-logo, .mv3-equipment, .mv3-stats { display: none; }
+  .mv3-training { --top: 47; --width: 91; --height: 184; --offset: -125; }
+  .mv3-challenges { --top: 47; --width: 89; --height: 180; --offset: 137; }
+
+}
+
+/* Example composition. The image-specific crops follow the asset, including after rotation. */
+.mv3-categories { background: var(--merach-v3-ice); padding-block: var(--merach-v3-block); }
+.mv3-card-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.mv3-categories .mv3-heading { width: calc-size(fit-content, round(up, size, 1px)); color: var(--merach-v3-ink); }
+.mv3-categories .mv3-card-header { margin-bottom: 24px; }
+.mv3-moments { padding-top: var(--merach-v3-section); }
+.mv3-moments .mv3-heading { text-transform: capitalize; color: var(--merach-v3-heading); }
+.mv3-moments .mv3-space-tabs { margin: 28px 0 48px; }
+.mv3-values { padding-bottom: var(--merach-v3-section); }
+.mv3-reviews, .mv3-guides { padding-block: var(--merach-v3-section); }
+.mv3-discounts .mv3-card-header { min-height: round(90 * var(--merach-v3-unit), 1px); }
+.mv3-values .mv3-heading, .mv3-guides .mv3-heading, .mv3-reviews .mv3-card-header, .mv3-discounts .mv3-card-header { margin-bottom: 48px; }
+
+.mv3-bike { --cutout-y: 55.4%; }
+.mv3-pad { --cutout: 82%; }
+.mv3-small-cutout { --cutout: 71%; }
+.mv3-outdoor {
+  --photo-x: -30.2%; --photo-y: -12.7%; --photo-width: 137.4%; --photo-height: 79.8%;
+  --shade-top: 40%;
+  --merach-v3-scene-shade: linear-gradient(transparent, rgb(4 5 7 / 46%) 54%, rgb(4 5 7 / 64%));
+  background: var(--merach-v3-outdoor);
+}
+.mv3-outdoor img { mask-image: linear-gradient(black 93%, transparent); object-fit: fill; }
+.mv3-lake { --photo-x: -1.27%; --photo-y: -11.79%; --photo-width: 102.51%; --photo-height: 115.32%; }
+.mv3-room { --photo-x: -39.95%; --photo-y: -6.08%; --photo-width: 179.11%; --photo-height: 100.31%; background: var(--merach-v3-room); }
+.mv3-athlete { --photo-x: -6.57%; --photo-y: -4.12%; --photo-width: 109.14%; --photo-height: 120.82%; }
+.mv3-coach { --photo-x: -6.45%; --photo-y: -4.03%; --photo-width: 111.14%; --photo-height: 111.92%; }
+.mv3-studio { --photo-x: -7.65%; --photo-y: -21.39%; --photo-width: 112.29%; --photo-height: 141.92%; }
+.mv3-window { --photo-x: -30.29%; --photo-y: -3.87%; --photo-width: 156.29%; --photo-height: 103.69%; }
+.mv3-water { --photo-x: -6.43%; --photo-y: -4.1%; --photo-width: 108.29%; --photo-height: 104.77%; }
+.mv3-review-demo .mv3-review-author > span { position: relative; }
+.mv3-review-demo .mv3-review-author img {
+  position: absolute;
+  max-width: none;
+  left: round(-53.9%, 1px);
+  top: round(-4.88%, 1px);
+  width: round(206.8%, 1px);
+  height: round(278%, 1px);
+}
+.mv3-review-demo .mv3-product-thumb img {
+  position: absolute;
+  width: 106px;
+  height: 106px;
+  max-width: none;
+  left: -7px;
+  top: -34px;
+}
+.mv3-students { --photo-x: -0.37%; --photo-y: -56.76%; --photo-width: 119.97%; --photo-height: 343.89%; }
+.mv3-sunny { --photo-x: -2.12%; --photo-y: -52%; --photo-width: 103.5%; --photo-height: 165.31%; }
+.mv3-strength { --photo-x: -17.1%; --photo-y: -76.92%; --photo-width: 129.57%; --photo-height: 232.41%; }
+.mv3-compact { --photo-x: -51.1%; --photo-y: -0.04%; --photo-width: 149%; --photo-height: 100.95%; }
+.mv3-incline { --photo-x: -32.97%; --photo-y: -0.36%; --photo-width: 142.66%; --photo-height: 101.04%; }
+@media (max-width: 1679px) {
+  .mv3-moments .mv3-space-tabs { margin: 24px 0 32px; }
+}
+@media (max-width: 1199px) {
+  .mv3-values .mv3-heading, .mv3-guides .mv3-heading, .mv3-reviews .mv3-card-header, .mv3-discounts .mv3-card-header { margin-bottom: 32px; }
+}
+@media (min-width: 768px) and (max-width: 1000px) {
+  .mv3-categories .mv3-heading { font-size: 28px; }
+}
+@media (max-width: 767px) {
+  .mv3-categories { padding-bottom: 0; }
+  .mv3-categories .mv3-heading { max-width: 306px; line-height: 33px; }
+  .mv3-card-header { flex-direction: column; align-items: flex-start; }
+  .mv3-categories .mv3-card-header { margin-bottom: 16px; }
+  .mv3-moments .mv3-heading { max-width: 363px; text-wrap: balance; line-height: 38px; text-transform: none; }
+  .mv3-moments .mv3-space-tabs { margin: 16px 0; }
+  .mv3-values .mv3-heading { max-width: 207px; line-height: 35px; }
+  .mv3-guides .mv3-heading { max-width: 273px; }
+  .mv3-values .mv3-heading, .mv3-guides .mv3-heading, .mv3-reviews .mv3-card-header, .mv3-discounts .mv3-card-header { margin-bottom: 24px; }
+  .mv3-reviews { padding-bottom: 0; }
+  .mv3-discounts { padding-top: var(--merach-v3-section); }
+  .mv3-discounts .mv3-card-header { min-height: 0; }
+  .mv3-discounts .mv3-cta-app { display: none; }
+  .mv3-outdoor { --photo-x: -31%; --photo-y: -14.4%; --photo-width: 141.2%; --photo-height: 81.9%; }
+  .mv3-athlete { --photo-width: 411px; --photo-height: 599px; --photo-x: -42px; --photo-y: -12px; }
+}
+@media (max-width: 374px) {
+  .mv3-moments .mv3-heading { line-height: 34px; }
+}
+
+/* The crop and column placement belong to the demonstration photograph. */
+.mv3-system-demo { background: var(--merach-v3-training-bg); }
+.mv3-system-demo .mv3-hotspot-photo img {
+  position: absolute;
+  max-width: none;
+  left: round(-2.14%, 1px);
+  width: round(105.79%, 1px);
+  height: round(142.81%, 1px);
+  top: round(-16.57%, 1px);
+  object-fit: fill;
+}
+.mv3-system-demo .mv3-hotspot-detail p { text-transform: capitalize; }
+.mv3-bundle-demo {
+  padding-top: var(--merach-v3-block);
+  background: linear-gradient(var(--merach-v3-ice), var(--merach-white));
+}
+
+@media (max-width: 1679px) {
+  .mv3-system-demo .mv3-hotspot-detail { --detail-top: calc(round(21%, 1px) + 32px); }
+}
+@media (max-width: 1279px) {
+  .mv3-system-demo .mv3-hotspot-photo img { height: round(143%, 1px); object-fit: cover; }
+  .mv3-system-demo .mv3-hotspot-pin:nth-of-type(3) { top: round(71%, 1px); }
+}
+@media (min-width: 768px) and (max-width: 1000px) {
+  .mv3-system-demo .mv3-hotspot-pin:first-of-type { left: round(31%, 1px); }
+}
+@media (max-width: 767px) {
+  .mv3-system-demo .mv3-hotspot-photo img {
+    width: round(var(--stage-height) * 2710 / 629, 1px);
+    height: round(var(--stage-height) * 1524 / 629, 1px);
+    top: round(-137%, 1px);
+    left: calc(round(27%, 1px) - round(var(--stage-height) * 1310 / 629, 1px));
+  }
+  .mv3-bundle-demo { padding-top: var(--merach-v3-section); background: var(--merach-v3-ice); }
+}

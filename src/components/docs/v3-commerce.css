@@ -1,0 +1,51 @@
+.v3-commerce-doc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.v3-commerce-tray {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-height: 84px;
+  padding: 12px 8px;
+  background: var(--merach-white);
+  border: 1px solid var(--border);
+  border-radius: var(--merach-v3-radius-md);
+}
+.v3-commerce-tray > .mv3-bundle-price { justify-content: center; max-width: 100%; }
+.v3-commerce-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin-top: 12px;
+}
+.v3-commerce-options label, .v3-commerce-doc .hero-pill { min-height: var(--merach-v3-hit); }
+.v3-commerce-samples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 192px), 1fr));
+  gap: 16px;
+}
+.v3-commerce-sample { min-width: 0; }
+.v3-commerce-sample p {
+  text-align: center;
+  margin-block: 8px 12px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.v3-commerce-spec {
+  width: 100%;
+  margin-top: 16px;
+  font-size: 12px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  text-align: center;
+}
+.v3-commerce-spec :is(th, td) { padding: 8px 4px; border-top: 1px solid var(--separator); }
+.v3-commerce-spec th { font-weight: 500; }
+.v3-commerce-spec th:first-child { text-align: left; white-space: nowrap; }
+.v3-commerce-spec [aria-current="true"] { color: var(--foreground); background: var(--surface-secondary); }

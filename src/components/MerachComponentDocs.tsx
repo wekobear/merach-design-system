@@ -1,4 +1,10 @@
-import React, { useEffect, useId, useRef, useState } from 'react';
+import './v3/documentation.css';
+import { useExamplePhone } from './docs/ExampleViewport';
+import { ButtonDoc } from './docs/V3ButtonDocs';
+import { SegmentedPreview, CarouselControlsPreview } from './docs/V3NavigationDocs';
+import { PricePreview, TagPreview } from './docs/V3CommerceDocs';
+import { InputPreview, SubscribeFormPreview } from './docs/V3SubscriptionDocs';
+import React, { lazy, Suspense, useEffect, useId, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import {
   Check,
@@ -44,12 +50,15 @@ import {
   MERACH,
 } from '@/components/merach-ui';
 
+const ComponentDocs = lazy(() => import('./v3/ComponentDocs'));
+
 /* ==========================================================================
  * Merach Component Docs — interactive playground + Props API + copyable TSX
  * Rendered by CatalogItemView for every implemented Molecules/Organisms key.
  * ========================================================================== */
 
 export type MerachDocKey =
+  | 'CarouselControls' | 'CardRail' | 'MediaBanner' | 'AwardStrip' | 'FeatureCard' | 'BenefitCard' | 'ReviewCard' | 'ImageHotspots' | 'BundlePicker' | 'StoreHeader' | 'StoreFooter' | 'SubscribeForm'
   | 'button' | 'link' | 'empty'
   | 'input' | 'input-number'
   | 'switch' | 'radio' | 'checkbox' | 'rate' | 'slider'
@@ -130,17 +139,17 @@ export function Segmented<T extends string>({
   onChange: (v: T) => void;
 }) {
   return (
-    <div className="inline-flex flex-wrap items-center gap-1 rounded-full bg-[var(--default)] p-1">
+    <div className="inline-flex flex-wrap items-center gap-1 rounded-[4px] bg-[var(--default)] p-1">
       {options.map((o) => (
         <button
           key={o.value}
           type="button"
           aria-pressed={value === o.value}
           onClick={() => onChange(o.value)}
-          className={`cursor-pointer rounded-full px-2.5 py-1 text-[12px] font-medium transition-colors ${
+          className={`min-h-11 cursor-pointer rounded-[4px] px-3 py-1 text-[12px] font-medium ${
             value === o.value
-              ? 'bg-[var(--surface)] text-[var(--foreground)] shadow-[var(--surface-shadow)]'
-              : 'text-[var(--muted)] hover:text-[var(--foreground)]'
+              ? 'bg-[var(--surface)] text-[var(--foreground)]'
+              : 'text-[var(--foreground)]'
           }`}
         >
           {o.label}
@@ -150,7 +159,7 @@ export function Segmented<T extends string>({
   );
 }
 
-const PropsTable: React.FC<{ rows: ApiRow[] }> = ({ rows }) => (
+export const PropsTable: React.FC<{ rows: ApiRow[] }> = ({ rows }) => (
   <section className="hero-surface overflow-hidden rounded-[6px] border border-[var(--merach-gray-3)]/70">
     <div className="border-b border-[var(--separator)] px-5 py-4">
       <h3 className="text-[14px] font-semibold text-[var(--foreground)]">Props API</h3>
@@ -182,7 +191,7 @@ const PropsTable: React.FC<{ rows: ApiRow[] }> = ({ rows }) => (
   </section>
 );
 
-const CodeBlock: React.FC<{ code: string }> = ({ code }) => {
+export const CodeBlock: React.FC<{ code: string }> = ({ code }) => {
   const [feedback, setFeedback] = useState<{ copied: boolean }>();
   const request = useRef(0);
   useEffect(() => () => { request.current += 1; }, [code]);
@@ -242,138 +251,6 @@ export const DocShell: React.FC<{
   </div>
 );
 
-/* ------------------------------- Button ---------------------------------- */
-
-const ButtonDoc: React.FC = () => {
-  const [variant, setVariant] = useState<ButtonVariants>('primary');
-  const [size, setSize] = useState<'sm' | 'md' | 'lg'>('md');
-  const [shape, setShape] = useState<'default' | 'pill'>('default');
-  const [loading, setLoading] = useState(false);
-  const [disabled, setDisabled] = useState(false);
-  const [block, setBlock] = useState(false);
-
-  const onDarkCanvas = variant === 'white' || variant === 'outline-white';
-
-  return (
-    <DocShell
-      intro="对齐 Merach 官网首页规范（DESIGN_SPEC_V1）：全站按钮默认采用 4px 硬朗圆角、内置 1px 透明边框保证实心与描边并排 0px 高度差；主操作面为纯黑 #000000（暗色模式反白），深色 Hero 区块使用 white / outline-white 组合，星河蓝 #14C3FF 搭配纯黑文字（10.3:1 AAA）并严守 ≤6% 占比。"
-      evolution="沿用 NutUI Button 的 variant / size / shape / loading / block API，圆角与状态完全收口至官网首页：4px 默认圆角 + 200px 可选胶囊、hover 0.88 透明度、active scale(0.98) 及 #14C3FF 焦点环。"
-      api={[
-        { name: 'variant', type: `'primary' | 'brand' | 'white' | 'outline-white' | 'secondary' | 'soft' | 'outline' | 'ghost' | 'danger'`, def: `'primary'`, desc: 'primary 官网纯黑主操作；white / outline-white 专供深色 Hero；brand 星河蓝；danger 警示红 #E53935' },
-        { name: 'size', type: `'sm' | 'md' | 'lg'`, def: `'md'`, desc: '三档触控尺寸（min-h 32 / 40 / 48px），内置 1px border 保证等高' },
-        { name: 'shape', type: `'default' | 'pill'`, def: `'default'`, desc: 'default 为官网标准 4px 圆角；pill 为 200px 胶囊（订阅/搜索场景）' },
-        { name: 'loading', type: 'boolean', def: 'false', desc: '加载态：旋转图标替换前置图标并锁定交互' },
-        { name: 'disabled', type: 'boolean', def: 'false', desc: '禁用态，透明度 40% 且禁用点击' },
-        { name: 'block', type: 'boolean', def: 'false', desc: '撑满容器宽度（移动端底部行动条）' },
-        { name: 'icon / iconRight', type: 'ReactNode', def: '—', desc: '前置 / 后置图标插槽' },
-      ]}
-      code={`import { Button } from '@/components/merach-ui';
-
-// 官网标准 4px 圆角按钮（实心与描边并排 0px 高度差）
-<Button variant="primary">Explore Now</Button>
-<Button variant="outline">Learn More</Button>
-<Button variant="brand" icon={<Zap />}>开始燃脂</Button>
-
-// 深色 Hero / 3D 展台组合
-<Button variant="white">Shop Now</Button>
-<Button variant="outline-white">Watch Film</Button>
-
-// 搜索 / 邮件订阅场景使用 200px 胶囊
-<Button variant="primary" shape="pill">Subscribe</Button>
-<Button variant="danger" loading>删除训练记录</Button>`}
-    >
-      <Section title="实时变体调试" note="切换 variant、shape 与 size；选择 white / outline-white 时自动切至 #040507 深色展台预览。">
-        <Preview className={onDarkCanvas ? '!bg-[#040507]' : undefined}>
-          <Button
-            variant={variant}
-            size={size}
-            shape={shape}
-            loading={loading}
-            disabled={disabled}
-            block={block}
-            icon={<Flame className="h-4 w-4" />}
-          >
-            {loading ? '同步设备数据中' : '开始燃脂训练'}
-          </Button>
-        </Preview>
-        <div className="mt-4 space-y-2.5">
-          <Field label="variant">
-            <Segmented
-              options={[
-                { value: 'primary', label: 'primary' },
-                { value: 'brand', label: 'brand' },
-                { value: 'white', label: 'white' },
-                { value: 'outline-white', label: 'outline-white' },
-                { value: 'secondary', label: 'secondary' },
-                { value: 'soft', label: 'soft' },
-                { value: 'outline', label: 'outline' },
-                { value: 'ghost', label: 'ghost' },
-                { value: 'danger', label: 'danger' },
-              ]}
-              value={variant}
-              onChange={setVariant}
-            />
-          </Field>
-          <Field label="shape">
-            <Segmented
-              options={[
-                { value: 'default', label: 'default (4px)' },
-                { value: 'pill', label: 'pill (200px)' },
-              ]}
-              value={shape}
-              onChange={setShape}
-            />
-          </Field>
-          <Field label="size">
-            <Segmented
-              options={[
-                { value: 'sm', label: 'sm' },
-                { value: 'md', label: 'md' },
-                { value: 'lg', label: 'lg' },
-              ]}
-              value={size}
-              onChange={setSize}
-            />
-          </Field>
-          <Field label="状态">
-            <Switch size="sm" label="loading" checked={loading} onChange={setLoading} />
-            <Switch size="sm" label="disabled" checked={disabled} onChange={setDisabled} />
-            <Switch size="sm" label="block" checked={block} onChange={setBlock} />
-          </Field>
-        </div>
-      </Section>
-
-      <Section title="官网浅色 / 深色双表面全变体一览">
-        <Preview column className="gap-4">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <Button variant="primary">立即购买</Button>
-            <Button variant="brand" icon={<Zap className="h-4 w-4" />}>开始燃脂</Button>
-            <Button variant="secondary">稍后再说</Button>
-            <Button variant="soft">对比机型</Button>
-            <Button variant="outline">查看参数</Button>
-            <Button variant="ghost">取消</Button>
-            <Button variant="danger">清空记录</Button>
-          </div>
-          <div className="flex flex-wrap items-center gap-2.5 rounded-[6px] bg-[#040507] p-4">
-            <Button variant="white">Shop Now</Button>
-            <Button variant="outline-white">Watch Film</Button>
-            <Button variant="brand">3D Preview</Button>
-            <span className="ml-auto text-[11.5px] text-white/60">深色 Hero 组合 · 4px 等高基准</span>
-          </div>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <Button size="sm">sm 加购</Button>
-            <Button size="md">md 加购</Button>
-            <Button size="lg">lg 结算</Button>
-            <Button shape="pill" variant="primary">200px 订阅胶囊</Button>
-          </div>
-        </Preview>
-      </Section>
-    </DocShell>
-  );
-};
-
-type ButtonVariants = 'primary' | 'brand' | 'white' | 'outline-white' | 'secondary' | 'soft' | 'outline' | 'ghost' | 'danger';
-
 /* -------------------------------- Link ----------------------------------- */
 
 const LinkDoc: React.FC = () => (
@@ -381,6 +258,7 @@ const LinkDoc: React.FC = () => (
     intro="文本内嵌与独立跳转链接：brand 变体在官网浅色表面使用达到 WCAG AA 的 #0077A8，暗色主题使用 #14C3FF，字距为 -0.02em。"
     evolution="保留 NutUI Link 的内嵌语义，同步官网 --primary-text (#0077A8) 对比度约束与外链 ArrowUpRight 图标规范。"
     api={[
+      { name: 'preset', type: "'app'", def: '—', desc: '下载入口，手机 228 × 48px，桌面 258 × 56px，圆角 4px，自带右箭头。' },
       { name: 'variant', type: `'default' | 'brand' | 'quiet'`, def: `'default'`, desc: 'default 带下划线正文链接；brand 官网青蓝 #0077A8；quiet 辅助灰 #5F646A' },
       { name: 'underline', type: 'boolean', def: 'false', desc: '强制常显下划线' },
       { name: 'external', type: 'boolean', def: 'false', desc: '新窗口打开并追加外链图标与 noreferrer' },
@@ -388,11 +266,15 @@ const LinkDoc: React.FC = () => (
     ]}
     code={`import { Link } from '@/components/merach-ui';
 
+<Link preset="app" href="#downloads">Explore Our App</Link>
 <Link href="#params">查看完整参数表</Link>
 <Link variant="brand" href="/courses/hiit">HIIT 燃脂课程包</Link>
 <Link variant="quiet" href="#policy">配送与安装政策</Link>
 <Link external href="https://www.merach.com">前往 MERACH 官网</Link>`}
   >
+    <Section title="App 下载入口" note="保留原生链接。点击后跳转到本页的下载说明。">
+      <Link preset="app" href="#merach-link-downloads">Explore Our App</Link>
+    </Section>
     <Section title="链接变体">
       <Preview>
         <span className="text-[14px] text-[var(--foreground)]">
@@ -408,6 +290,7 @@ const LinkDoc: React.FC = () => (
         </Link>
       </Preview>
       <dl className="mt-4 space-y-2 text-sm">
+        <div id="merach-link-downloads" tabIndex={-1}><dt className="font-medium">App 下载说明</dt><dd className="text-[var(--muted)]">本地跳转示例，接入时将 href 替换为下载地址。</dd></div>
         <div id="merach-link-magnetic" tabIndex={-1}><dt className="font-medium">全亚稳磁阻系统</dt><dd className="text-[var(--muted)]">通过磁阻调节划船阻力。</dd></div>
         <div id="merach-link-specs" tabIndex={-1}><dt className="font-medium">完整参数表</dt><dd className="text-[var(--muted)]">32 档磁阻 · 旗舰黑</dd></div>
         <div id="merach-link-policy" tabIndex={-1}><dt className="font-medium">退换政策</dt><dd className="text-[var(--muted)]">在订单详情中查看适用的退换说明。</dd></div>
@@ -479,9 +362,10 @@ const InputDoc: React.FC = () => {
 
   return (
     <DocShell
-      intro="单行输入框：对齐官网首页双形态规范 — 常规表单采用 4px 利落圆角，搜索与邮件订阅采用 200px 胶囊圆角 + #F9F8F5 暖白底；默认描边 #D9D9D6，聚焦 #14C3FF，错误 #E53935。"
+      intro="常规输入框为 4px 圆角，首页订阅为 8px。搜索和旧版订阅可显式使用 200px 胶囊。"
       evolution="沿用 NutUI Input 的 clearable / maxLength / showCount / prefix / suffix / status API，新增 shape='default' | 'pill' 完整覆盖官网表单与搜索/订阅栏。"
       api={[
+        { name: 'preset', type: "'subscribe'", def: '—', desc: '订阅输入框，手机高 53px，桌面高 60px，圆角 8px。优先于 size 和 shape。' },
         { name: 'value / defaultValue / onChange', type: 'string · (v: string) => void', def: `'—'`, desc: '受控 / 非受控值' },
         { name: 'shape', type: `'default' | 'pill'`, def: `'default'`, desc: 'default 4px 表单输入框；pill 200px 官网搜索/订阅胶囊（#F9F8F5 底）' },
         { name: 'size', type: `'sm' | 'md' | 'lg'`, def: `'md'`, desc: '高度 36 / 40 / 44px' },
@@ -498,7 +382,7 @@ const InputDoc: React.FC = () => {
 // 常规表单（4px 圆角）
 <Input label="收件人姓名" placeholder="请输入姓名" clearable />
 
-// 官网搜索弹窗 / 邮件订阅栏（200px 胶囊 + #F9F8F5 底）
+// 官网搜索弹窗 / 旧版订阅栏（200px 胶囊 + #F9F8F5 底）
 <Input
   shape="pill"
   placeholder="Search equipment, courses..."
@@ -579,6 +463,8 @@ const InputNumberDoc: React.FC = () => {
       intro="数字步进器：Q1S 磁阻 32 档、体重 0.5kg 步进等场景；按十进制精度步进，支持键盘 ↑/↓ 与边界禁用，数值一律 Inter tabular-nums。"
       evolution="字段外框采用 4px 圆角，步进按钮位于两端。digits 默认由步长和边界的小数精度决定。"
       api={[
+        { name: 'preset', type: 'bag', def: '—', desc: '购物袋的加减按钮均为 44px，数量只读。' },
+        { name: 'decreaseLabel / increaseLabel', type: 'string', def: '减少 / 增加', desc: '两个操作的无障碍名称' },
         { name: 'value / defaultValue / onChange', type: 'number', def: '—', desc: '受控 / 非受控数值' },
         { name: 'min / max', type: 'number', def: '0 / 9999', desc: '数值边界，越界按钮禁用' },
         { name: 'step', type: 'number', def: '1', desc: '步进幅度（支持 0.5）' },
@@ -590,6 +476,8 @@ const InputNumberDoc: React.FC = () => {
       ]}
       code={`import { InputNumber } from '@/components/merach-ui';
 
+<InputNumber preset="bag" defaultValue={1} ariaLabel="购物袋数量" />
+
 <InputNumber
   value={resistance}
   onChange={setResistance}
@@ -600,6 +488,9 @@ const InputNumberDoc: React.FC = () => {
 
 <InputNumber value={weight} onChange={setWeight} min={20} max={200} step={0.5} digits={1} unit="kg" />`}
     >
+      <Section title="购物袋数量" note="加减按钮 44 × 44px，组合框圆角 4px。仅本地演示。">
+        <InputNumber preset="bag" defaultValue={1} ariaLabel="购物袋数量" />
+      </Section>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Section title="阻力档位 · 1–32" note="Q1S 全亚稳磁阻 32 档">
           <Preview>
@@ -676,21 +567,29 @@ const SwitchDoc: React.FC = () => {
 /* -------------------------------- Radio ----------------------------------- */
 
 const RadioDoc: React.FC = () => {
+  const [tier, setTier] = useState('2');
+  const phone = useExamplePhone();
   const [goal, setGoal] = useState('fat');
   const [plan, setPlan] = useState('8w');
 
   return (
     <DocShell
-      intro="单选组：dot 变体使用星河蓝内点，pill 变体选中时使用暗夜黑胶囊（暗色模式反转）保持降噪克制。"
+      intro="套餐选项使用 bundle 变体，选中后显示白底、深色描边和勾选标记。可用方向键更换选项。"
       evolution="对齐 NutUI RadioGroup 的 direction / value / onChange API，新增 pill 分段选择变体以承接 HeroUI 分段控件质感。"
       api={[
         { name: 'value / defaultValue / onChange', type: 'unknown · (v: unknown) => void', def: '—', desc: 'RadioGroup 受控 / 非受控值' },
         { name: 'direction', type: `'horizontal' | 'vertical'`, def: `'horizontal'`, desc: '排布方向' },
-        { name: 'variant', type: `'dot' | 'pill'`, def: `'dot'`, desc: '圆点单选或胶囊分段' },
+        { name: 'variant', type: `'dot' | 'pill' | 'bundle'`, def: `'dot'`, desc: '圆点、胶囊或套餐选项' },
+        { name: 'tierLabel / amount', type: 'ReactNode', def: '—', desc: '传给 Radio 的档位名称和价格。' },
         { name: 'disabled', type: 'boolean', def: 'false', desc: '整组禁用（Radio 级也可单独禁用）' },
         { name: 'ariaLabel', type: 'string', def: '—', desc: 'radiogroup 无障碍标签' },
       ]}
       code={`import { Radio, RadioGroup } from '@/components/merach-ui';
+
+<RadioGroup variant="bundle" defaultValue="2" ariaLabel="套餐">
+  <Radio value="1" tierLabel="Standard" amount="$399">Corner Gym</Radio>
+  <Radio value="2" tierLabel="Essential" amount="$399">Corner Gym</Radio>
+</RadioGroup>
 
 <RadioGroup value={goal} onChange={setGoal} direction="horizontal" ariaLabel="训练目标">
   <Radio value="fat">减脂</Radio>
@@ -704,6 +603,12 @@ const RadioDoc: React.FC = () => {
   <Radio value="12w">12 周</Radio>
 </RadioGroup>`}
     >
+      <Section className="mv3-doc-control" title="套餐档位 · bundle" note={`已选择第 ${tier} 档，圆角 4px，档位间距 ${phone ? 4 : 8}px。`}>
+        <RadioGroup className={phone ? 'mx-auto max-w-[326px]' : 'mx-auto max-w-[528px]'} variant="bundle" value={tier} onChange={setTier} ariaLabel="套餐档位">
+          {['Standard', 'Essential', 'Standard'].map((label, i) =>
+            <Radio key={i} value={String(i+1)} tierLabel={label} amount="$399" ariaLabel={`${label} · ${i+1}`}>Corner Gym</Radio>)}
+        </RadioGroup>
+      </Section>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Section title="dot 变体 · 训练目标">
           <Preview>
@@ -810,6 +715,7 @@ const RateDoc: React.FC = () => {
       intro="评分：星河蓝星级（品牌 ≤6% 纪律下的指标高亮用法），支持 0.5 半星精确选择、只读展示与键盘 ←/→ 调节，数值 tabular-nums。"
       evolution="保留 NutUI Rate 的 count / allowHalf / readOnly / disabled API，图标由黄色星升级为 Merach 星河蓝并加入 hover 缩放微反馈。"
       api={[
+        { name: 'preset', type: 'review', def: '—', desc: '照片上的白色星级，默认只读。' },
         { name: 'value / defaultValue / onChange', type: 'number', def: '—', desc: '受控 / 非受控评分' },
         { name: 'count', type: 'number', def: '5', desc: '星级数量' },
         { name: 'allowHalf', type: 'boolean', def: 'false', desc: '半星选择（指针左半区触发）' },
@@ -820,9 +726,16 @@ const RateDoc: React.FC = () => {
       ]}
       code={`import { Rate } from '@/components/merach-ui';
 
+<Rate preset="review" value={5} />
+
 <Rate value={rating} onChange={setRating} allowHalf />
 <Rate value={4.5} readOnly size="sm" ariaLabel="Q1S 划船机评分" />`}
     >
+      <Section title="评价卡星级" note="五星在手机上为 55 × 9px，桌面为 65 × 11px。">
+        <div className="rounded-[var(--merach-radius-card)] bg-[var(--merach-v3-ink)] p-5">
+          <Rate preset="review" value={5} />
+        </div>
+      </Section>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Section title="交互评分">
           <Preview>
@@ -919,6 +832,7 @@ const PriceDoc: React.FC = () => (
     intro="电商价格组合：整数/小数分级字号、千分位分组、划线原价与促销标签插槽；所有数字使用 Inter tabular-nums 保证表格对齐。"
     evolution="对齐 NutUI Price 的 price / digits / thousands / size / symbol API，新增 tone（brand/promo）与 tag 插槽以承接 Merach 促销版面。"
     api={[
+      { name: 'preset', type: "'bundle'", def: '—', desc: '套餐现价、划线价与节省标签，移动端间距 8px。' },
       { name: 'price / originalPrice', type: 'number | string', def: '—', desc: '现价与划线原价' },
       { name: 'symbol', type: 'string', def: `'¥'`, desc: '货币符号' },
       { name: 'digits', type: 'number', def: '2', desc: '小数位数' },
@@ -965,6 +879,7 @@ const TagDoc: React.FC = () => {
       intro="标签：对齐官网规范默认 4px 利落徽标圆角（.featured-badge），同时支持 200px 胶囊形态用于搜索推荐词；brand 实底配纯黑字（10.3:1 AAA），danger 实底配纯白字。"
       evolution="保留 NutUI Tag 的 variant / closeable / size API，新增 shape='default' | 'pill' 区分商品角标与搜索胶囊标签。"
       api={[
+        { name: 'preset', type: "'savings' | 'discount'", def: '—', desc: '节省金额圆角 6px，图片折扣圆角 4px。' },
         { name: 'variant', type: `'solid' | 'soft' | 'outline'`, def: `'soft'`, desc: '实底 / 柔和淡底 / 描边' },
         { name: 'intent', type: `'default' | 'brand' | 'success' | 'warning' | 'danger' | 'info'`, def: `'default'`, desc: '意图色（映射运动性能色板）' },
         { name: 'shape', type: `'default' | 'pill'`, def: `'default'`, desc: 'default 4px 商品角标；pill 200px 搜索推荐词胶囊' },
@@ -1017,18 +932,26 @@ const BadgeDoc: React.FC = () => (
     intro="徽标：数值上限折叠（99+）、圆点与多意图色，附着在购物车、消息、设备图标右上角，数值使用 tabular-nums。"
     evolution="保留 NutUI Badge 的 value / max / dot API，新增 intent 色板并默认使用表面色描边（ring）保证深浅两版浮起。"
     api={[
+        { name: 'preset', type: 'bag', def: '—', desc: '购物袋数量默认品牌蓝，数量为 0 时隐藏。' },
       { name: 'value', type: 'number | string', def: '—', desc: '徽标内容（数字或短文本）' },
       { name: 'max', type: 'number', def: '99', desc: '数值上限，超出显示 `99+`' },
       { name: 'dot', type: 'boolean', def: 'false', desc: '仅展示圆点' },
       { name: 'intent', type: `'default' | 'brand' | 'success' | 'warning' | 'danger' | 'info'`, def: `'danger'`, desc: '徽标底色' },
       { name: 'children', type: 'ReactNode', def: '—', desc: '被包裹的触发内容；缺省时独立渲染' },
     ]}
-    code={`import { Badge, Button } from '@/components/merach-ui';
+    code={`import { Avatar, Badge, Button } from '@/components/merach-ui';
+
+<Badge preset="bag" value={1} />
 
 <Badge value={3}><Button variant="outline" size="sm">购物车</Button></Badge>
 <Badge value={128} max={99}><Button variant="ghost" size="sm">消息</Button></Badge>
 <Badge dot intent="success"><Avatar name="教练" size={28} /></Badge>`}
     >
+      <Section title="购物袋角标" note="数字为一位时 16 × 16px，圆角 20px，字号 11px。">
+        <div className="flex gap-4">
+          {[1, 12, 128].map(value => <Badge key={value} preset="bag" value={value} />)}
+        </div>
+      </Section>
       <Section title="附着场景">
         <Preview>
           <Badge value={3}>
@@ -1105,6 +1028,7 @@ const AvatarDoc: React.FC = () => (
     intro="头像：圆形 / 方形两态，图片加载失败自动回退为品牌淡蓝底字母缩写，字号随尺寸自适应。"
     evolution="对齐 NutUI Avatar 的 src / size API，回退底色统一为 #14C3FF/14% 淡星河蓝以保持品牌呼吸感。"
     api={[
+        { name: 'preset', type: 'review', def: '—', desc: '手机 30px，桌面 35px，可用 size 覆盖。' },
       { name: 'src', type: 'string', def: '—', desc: '图片地址，加载失败回退缩写' },
       { name: 'alt / name', type: 'string', def: `''`, desc: '替代文本与缩写来源（前 2 字符）' },
       { name: 'size', type: 'number', def: '36', desc: '像素尺寸' },
@@ -1112,10 +1036,15 @@ const AvatarDoc: React.FC = () => (
     ]}
     code={`import { Avatar } from '@/components/merach-ui';
 
+<Avatar preset="review" name="Liam Wilson" />
+
 <Avatar name="李敏教练" size={44} />
 <Avatar src="/coach/zhang.jpg" alt="张教练" size={36} />
 <Avatar name="MERACH 官方" shape="square" size={36} />`}
     >
+      <Section title="评价头像" note="随视口切换为 30px 或 35px，图像缺失时显示姓名缩写。">
+        <Avatar preset="review" name="Liam Wilson" />
+      </Section>
       <Section title="教练与社区成员">
         <Preview>
           <Avatar name="李敏" size={44} />
@@ -1136,12 +1065,13 @@ const TabsDoc: React.FC = () => {
 
   return (
     <DocShell
-      intro="选项卡：对齐官网 .tab-switcher 规范，默认采用极简下划线（line）风格 — 1px #D9D9D6 底轨 + 纯黑 #000000 激活条 + 24px 项间距与 -0.02em 字距；同时保留 4px 紧凑分段（pill）变体。"
+      intro="首页筛选栏使用 segmented 变体。通用内容页可继续使用 line 下划线或 pill 紧凑分段。"
       evolution="对齐 NutUI Tabs 的 items / value / onChange API，默认形态切换为官网极简下划线，补全 ARIA tablist 与 ←/→/Home/End 键盘导航。"
       api={[
         { name: 'items', type: `{ key: string; label: ReactNode; disabled?: boolean; count?: number; content?: ReactNode }[]`, def: '—', desc: '选项配置，content 渲染关联面板，count 渲染计数徽标' },
         { name: 'value / defaultValue / onChange', type: 'string', def: '首个可用项', desc: '受控 / 非受控激活键' },
-        { name: 'variant', type: `'line' | 'pill'`, def: `'line'`, desc: '官网默认极简下划线（line）或 4px 分段容器（pill）' },
+        { name: 'variant', type: `'line' | 'pill' | 'segmented'`, def: `'line'`, desc: '下划线、旧版紧凑分段或首页分段切换。' },
+        { name: 'segmentSize', type: "'category' | 'scene' | 'review'", def: 'category', desc: '三种首页分段栏尺寸。' },
         { name: 'ariaLabel', type: 'string', def: '—', desc: 'tablist 无障碍标签' },
       ]}
       code={`import { Tabs } from '@/components/merach-ui';
@@ -1335,6 +1265,7 @@ const PaginationDoc: React.FC = () => {
 /* --------------------------------- Dialog ---------------------------------- */
 
 const DialogDoc: React.FC = () => {
+  const [storeOpen, setStoreOpen] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [dangerOpen, setDangerOpen] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -1351,18 +1282,24 @@ const DialogDoc: React.FC = () => {
 
   return (
     <DocShell
-      intro="模态弹窗：对齐官网 .modal-card 规范 — 16px 圆角、最大宽度 520px、24px 内边距、0 24px 60px rgba(0,0,0,0.24) 强投影与 4px 遮罩模糊，支持 ESC 与焦点自动恢复。"
-      evolution="保留 NutUI Dialog 的 open / onConfirm / confirmLoading / danger API，尺寸与阴影 1:1 映射官网模态弹窗规范。"
+      intro="Dialog 使用 16px 面板圆角。商城弹窗宽度上限为 440px，通用确认框为 520px。两者均支持 Esc 与关闭后恢复焦点。"
+      evolution="商城弹窗保留右上角关闭按钮。搜索与菜单只显示内容区，套餐详情可加底部操作。"
       api={[
+        { name: 'preset', type: 'store', def: '—', desc: '商城弹窗最大宽度 440px，右上角关闭按钮 44px。' },
+        { name: 'showActions', type: 'boolean', def: 'true', desc: '菜单和搜索可关闭底部操作区' },
+        { name: 'closeLabel', type: 'string', def: '关闭', desc: '右上角关闭按钮的无障碍名称' },
         { name: 'open / onClose', type: 'boolean · () => void', def: '—', desc: '受控开关；ESC 与遮罩点击触发 onClose' },
         { name: 'title / description', type: 'ReactNode', def: '—', desc: '分别关联 aria-labelledby 和 aria-describedby' },
         { name: 'confirmText / cancelText', type: 'string', def: `'确定' / '取消'`, desc: '操作按钮文案' },
         { name: 'onConfirm / confirmLoading', type: '() => void · boolean', def: '—', desc: '确认回调与异步 loading' },
-        { name: 'danger', type: 'boolean', def: 'false', desc: '确认按钮切换为燃脂暖橙警示色' },
-        { name: 'showCancel', type: 'boolean', def: 'true', desc: '隐藏取消按钮（单确认场景）' },
+        { name: 'danger', type: 'boolean', def: 'false', desc: '确认按钮切换为危险操作红色' },
+        { name: 'showCancel', type: 'boolean', def: 'true', desc: '是否显示取消按钮' },
         { name: 'children', type: 'ReactNode', def: '—', desc: '自定义内容区' },
       ]}
       code={`import { Dialog } from '@/components/merach-ui';
+
+<Dialog preset="store" open={open} onClose={() => setOpen(false)}
+  title="Corner Gym" showCancel={false} confirmText="Add to Cart" />
 
 <Dialog
   open={open} onClose={() => setOpen(false)}
@@ -1373,6 +1310,11 @@ const DialogDoc: React.FC = () => {
 />
 <Dialog danger title="删除训练记录" description="删除后无法恢复，确认继续？" ... />`}
     >
+      <Section title="商城弹窗" note="面板圆角 16px，主操作高 46px、圆角 6px。仅演示关闭流程。">
+        <Button onClick={() => setStoreOpen(true)}>打开商城弹窗</Button>
+        <Dialog preset="store" open={storeOpen} onClose={() => setStoreOpen(false)}
+          title="Corner Gym" description="本地示例，点击按钮仅关闭弹窗。" showCancel={false} confirmText="Add to Cart" />
+      </Section>
       <Section title="弹窗触发">
         <Preview>
           <Button variant="primary" onClick={() => setConfirmOpen(true)}>
@@ -1408,14 +1350,16 @@ const DialogDoc: React.FC = () => {
 /* --------------------------------- Alert ----------------------------------- */
 
 const AlertDoc: React.FC = () => {
+  const [storeNotice, setStoreNotice] = useState(false);
   const [toastOpen, setToastOpen] = useState(false);
   const [dismissed, setDismissed] = useState(false);
 
   return (
     <DocShell
-      intro="警告与轻量通知：Alert 使用 6px 容器圆角 + 10% 语义淡底与细描边；Toast 完全对齐官网 .toast — 纯黑底白字 200px 胶囊（z-index: 120）与自动消隐。"
-      evolution="整合 NutUI Alert 与 Notify，Toast 收敛为官网黑底白字 200px 胶囊提示，保持极简克制的高对比度反馈。"
+      intro="Alert 用于页面内的提示。Toast 用于操作完成后的短时反馈。"
+      evolution="商城模式在底部显示纯文本胶囊，通用模式在顶部显示图标与关闭按钮。"
       api={[
+        { name: 'Toast.preset', type: 'store', def: '—', desc: '底部文字提示，预留安全区。' },
         { name: 'intent', type: `'info' | 'success' | 'warning' | 'danger'`, def: `'info'`, desc: '信息 / 成功 / 警示 / 危险（映射性能色板）' },
         { name: 'title / description', type: 'ReactNode', def: '—', desc: '标题与正文' },
         { name: 'closeable / onClose', type: 'boolean · () => void', def: 'false', desc: '关闭按钮与回调' },
@@ -1425,12 +1369,18 @@ const AlertDoc: React.FC = () => {
       ]}
       code={`import { Alert, Toast } from '@/components/merach-ui';
 
+<Toast preset="store" open={open} onClose={() => setOpen(false)} title="Added to bag" />
+
 <Alert intent="info" title="蓝牙未连接" description="连接 Q1S 后可同步训练数据。" closeable onClose={hide} />
 <Alert intent="warning" title="训练负荷过高" description="已连续训练 6 天，建议安排休息日。" />
 
 <Toast open={toastOpen} onClose={() => setToastOpen(false)}
   intent="success" title="固件更新成功" description="Q1S 已升级至 v2.3.1" />`}
     >
+      <Section title="商城轻提示" note="距底部 24px 并避开安全区，默认 3 秒后消失。">
+        <Button onClick={() => setStoreNotice(true)}>显示底部提示</Button>
+        <Toast preset="store" open={storeNotice} onClose={() => setStoreNotice(false)} title="本地演示，已加入购物袋" />
+      </Section>
       <Section title="四态警告">
         <Preview column>
           <Alert intent="info" title="蓝牙未连接" description="连接 Merach Q1S 后可同步训练数据与大屏排行。" />
@@ -1899,13 +1849,42 @@ const DOCS_REGISTRY: Record<MerachDocKey, React.FC> = {
   collapse: CollapseDoc,
   card: CardDoc,
   'product-card': ProductCardDoc,
+  CarouselControls: () => <ComponentDocs entry="CarouselControls" />,
+  CardRail: () => <ComponentDocs entry="CardRail" />,
+  MediaBanner: () => <ComponentDocs entry="MediaBanner" />,
+  AwardStrip: () => <ComponentDocs entry="AwardStrip" />,
+  FeatureCard: () => <ComponentDocs entry="FeatureCard" />,
+  BenefitCard: () => <ComponentDocs entry="BenefitCard" />,
+  ReviewCard: () => <ComponentDocs entry="ReviewCard" />,
+  ImageHotspots: () => <ComponentDocs entry="ImageHotspots" />,
+  BundlePicker: () => <ComponentDocs entry="BundlePicker" />,
+  StoreHeader: () => <ComponentDocs entry="StoreHeader" />,
+  StoreFooter: () => <ComponentDocs entry="StoreFooter" />,
+  SubscribeForm: () => <ComponentDocs entry="SubscribeForm" />,
 };
 
 export const MERACH_DOC_KEYS = Object.keys(DOCS_REGISTRY) as MerachDocKey[];
 
 export const MerachComponentDocs: React.FC<{ docKey: string }> = ({ docKey }) => {
+  const phone = useExamplePhone();
   if (!Object.hasOwn(DOCS_REGISTRY, docKey)) return null;
   const Doc = DOCS_REGISTRY[docKey as MerachDocKey];
-  return <Doc />;
+  const previews: Record<string, React.FC<{ phone: boolean }>> = {
+    tabs: SegmentedPreview, CarouselControls: CarouselControlsPreview, input: InputPreview,
+    SubscribeForm: SubscribeFormPreview, price: PricePreview, tag: TagPreview,
+  };
+  const LivePreview = previews[docKey];
+  return (
+    <Suspense fallback={<p>正在载入示例…</p>}>
+      {LivePreview && <LivePreview phone={phone} />}
+      <Doc />
+      {docKey === 'product-card' && (
+        <section className="mt-8">
+          <h2 className="mb-4 text-xl font-semibold">紧凑商品条 · compact</h2>
+          <ComponentDocs entry="ProductCard" />
+        </section>
+      )}
+    </Suspense>
+  );
 };
 

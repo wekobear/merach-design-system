@@ -141,7 +141,7 @@ export const HeroShowcaseCard: React.FC<HeroShowcaseCardProps> = ({
                       Components
                     </div>
                     <div className="mt-0.5 text-[10px] opacity-60">
-                      {lang === 'CN' ? '探索 78 项原子化组件' : 'Explore 78 Merach components'}
+                      {lang === 'CN' ? '探索原子化组件' : 'Explore Merach components'}
                     </div>
                   </div>
                   <ArrowUpRight className="h-3.5 w-3.5 opacity-60 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

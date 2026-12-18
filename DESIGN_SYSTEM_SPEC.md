@@ -1,8 +1,10 @@
 # Merach Design System 设计与研发规范
 
 > **版本**：v1.0（对齐 Merach 官网首页 `DESIGN_SPEC_V1` 与品牌 VI 终版）
+> **首页方案 3** 的基础变量、控件与交互见 [第 8.4 节](#84-首页方案-3) 和 [双端实测对照](docs/homepage-v3.md)。全库的默认 md 按钮已采用响应式高度与 6px 圆角。
+>
 > **适用范围**：Merach 麦瑞克官网、商城、运营活动页、Web 应用及 AI 辅助前端研发
-> **代码入口**：`@/components/merach-ui`（63 个公开 React + TypeScript 组件，零 `todo` 基础组件）
+> **代码入口**：`@/components/merach-ui`（75 个公开 React + TypeScript 组件，零 `todo` 基础组件）
 > **AI 速查与注册表**：[llms.txt](./llms.txt) · [manifest.json](./src/components/merach-ui/manifest.json)
 
 ---
@@ -15,16 +17,16 @@
 | --- | --- | --- |
 | **灵活（Flexible）** | 通过原子组合与插槽机制适配官网、商城、运动课程与营销活动，避免为单一业务硬编码特例组件。 | 统一 `className` / `style` 透传、受控与非受控双模式（`useControllableState`）、清晰插槽（`icon` / `extra` / `footer` / `action`）。 |
 | **降噪（Minimal）** | 摒弃花哨大圆角与高饱和大色块，以黑白灰中性空间衬托运动硬件质感与核心转化动作。 | 浅色以 `#FFFFFF` / `#F9F8F5` / `#F6F6F6` 构筑克制底色，星河蓝 `#14C3FF` 严格控制在 **≤ 6%** 面积。 |
-| **统一（Consistent）** | Design Tokens、Figma 源文件与 React 组件 1:1 映射，确保跨团队与 AI 生成代码高度一致。 | 全站强制共享 `src/index.css` CSS 变量、`MERACH` 常量、[llms.txt](./llms.txt) 与 [manifest.json](./src/components/merach-ui/manifest.json)。 |
+| **统一（Consistent）** | 按 Design Tokens 和 React 组件接口复用设计，已关联 Figma 的条目可对照源文件。 | 全站强制共享 `src/index.css` CSS 变量、`MERACH` 常量、[llms.txt](./llms.txt) 与 [manifest.json](./src/components/merach-ui/manifest.json)。 |
 
-### 1.2 五层原子设计体系（共 79 项规范）
+### 1.2 五层原子设计体系（共 91 项规范）
 
 ```text
 Atoms (10)       → Logo、Colors、Typography、Layout、Radius、Icon、Effects、Material、Image、Watermark
-Molecules (42)   → 通用按钮(3)、输入类(6)、选择类(12)、数据展示(6)、局部导航(5)、通知反馈(10)
-Organisms (22)   → 通用复合组件(16)、业务区块(6)
-Templates (3)    → Teaser 预热活动模版、EDM 电子邮件行销、Home page 首页物料
-Pages (2)        → Campaign 落地页、EDM 邮件完整稿
+Molecules (44)   → 通用按钮(3)、输入类(7)、选择类(12)、数据展示(6)、局部导航(6)、通知反馈(10)
+Organisms (32)   → 通用复合组件(16)、商城展示与导购(10)、业务区块(6)
+Templates (2)    → Teaser 预热活动模版、EDM 电子邮件行销
+Pages (3)        → Home page 首页方案 3、Campaign 落地页、EDM 邮件完整稿
 ```
 
 ---
@@ -85,7 +87,7 @@ Pages (2)        → Campaign 落地页、EDM 邮件完整稿
 - **OpenType 特性**：全局启用 `font-feature-settings: "cv02", "cv03", "cv04", "cv11"`；所有价格、时长、心率、卡路里、阻力档位、日期、表格数字、分页码必须加 `tabular-nums`（`font-variant-numeric: tabular-nums`）防止数字跳动。
 - **字重层级**：`400 Regular`（正文） / `500 Medium`（按钮、导航、标签） / `600 SemiBold`（小标题、卡片标题、数据强调） / `700 Bold`（营销主 KV 标题）。
 - **负字距规则**：大号展示标题与按钮/Tab 导航统一收紧字距 **`letter-spacing: -0.02em`**，增强工业级紧凑利落感。
-- **流式字号参考（官网首页）**：桌面端 `1280px–1920px` 采用 `clamp()` 流式字号（`--fs-700` Hero 主标题至 `--fs-50` 微标），正文基线 `14px`–`15px`（行高 `1.5`–`1.65`），行宽阅读区控制在 `45–65ch`。
+- **首页方案 3** 采用 `--merach-v3-h1`、`--merach-v3-title` 和 `--merach-v3-body`。正文基线为 14–16px，字号和行高均取整。md 按钮和首页分段栏用 600 字重、正常字距，首屏主标题手机用 500、桌面用 600。
 
 ---
 
@@ -95,33 +97,35 @@ Merach 视觉气质为**利落克制的专业运动工程美学**，严禁无节
 
 | 层级 | Token | 圆角值 | 适用组件与场景 |
 | --- | --- | --- | --- |
-| **微圆角 · 按钮与控件** | `--merach-radius-btn` | **`4px`** | `Button`（默认）、`Input`（表单）、`InputNumber`、`InputTag`、`Select`、`Cascader`、`DatePicker`、`TimePicker`、`ColorPicker`、`TreeSelect`、`Tag`（默认角标）、`Checkbox`、`Pagination`、`Tooltip`、`Menu` 选中块、内嵌媒体图 |
+| **翻页反馈** | `--merach-arrow-radius` | **`0px`** | `CarouselControls` 翻页箭头 |
+| **通用操作** | `--merach-radius-btn` | **`6px`** | 默认 md、首屏、套餐、品牌和弹窗操作按钮 |
+| **邮箱订阅** | `--merach-button-radius-subscribe`、`--merach-input-radius-subscribe` | **`8px`** | `Input` 和 `Button` 的 `subscribe` 场景 |
+| **微圆角 · 按钮与控件** | `--merach-radius-control` | **`4px`** | `Button`（sm、lg、场景、App）、`Input`（表单）、`InputNumber`、`InputTag`、`Select`、`Cascader`、`DatePicker`、`TimePicker`、`ColorPicker`、`TreeSelect`、`Tag`（默认角标）、`Checkbox`、`Pagination`、`Tooltip`、`Menu` 选中块、内嵌媒体图 |
 | **标准圆角 · 展台与卡片** | `--merach-radius-card` | **`6px`** | `Card`、`ProductCard`、`Alert`、`Notification`、`Upload` 拖拽区、`Table` / `List` / `Descriptions` / `Transfer` / `Calendar` / `Carousel` 容器、所有下拉与 `Popover` / `Popconfirm` 浮层面板 |
 | **大圆角 · 强浮层弹窗** | `--merach-radius-modal` | **`16px`** | `Dialog` 模态弹窗（`.modal-card`）、`Drawer` 顶部/底部抽屉外露角（左右侧抽屉贴边 `0px` 直角） |
-| **胶囊与正圆 · 特定交互** | `--merach-radius-pill` | **`200px` / `50%`** | `Search` 官网搜索栏、`Input shape="pill"` 邮件订阅框、`Tag shape="pill"` 搜索推荐词、`Toast` / `Message` 黑底白字轻提示、`Carousel` 圆形箭头、`Avatar` / `Badge` / `Switch` |
+| **胶囊与正圆 · 特定交互** | `--merach-radius-pill` | **`200px` / `50%`** | `Search` 通用胶囊搜索栏、`Input shape="pill"` 旧版邮件订阅框、`Tag shape="pill"` 搜索推荐词、`Toast` / `Message` 黑底白字轻提示、`Carousel` 圆形箭头、`Avatar` / `Badge` / `Switch` |
 
 > **关键约束**：
 > - **内圆角 ≤ 外圆角**：如 `ProductCard` 外层 `6px`，内部图片区与角标 `4px`。
-> - **等高按钮铁律**：所有 `Button` 变体（无论实心还是描边）必须保留 `border: 1px solid transparent`，确保实心按钮与描边按钮并排 **0px 高度差**。
+> - 通用按钮以 1px 边框对齐同尺寸的实心与描边操作。手机套餐的白色次操作为 40px，黑色主操作为 38px，分别遵循 HTML 的两条规则。
 
 ---
 
 ## 6. 布局、断点与间距节奏（Layout）
 
-### 6.1 五档响应式断点
+### 6.1 首页方案 3 断点与布局
 
-| 档位 | 视口区间 | 栅格列数 | 左右安全边距 | 列间距 | 适配要点 |
-| --- | --- | --- | --- | --- | --- |
-| **超大桌面** | `≥ 1920px` | 12 栏（内容最大 `1600px` 居中） | `160px` | `16px` | 锁定上限，防止超宽屏过度拉伸 |
-| **流式桌面（核心）** | `1280px – 1919px` | 12 栏流式 | `clamp(32px, 8.3333vw, 160px)` | `clamp(12px, 0.8333vw, 16px)` | 1440 / 1366 / 1280 平滑过渡 |
-| **紧凑桌面** | `1025px – 1279px` | 12 栏紧凑 | `32px` | `12px` | 压缩导航字号与工具栏间距 |
-| **平板 Pad** | `768px – 1024px` | 8 栏（双列卡片） | `24px` | `16px` | 切换抽屉导航，品类卡改 2 列 |
-| **移动端 MO** | `≤ 767px`（`390px` 基准） | 4 栏（单列堆叠） | `16px` | `12px` | 关键操作热区 **≥ `44×44px`** |
+| 视口宽度 | 常规单侧页边距 | 卡片间隔 | 章节间距 / 模块留白 |
+| --- | --- | --- | --- |
+| ≥ 1920px | 1920px 时为 240px，内容宽度上限 1440px | 20px | 160 / 96px |
+| 1680–1919px | 约 12.5%，按 4px 取整 | 20px | 160 / 96px |
+| 1280–1679px | 由 `--merach-v3-gutter` 计算 | 16px | 120 / 72px |
+| 768–1279px | 至少 24px | 12px | 96 / 56px |
+| ≤ 767px | 16px，390px 时内容宽 358px | 12px | 100 / 32px |
 
 ### 6.2 区块纵向节奏
 
-- 区块顶距：`--section-pt: clamp(64px, calc(12.5vw - 80px), 160px)`（`@1440px` 实算 `100px`）
-- 标题与内容间距：`--section-gap: clamp(22px, 2.0833vw, 40px)`（`@1440px` 实算 `30px`）
+章节与模块使用 `--merach-v3-section`、`--merach-v3-block`，常规卡片间隔用 `--merach-v3-gap`。间距均按 `--merach-v3-step` 的 4px 步长取整。列宽吸收剩余空间。手机关键操作保留至少 44 × 44px 触控范围。
 
 ---
 
@@ -149,11 +153,11 @@ Merach 视觉气质为**利落克制的专业运动工程美学**，严禁无节
 | 浮层下拉 | `40 – 50` | Dropdown、Select、Popover、Tooltip、DatePicker |
 | 吸顶导航 | `60` | 桌面 / 移动端 Sticky Header |
 | 模态与抽屉 | `100` | Dialog、Drawer、全屏搜索与灯箱预览 |
-| 全局轻提示 | `120` | Toast、Message / MessageList 顶部黑底胶囊 |
+| 全局轻提示 | `120` | Message / MessageList 顶部提示，商城 Toast 位于底部 |
 
 ---
 
-## 8. 组件库全景清单（63 个公开组件）
+## 8. 组件库全景清单（75 个公开组件）
 
 > 统一导入路径：`import { Button, Card, Table, ... } from '@/components/merach-ui';`
 > 应用入口需引入：`import './index.css';`
@@ -170,11 +174,11 @@ Merach 视觉气质为**利落克制的专业运动工程美学**，严禁无节
 
 | 分组 | 组件列表 | 关键设计约束 |
 | --- | --- | --- |
-| **通用按钮** | `Button`、`Link`、`Empty` | `Button` 默认 `4px`、内置 `1px` 透明边框、含 `white` / `outline-white` 深色 Hero 变体；`Link` 浅色品牌青 `#0077A8` |
-| **输入类** | `Input`、`InputNumber`、`Search`、`AutoComplete`、`InputTag`、`Upload` | 表单默认 `4px`，官网 `Search` 与订阅输入用 `200px` 暖白胶囊（`#F9F8F5`）；`Upload` 为 `6px` 虚线拖拽区 |
-| **选择类** | `Checkbox` / `CheckboxGroup`、`Radio` / `RadioGroup`、`Switch`、`Rate`、`Slider`、`Dropdown`、`Select`、`Cascader`、`TimePicker`、`DatePicker`、`ColorPicker`、`TreeSelect` | 触发器统一 `4px`，浮层面板统一 `6px` + Escape/点击外部关闭；数值、日期与时间全部 `tabular-nums` |
+| **通用按钮** | `Button`、`Link`、`Empty` | `Button` 默认 md 两端圆角 `6px`，手机高 38px、桌面高 44px，含 `white` / `outline-white` 深色 Hero 变体；`Link` 浅色品牌青 `#0077A8` |
+| **输入类** | `Input`、`InputNumber`、`Search`、`AutoComplete`、`InputTag`、`Upload`、`SubscribeForm` | 表单默认 `4px`，`Input preset="subscribe"` 和订阅按钮用 `8px`。官网 `Search` 与旧版订阅输入用 `200px` 暖白胶囊（`#F9F8F5`）；`Upload` 为 `6px` 虚线拖拽区 |
+| **选择类** | `Checkbox` / `CheckboxGroup`、`Radio` / `RadioGroup`、`Switch`、`Rate`、`Slider`、`Dropdown`、`Select`、`Cascader`、`TimePicker`、`DatePicker`、`ColorPicker`、`TreeSelect` | `RadioGroup variant="bundle"` 按套餐档位分列，选项圆角 `4px`。其他触发器使用 `4px`，浮层面板统一 `6px` + Escape/点击外部关闭；数值、日期与时间全部 `tabular-nums` |
 | **数据展示** | `Avatar`、`Badge`、`Tag`、`Progress`、`Price` | `Tag` 默认 `4px` 角标（可选 `pill`）；`Badge` 品牌实底配纯黑字；`Price` 促销价使用 AA 深暖橙 `#B93812` |
-| **局部导航** | `Tabs`、`Breadcrumb`、`Steps`、`Anchor`、`Pagination` | `Tabs` 默认官网极简下划线（`line`：`#D9D9D6` 底轨 + `#000000` 激活条）；`Anchor` `1px` 左轨 + `2px` 激活指示 |
+| **局部导航** | `Tabs`、`Breadcrumb`、`Steps`、`Anchor`、`Pagination`、`CarouselControls` | `Tabs` 默认官网极简下划线（`line`：`#D9D9D6` 底轨 + `#000000` 激活条）；`Anchor` `1px` 左轨 + `2px` 激活指示 |
 | **通知反馈** | `Dialog`、`Drawer`、`Alert`、`Toast`、`Message` / `MessageList`、`Notification`、`Popover`、`Popconfirm`、`Tooltip`、`Result`、`Skeleton` | `Dialog` `16px` / `max-w-[520px]`；`Drawer` 支持 `tone="dark"`（`#111111`）；`Toast`/`Message` 为 `200px` 黑底白字胶囊（`z-[120]`）；`Notification`/`Popover`/`Popconfirm` 为 `6px` 浮层 |
 
 ### 8.3 组织层 Organisms（复合组件与业务区块）
@@ -197,6 +201,37 @@ Merach 视觉气质为**利落克制的专业运动工程美学**，严禁无节
 | `Tree` | 完整 `role="tree"` / `roving-tabindex` 键盘树、父子联动勾选与连接线模式 |
 | `Calendar` | 运动打卡月历（`6px` 容器、周一首列、多色调事件胶囊 / 紧凑圆点、`4px` 黑底选中日） |
 
+### 8.4 首页方案 3
+
+整页预览只放在页面层。组件文档仅展示本组件的用法与交互。首页通过 `preset`、`variant` 和 `.mv3-` 样式按需启用浅色主题。内容由调用方传入，图片裁切、示例价格和页面跳转留在 [页面示例](src/components/v3/HomepageDemo.tsx)。一次渲染一个 H1，模块用 H2，卡片及热点说明用 H3。
+
+| 设计变量或控件 | 手机 390px | 桌面 1920px |
+| --- | --- | --- |
+| 内容宽 / `--merach-v3-gutter` | 358 / 16px | 1440 / 240px |
+| `--merach-v3-section` / `--merach-v3-block` / `--merach-v3-gap` | 100 / 32 / 12px | 160 / 96 / 20px |
+| Inter 首屏 H1、常规 H2 字号与行高 | 32/36、32/32px | 56/68、48/58px |
+| 通用 `Button` md 高度 / 圆角 | 38 / 6px | 44 / 6px |
+| `hero`、`bundle` 主操作、`brand` 高度，圆角 6px | 38 / 38 / 38px | 46 / 56 / 48px |
+| `bundle` 白色次操作高度 / 圆角 | 40 / 6px | 56 / 6px |
+| `scene`、`app` 高度，圆角 4px | 48 / 48px | 47 / 56px |
+| `subscribe` 输入框和按钮高度，圆角 8px | 53 / 42px | 60 / 60px |
+| `dialog` 操作高度 / 圆角 | 46 / 6px | 46 / 6px |
+| `nav` 按钮 / 图标边长，按钮圆角 0px | 44 / 21px | 44 / 24px |
+| `Search preset="store"` 高度 / 圆角 | 45 / 4px | 45 / 4px |
+| `Avatar` 直径与 `Rate` 五星尺寸，`preset="review"` | 30px，55 × 9px | 35px，65 × 11px |
+| 场景卡 / 评价卡圆角 | 4 / 8px | 6 / 6px |
+| `Tabs variant="segmented"` 分类 / 场景 / 评价 | 宽 225 / 315 / 234px | 宽 246 / 342 / 246px |
+
+- `Button` 的 `--merach-button-height` 和 `--merach-button-radius` 直接用于默认 md。`shape="rounded"` 固定 4px，`shape="pill"` 固定 200px。指定 `preset` 时场景规格优先。App 跳转用 `Link preset="app"` 保留 `href` 语义。
+- 布局在 767 / 768px 切换。内外边距和间隔使用 `--merach-v3-step` 的整数倍（4px），弹性余量由列宽吸收。字号、行高和固定尺寸取整。固定圆角为 2px 的倍数，`--merach-v3-radius-sm/md/lg` 分别为 4 / 6 / 8px，弹窗沿用 16px。圆形热点、头像、播放键保留轮廓。
+- 分类、场景和评价的分段栏以 `segmentSize` 区分。文字 `#080A0F`，白底跟随选中项，悬停只改光标。`CarouselControls` 箭头图标 24px，方底 40px，命中区 44px，悬停 `#E9EDF0`，按下 `#14C3FF`，键盘内描边 2px、`#0077A8`。
+- `CardRail` 组合 `FeatureCard`、`BenefitCard` 或 `ReviewCard`。静置无投影。器械卡放大图片，场景卡反馈在按钮上，权益卡变更底色、图标和描边，优惠卡反馈在箭头方框，指南仅改变箭头颜色。`ProductCard variant="compact"` 独立响应详情点击。
+- `MediaBanner` 复用 `Carousel`。`ImageHotspots` 脉冲 2 秒，`AwardStrip` 每组 28 秒，悬停和聚焦时暂停滚动。偏好减弱动态效果时关闭自动动画。
+- `BundlePicker` 用 `RadioGroup variant="bundle"` 组合 `Radio` 的 `tierLabel`、正文和 `amount`，按所选项同步图片、参数、价格和清单。`Price preset="bundle"` 通过 `tag` 放置 `Tag preset="savings"`（6px），图片折扣用 `Tag preset="discount"`（4px）。V3 小字促销色与桌面划线价的对比度限制见[实测记录](docs/homepage-v3.md)。
+- `Dialog preset="store"` 面板上限 440px，圆角 16px，右上角关闭键 44px。`showActions={false}` 适用于搜索和菜单。`Toast preset="store"` 置于底部安全区上方 24px。
+- `Badge preset="bag"` 高 16px，数字 0 隐藏。`InputNumber preset="bag"` 组合框 46px 高、圆角 4px，内部加减按钮 44px。
+- `StoreHeader` 和 `StoreFooter` 接收分组导航、搜索数据、操作与插槽。`SubscribeForm` 输入框与提交按钮间隔 8px，按钮水平内边距 20px。提交使用外部 `onSubscribe`，等待时阻止重复提交。
+
 ---
 
 ## 9. 团队协作、AI 调用与审核验收流程
@@ -211,9 +246,9 @@ Merach 视觉气质为**利落克制的专业运动工程美学**，严禁无节
 
 ### 9.2 规范状态流转与上线验收清单
 
-- **状态定义**：`todo（待建）` → `review（待审核）` → `done（已完成）`。目前所有新补充的基础规范（Layout / Radius / Effects）与 58 个交互组件页均标记为 **`待审核`**，经设计负责人逐项核对视觉与交互后即可切为 `done`。
+- **状态定义**：`todo（待建）` → `review（待审核）` → `done（已完成）`。首页方案 3 的新增组件与页面在目录中标记为 **`待审核`**，经设计负责人逐项核对视觉与交互后即可切为 `done`。
 - **上线自检清单**：
-  - [ ] 圆角是否严守 `4px / 6px / 16px / 200px` 体系且无外小内大？
+  - [ ] 圆角是否符合默认规范或第 8.4 节的组件要求？
   - [ ] 浅色与暗色主题下，所有可读文本与交互按钮是否达到 WCAG 2.1 AA（`≥ 4.5:1`）？
   - [ ] 星河蓝 `#14C3FF` 占比是否 `≤ 6%`，且其上文字是否为纯黑 `#000000`？
   - [ ] 所有数字、价格、日期、时间、计数是否启用 `tabular-nums`？

@@ -107,7 +107,7 @@ export const Notification: React.FC<MerachNotificationProps> = ({
         }
       }}
       className={cn(
-        'pointer-events-auto flex w-[min(92vw,380px)] gap-3 rounded-[6px] border border-[var(--merach-gray-3)] bg-[var(--overlay)] p-4 shadow-[var(--merach-shadow-modal)]',
+        'pointer-events-auto flex w-[min(92vw,380px)] max-w-full gap-3 rounded-[6px] border border-[var(--merach-gray-3)] bg-[var(--overlay)] p-4 shadow-[var(--merach-shadow-modal)]',
         !inline && animate,
         className,
       )}
@@ -125,7 +125,7 @@ export const Notification: React.FC<MerachNotificationProps> = ({
         {description && (
           <div className="mt-1 text-[13px] leading-relaxed text-[var(--foreground)]/80">{description}</div>
         )}
-        {action && <div className="mt-3 flex items-center gap-2">{action}</div>}
+        {action && <div className="mt-3 flex flex-wrap items-center gap-2">{action}</div>}
       </div>
       {closeable && (
         <button

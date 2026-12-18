@@ -49,7 +49,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ open, onClose, onNavig
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="搜索 78+ Merach 原子、分子、组织、模板或页面..."
+            placeholder="搜索 Merach 组件、规范、模板或页面…"
             className="w-full bg-transparent text-[14px] text-[var(--foreground)] placeholder:text-[var(--muted-subtle)] focus:outline-none"
           />
           <button

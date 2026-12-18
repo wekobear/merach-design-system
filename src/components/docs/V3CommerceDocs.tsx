@@ -1,0 +1,123 @@
+import { useLayoutEffect, useRef, useState } from 'react';
+import { Input, Price, Switch, Tag } from '../merach-ui';
+import { CodeBlock, Section } from '../MerachComponentDocs';
+import './v3-commerce.css';
+
+interface ViewportProps { phone: boolean }
+
+export function PricePreview({ phone }: ViewportProps) {
+  const [original, setOriginal] = useState(true);
+  const [savings, setSavings] = useState(true);
+  const [decimals, setDecimals] = useState(true);
+  const code = [
+    `import { ${savings ? 'Price, Tag' : 'Price'} } from '@/components/merach-ui';`,
+    '',
+    '<Price preset="bundle" price={399} symbol="$"',
+    original && '  originalPrice={498}',
+    !decimals && '  digits={0}',
+    savings && '  tag={<Tag preset="savings">Save $99</Tag>}',
+    '/>',
+  ].filter(line => line !== false).join('\n');
+
+  return (
+    <div className="v3-commerce-doc">
+      <Section
+        title="首页方案 3 · 套餐价格"
+        note={'preset="bundle" 让货币符号、整数与小数等大显示。节省金额由调用方传入。'}
+      >
+        <div className="v3-commerce-tray" aria-live="polite">
+          <Price
+            preset="bundle"
+            price={399}
+            symbol="$"
+            originalPrice={original ? 498 : undefined}
+            digits={decimals ? 2 : 0}
+            tag={savings && <Tag preset="savings">Save $99</Tag>}
+          />
+        </div>
+        <div className="v3-commerce-options">
+          <Switch label="划线原价" checked={original} onChange={setOriginal} />
+          <Switch label="节省标签" checked={savings} onChange={setSavings} />
+          <Switch label="两位小数" checked={decimals} onChange={setDecimals} />
+        </div>
+        <table className="v3-commerce-spec" aria-label="套餐价格双端基准，单位为像素">
+          <thead>
+            <tr><th>基准 (px)</th><th>现价字号</th><th>原价字号</th><th>间距</th><th>最小高度</th></tr>
+          </thead>
+          <tbody>
+            <tr aria-current={phone}><th scope="row">手机 390</th><td>24</td><td>20</td><td>8</td><td>45</td></tr>
+            <tr aria-current={!phone}><th scope="row">桌面 1920</th><td>28</td><td>24</td><td>12</td><td>60</td></tr>
+          </tbody>
+        </table>
+      </Section>
+      <CodeBlock code={code} />
+    </div>
+  );
+}
+
+const tagExamples = {
+  savings: { text: 'Save $99', label: '节省金额', radius: 6 },
+  discount: { text: '20% OFF', label: '图片折扣', radius: 4 },
+};
+
+type Promo = keyof typeof tagExamples;
+
+function TagSample({ preset, text, onChange }: { preset: Promo; text: string; onChange: (text: string) => void }) {
+  const example = tagExamples[preset];
+  const tray = useRef<HTMLDivElement>(null);
+  const [size, setSize] = useState('');
+  useLayoutEffect(() => {
+    const tag = tray.current?.firstElementChild;
+    if (!(tag instanceof HTMLElement)) return;
+    const observer = new ResizeObserver(() => setSize(`${tag.offsetWidth} × ${tag.offsetHeight} px`));
+    observer.observe(tag);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <div className="v3-commerce-sample">
+      <div className="v3-commerce-tray" ref={tray}>
+        <Tag preset={preset}>{text || example.text}</Tag>
+      </div>
+      <p>{size} · 圆角 {example.radius}px</p>
+      <Input
+        label={`${example.label} · ${preset}`}
+        size="lg"
+        value={text}
+        placeholder={example.text}
+        onChange={onChange}
+      />
+    </div>
+  );
+}
+
+export function TagPreview({ phone }: ViewportProps) {
+  const [savings, setSavings] = useState(tagExamples.savings.text);
+  const [discount, setDiscount] = useState(tagExamples.discount.text);
+  const code = `import { Tag } from '@/components/merach-ui';
+
+<>
+  <Tag preset="savings">{${JSON.stringify(savings || tagExamples.savings.text)}}</Tag>
+  <Tag preset="discount">{${JSON.stringify(discount || tagExamples.discount.text)}}</Tag>
+</>`;
+
+  return (
+    <div className="v3-commerce-doc">
+      <Section title="首页方案 3 · 促销标签" note="修改文案可查看标签的实际宽高。清空输入会恢复示例文案。">
+        <div className="v3-commerce-samples">
+          <TagSample preset="savings" text={savings} onChange={setSavings} />
+          <TagSample preset="discount" text={discount} onChange={setDiscount} />
+        </div>
+        <table className="v3-commerce-spec" aria-label="促销标签双端字号和行高，单位为像素">
+          <thead>
+            <tr><th>字号 / 行高 (px)</th><th>节省金额</th><th>图片折扣</th></tr>
+          </thead>
+          <tbody>
+            <tr aria-current={phone}><th scope="row">手机 390</th><td>12 / 14</td><td>16 / 23</td></tr>
+            <tr aria-current={!phone}><th scope="row">桌面 1920</th><td>16 / 19</td><td>20 / 23</td></tr>
+          </tbody>
+        </table>
+      </Section>
+      <CodeBlock code={code} />
+    </div>
+  );
+}

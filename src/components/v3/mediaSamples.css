@@ -1,0 +1,17 @@
+.mv3-sample-awards li > span > span { width: round(100% * 5 / 6, 1px); aspect-ratio: 1; }
+.mv3-sample-awards span.mv3-idea {
+  width: round(100% * 11 / 12, 1px);
+  height: round(100% * 69 / 96, 1px);
+  background: url("/assets/home-v3/award-idea.png") 3.1% 93% / 360.36% 117.24% no-repeat;
+}
+.mv3-reddot { background: url("/assets/home-v3/award-reddot.png") 0 0 / 206.61% 168.6% no-repeat; }
+.mv3-good {
+  background: url("/assets/home-v3/award-gooddesign.svg") center/contain no-repeat;
+  mask: url("/assets/home-v3/award-gooddesign-mask.svg") center/contain no-repeat;
+}
+@media (max-width: 767px) {
+  .mv3-good {
+    background-image: url("/assets/home-v3/v3/b8eccc6e6c3e873e.svg");
+    mask-image: url("/assets/home-v3/v3/f2b270e5b40ad0e5.svg");
+  }
+}

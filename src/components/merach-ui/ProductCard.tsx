@@ -33,6 +33,8 @@ export interface MerachProductMetric {
 }
 
 export interface MerachProductCardProps extends MerachCommonProps {
+  /** Default commerce card, including price and optional cart controls. */
+  variant?: 'default';
   title: string;
   subtitle?: string;
   /** Corner badge text (e.g. 新品 / 限时直降). */
@@ -56,7 +58,31 @@ export interface MerachProductCardProps extends MerachCommonProps {
 
 const IMAGE_TONE = `radial-gradient(120% 100% at 85% 20%, rgba(20, 195, 255, 0.28) 0%, rgba(255, 255, 255, 0) 60%), var(--surface-secondary)`;
 
-export const ProductCard: React.FC<MerachProductCardProps> = ({
+/** The compact recommendation is a single detail action, with no price or cart controls. */
+export interface MerachProductStripProps extends Pick<MerachProductCardProps,
+  'title' | 'subtitle' | 'detailText' | 'image' | 'style' | 'className'> {
+  variant: 'compact';
+  onDetail: () => void;
+}
+
+export const ProductCard: React.FC<MerachProductCardProps | MerachProductStripProps> = (props) => {
+  if (props.variant !== 'compact') return <StandardProductCard {...props} />;
+  const { title, subtitle, detailText = '查看详情', image, onDetail, className, style } = props;
+  return (
+    <button
+      type="button"
+      className={cn('mv3-product-strip', className)}
+      style={style}
+      onClick={onDetail}
+    >
+      {image && <span className="mv3-product-thumb">{image}</span>}
+      <span>{title}{subtitle && <><br />{subtitle}</>}</span>
+      <span className="mv3-product-more">{detailText}</span>
+    </button>
+  );
+};
+
+const StandardProductCard: React.FC<MerachProductCardProps> = ({
   title,
   subtitle,
   badge,

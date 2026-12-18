@@ -1,7 +1,19 @@
 @import "tailwindcss";
+@import "./components/merach-ui/controls-v3.css";
+@import "./components/merach-ui/media-v3.css";
+@import "./components/merach-ui/cards-v3.css";
+@import "./components/merach-ui/commerce-v3.css";
+@import "./components/merach-ui/shell-v3.css";
 @source not "../README.md";
 @source not "../llms.txt";
 @source not "./components/merach-ui/manifest.json";
+/* The docs can select a reference viewport. Outside the docs only the real media query applies. */
+@custom-variant merach-phone {
+  @media (max-width: 767px) {
+    :where(:root:not([data-merach-viewport])) { @slot; }
+  }
+  :where([data-merach-viewport="phone"]) { @slot; }
+}
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
@@ -48,7 +60,8 @@
   --merach-gray-5: #b1b3b3;
   --merach-gray-6: #97999b;
   --merach-gray-7: #5f646a;
-  --merach-radius-btn: 4px;
+  --merach-radius-control: 4px;
+  --merach-radius-btn: 6px;
   --merach-radius-card: 6px;
   --merach-radius-modal: 16px;
   --merach-radius-pill: 200px;
@@ -303,4 +316,138 @@ body {
 @keyframes merach-slide-down {
   from { transform: translateY(-16px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
+}
+
+
+/* Shared responsive control and homepage tokens. */
+@font-face {
+  font-family: "Merach Inter";
+  src: url("./fonts/inter-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --merach-v3-font: "Merach Inter", var(--font-sans);
+  --merach-v3-ink: #101820;
+  --merach-v3-focus: #0077a8;
+  --merach-v3-ice: #f5fbff;
+  --merach-v3-heading: #333;
+  --merach-v3-track: #f7f7f7;
+  --merach-v3-track-scene: #f0f0f0;
+  --merach-v3-option: #080a0f;
+  --merach-v3-hover: #e9edf0;
+  --merach-v3-dot: #d9d9d9;
+  --merach-v3-radius-sm: var(--merach-radius-control);
+  --merach-v3-radius-md: var(--merach-radius-card);
+  --merach-v3-radius-lg: 8px;
+  --merach-button-height: 44px;
+  --merach-button-padding: 20px;
+  --merach-button-line: 20px;
+  --merach-button-radius: var(--merach-radius-btn);
+  --merach-button-radius-cta: var(--merach-button-radius);
+  --merach-button-radius-subscribe: var(--merach-v3-radius-lg);
+  --merach-button-height-phone: 38px;
+  --merach-button-height-hero: 46px;
+  --merach-button-height-bundle: 56px;
+  --merach-button-height-bundle-secondary: var(--merach-button-height-bundle);
+  --merach-button-height-brand: 48px;
+  --merach-button-height-scene: 47px;
+  --merach-button-height-app: 56px;
+  --merach-button-height-subscribe: 60px;
+  --merach-button-width-subscribe: 91px;
+  --merach-button-height-dialog: 46px;
+  --merach-button-nav-icon: round(clamp(19px, 1.25vw, 24px), 1px);
+  --merach-v3-dialog-copy: #5f646a;
+  --merach-v3-dialog-border: #d9d9d6;
+  --merach-v3-toast-shadow: 0 12px 30px rgb(0 0 0 / 25%);
+  --merach-input-height-subscribe: 60px;
+  --merach-input-padding-subscribe: 20px;
+  --merach-input-radius-subscribe: var(--merach-v3-radius-lg);
+  --merach-arrow-radius: 0px;
+  --merach-arrow-size: 40px;
+  --merach-arrow-icon: 24px;
+  --merach-v3-h1: round(max(32px, 56 * var(--merach-v3-unit)), 1px);
+  --merach-v3-h1-line: round(1.21em, 1px);
+  --merach-v3-h1-weight: 600;
+  --merach-v3-title-line: round(1.2em, 1px);
+  --merach-v3-price-size: round(clamp(21px, 100vw * 28 / 1920, 28px), 1px);
+  --merach-v3-strike-size: round(clamp(18px, 100vw / 80, 24px), 1px);
+  --merach-v3-discount-size: round(clamp(16px, 100vw / 96, 20px), 1px);
+  --merach-v3-step: 4px;
+  --merach-v3-hit: 44px;
+  --merach-v3-unit: min(100vw / 1920, 1px);
+  --merach-v3-gutter: max(24px, round(min(12.5vw, 30vw - 252px), var(--merach-v3-step)), round(up, 50vw - 720px, var(--merach-v3-step)));
+  --merach-v3-section: 160px;
+  --merach-v3-block: 96px;
+  --merach-v3-gap: 20px;
+  --merach-v3-title: round(clamp(32px, 2.5vw, 48px), 1px);
+  --merach-v3-lead: round(clamp(18px, 1.25vw, 24px), 1px);
+  --merach-v3-body: round(clamp(14px, 100vw / 120, 16px), 1px);
+}
+@media (max-width: 1679px) {
+  :root { --merach-v3-section: 120px; --merach-v3-block: 72px; --merach-v3-gap: 16px; }
+}
+@media (max-width: 1279px) {
+  :root { --merach-v3-section: 96px; --merach-v3-block: 56px; --merach-v3-gap: 12px; }
+}
+@media (max-width: 767px) {
+  :root { --merach-v3-gutter: 16px; --merach-v3-section: 100px; --merach-v3-block: 32px; }
+}
+@media (max-width: 374px) {
+  :root { --merach-v3-title: 28px; }
+}
+/* Resolve the same tokens for the page and the unscaled component examples. */
+:root[data-merach-viewport="desktop"] {
+  --merach-button-nav-icon: 24px;
+  --merach-v3-unit: 1px;
+  --merach-v3-gutter: 240px;
+  --merach-v3-gap: 20px;
+  --merach-v3-section: 160px;
+  --merach-v3-block: 96px;
+  --merach-v3-body: 16px;
+  --merach-v3-title: 48px;
+  --merach-v3-price-size: 28px;
+  --merach-v3-strike-size: 24px;
+  --merach-v3-discount-size: 20px;
+}
+:root[data-merach-viewport="phone"] {
+  --merach-v3-gutter: 16px;
+  --merach-v3-gap: 12px;
+  --merach-v3-section: 100px;
+  --merach-v3-block: 32px;
+  --merach-v3-title: 32px;
+  --merach-v3-body: 14px;
+}
+@variant merach-phone {
+  &:root {
+    --merach-button-height: var(--merach-button-height-phone);
+    --merach-button-padding: 12px;
+    --merach-button-line: 18px;
+    --merach-button-nav-icon: 21px;
+    --merach-button-height-hero: var(--merach-button-height-phone);
+    --merach-button-height-bundle: var(--merach-button-height-phone);
+    --merach-button-height-bundle-secondary: 40px;
+    --merach-button-height-brand: var(--merach-button-height-phone);
+    --merach-button-height-scene: 48px;
+    --merach-button-height-app: 48px;
+    --merach-button-height-subscribe: 42px;
+    --merach-button-width-subscribe: 87px;
+    --merach-input-height-subscribe: 53px;
+    --merach-input-padding-subscribe: 16px;
+    --merach-v3-h1: 32px;
+    --merach-v3-h1-line: 36px;
+    --merach-v3-h1-weight: 500;
+    --merach-v3-title-line: 1;
+    --merach-v3-price-size: 24px;
+    --merach-v3-strike-size: 20px;
+    --merach-v3-discount-size: 16px;
+  }
+}
+.mv3-wrap { margin-inline: var(--merach-v3-gutter); container-type: inline-size; }
+:where(.mv3-heading) {
+  color: var(--merach-v3-heading);
+  font: 500 var(--merach-v3-title)/var(--merach-v3-title-line) var(--merach-v3-font);
+}
+@variant merach-phone {
+  :where(.mv3-heading) { color: var(--merach-black); }
 }

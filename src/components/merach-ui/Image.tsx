@@ -18,8 +18,8 @@ const FIT_CLASS: Record<MerachImageFit, string> = {
 
 const RADIUS_CLASS: Record<MerachImageRadius, string> = {
   none: '',
-  sm: 'rounded-[4px]',
-  md: 'rounded-[6px]',
+  sm: 'rounded-[var(--merach-radius-control)]',
+  md: 'rounded-[var(--merach-radius-card)]',
   full: 'rounded-full',
 };
 

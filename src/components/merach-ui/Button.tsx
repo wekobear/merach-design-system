@@ -2,7 +2,7 @@ import type { ButtonHTMLAttributes, CSSProperties, ReactNode } from 'react';
 import { LoaderCircle } from 'lucide-react';
 import { cn, type MerachSize } from './utils';
 
-/* Homepage actions use a 4px radius by default and a 200px radius for pill buttons. A 1px border keeps solid and outline variants the same height. */
+/* The regular md button follows the viewport. Named presets follow their own HTML measurements. */
 
 export type MerachButtonVariant =
   | 'primary'
@@ -15,17 +15,20 @@ export type MerachButtonVariant =
   | 'ghost'
   | 'danger';
 
+export type MerachButtonPreset = 'hero' | 'bundle' | 'brand' | 'scene' | 'app' | 'subscribe' | 'dialog' | 'nav';
 export type MerachButtonShape = 'default' | 'pill' | 'rounded';
 export type MerachButtonType = NonNullable<ButtonHTMLAttributes<HTMLButtonElement>['type']>;
 
 export interface MerachButtonProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'className'> {
-  /** @default "primary" */
+  /** V3 layout preset. Overrides size and shape only when specified. */
+  preset?: MerachButtonPreset;
+  /** Defaults to primary, or ghost for navigation tools. */
   variant?: MerachButtonVariant;
   /** @default "md" */
   size?: MerachSize;
   /**
-   * `default` = 4px (homepage CTA); `rounded` also renders 4px. `pill` renders 200px.
+   * `default` follows the size and viewport. `rounded` keeps 4px, `pill` keeps 200px.
    * @default "default"
    */
   shape?: MerachButtonShape;
@@ -53,9 +56,9 @@ export interface MerachButtonProps
 }
 
 const SIZE_CLASSES: Record<MerachSize, string> = {
-  sm: 'min-h-8 gap-1.5 px-4 py-1.5 text-[13px]',
-  md: 'min-h-10 gap-2 px-5 py-2.5 text-[14px]',
-  lg: 'min-h-12 gap-2 px-7 py-3 text-[15px]',
+  sm: 'merach-button-sm min-h-8 gap-2 px-4 py-1 text-[13px] leading-4',
+  md: 'merach-button-md gap-2 whitespace-normal [overflow-wrap:anywhere]',
+  lg: 'min-h-12 gap-2 px-7 py-3 text-[15px] leading-5',
 };
 
 const ICON_SIZE: Record<MerachSize, string> = {
@@ -70,7 +73,7 @@ const VARIANT_CLASSES: Record<MerachButtonVariant, string> = {
     'border-transparent bg-black text-white hover:opacity-[0.88] dark:bg-white dark:text-black',
   // 星河蓝品牌转化 — WCAG AAA 10.3:1（纯黑文字），严格遵守 ≤6% 占比
   brand:
-    'border-transparent bg-[#14C3FF] text-black hover:opacity-[0.88]',
+    'border-transparent bg-[var(--merach-primary)] text-black hover:opacity-[0.88]',
   // 深色 Hero/Banner 实心白 (.btn-white)
   white:
     'border-transparent bg-white text-black hover:opacity-[0.88]',
@@ -91,7 +94,8 @@ const VARIANT_CLASSES: Record<MerachButtonVariant, string> = {
 };
 
 export const Button: React.FC<MerachButtonProps> = ({
-  variant = 'primary',
+  preset,
+  variant = preset === 'nav' ? 'ghost' : 'primary',
   size = 'md',
   shape = 'default',
   loading = false,
@@ -112,12 +116,16 @@ export const Button: React.FC<MerachButtonProps> = ({
       type={type}
       disabled={isDisabled}
       aria-busy={loading || undefined}
+      data-v3-tone={preset ? variant : undefined}
       className={cn(
-        'relative select-none items-center justify-center whitespace-nowrap border font-medium leading-[1.3] tracking-[-0.02em]',
+        'relative select-none items-center justify-center border',
+        !preset && size !== 'md' && 'whitespace-nowrap font-medium tracking-[-0.02em]',
         'transition-[opacity,background-color,border-color,transform] duration-200 ease-out active:scale-[0.98]',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14C3FF]',
-        SIZE_CLASSES[size],
-        shape === 'pill' ? 'rounded-[200px]' : 'rounded-[4px]',
+        preset === 'nav' ? 'mv3-store-tool' : preset ? 'mv3-cta mv3-cta-' + preset : SIZE_CLASSES[size],
+        !preset && (shape === 'pill' ? 'rounded-[var(--merach-radius-pill)]'
+          : size === 'md' && shape === 'default' ? 'rounded-[var(--merach-button-radius)]'
+          : 'rounded-[var(--merach-radius-control)]'),
         VARIANT_CLASSES[variant],
         block ? 'flex w-full' : 'inline-flex',
         isDisabled && 'pointer-events-none cursor-not-allowed opacity-40',
@@ -135,7 +143,7 @@ export const Button: React.FC<MerachButtonProps> = ({
           </span>
         )
       )}
-      {children}
+      {preset && typeof children === 'string' ? <span className="mv3-label">{children}</span> : children}
       {!loading && iconRight && (
         <span className={cn('inline-flex items-center', ICON_SIZE[size])} aria-hidden>
           {iconRight}

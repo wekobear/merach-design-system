@@ -122,18 +122,18 @@ export const DesignTokensView: React.FC<DesignTokensViewProps> = ({
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="rounded-[12px] bg-[var(--background)] p-4">
             <div className="text-[12px] font-mono text-[var(--muted)]">--radius</div>
-            <div className="mt-1 text-[18px] font-semibold">8px / 12px / 16px</div>
-            <div className="mt-1 text-[12px] text-[var(--muted)]">导航项 8px · 表单 12px · 卡片 16px · 按钮胶囊 9999px</div>
+            <div className="mt-1 text-[18px] font-semibold">4px / 6px / 8px / 16px</div>
+            <div className="mt-1 text-[12px] text-[var(--muted)]">场景按钮 4px · 首屏按钮 6px · 订阅 8px · 弹窗 16px</div>
           </div>
           <div className="rounded-[12px] bg-[var(--background)] p-4">
             <div className="text-[12px] font-mono text-[var(--muted)]">Typography</div>
-            <div className="mt-1 text-[18px] font-semibold">Inter · 30px / 18.75px</div>
-            <div className="mt-1 text-[12px] text-[var(--muted)]">紧凑标题字距 (-0.022em)，正文 15px 舒适行高</div>
+            <div className="mt-1 text-[18px] font-semibold">Inter · 32px / 56px</div>
+            <div className="mt-1 text-[12px] text-[var(--muted)]">首屏标题行高为手机 36px，桌面 68px</div>
           </div>
           <div className="rounded-[12px] bg-[var(--background)] p-4">
             <div className="text-[12px] font-mono text-[var(--muted)]">Elevation</div>
-            <div className="mt-1 text-[18px] font-semibold">3-Layer Soft Shadow</div>
-            <div className="mt-1 text-[12px] text-[var(--muted)]">极低透明度多层叠加，告别生硬边框线</div>
+            <div className="mt-1 text-[18px] font-semibold">静置无阴影</div>
+            <div className="mt-1 text-[12px] text-[var(--muted)]">权益卡用描边和底色，指南卡仅箭头变色</div>
           </div>
         </div>
       </section>

@@ -20,10 +20,13 @@ import { DOCS_PICKERS } from './docs/MerachDocsPickers';
 import { DOCS_FEEDBACK_NAV } from './docs/MerachDocsFeedbackNav';
 import { DOCS_ORGANISMS_A } from './docs/MerachDocsOrganismsA';
 import { DOCS_ORGANISMS_B } from './docs/MerachDocsOrganismsB';
-import type { AccentKey } from '../data/navigation';
+import type { AccentKey, Platform } from '../data/navigation';
+import { ViewportToolbar } from './docs/ExampleViewport';
+import { IconSpecView, MaterialSpecView } from './docs/V3VisualAssets';
 
 /** Doc keys served by the Merach UI component library playground. */
 const COMPONENT_DOC_KEYS = new Set<string>(MERACH_DOC_KEYS);
+const HomepageDocs = React.lazy(() => import('./v3/HomepageDocs'));
 
 const EXTENDED_DOCS: Record<string, React.FC> = {
   ...DOCS_MEDIA_INPUT,
@@ -242,6 +245,7 @@ export const CatalogOverview: React.FC<CatalogOverviewProps> = ({ onSelectItem }
 };
 
 interface CatalogItemDetailProps {
+  onPlatformChange: (platform: Platform) => void;
   item: SidebarItem;
   onNavigate: (id: string) => void;
   accent: AccentKey;
@@ -253,6 +257,7 @@ interface CatalogItemDetailProps {
 export const CatalogItemDetail: React.FC<CatalogItemDetailProps> = ({
   item,
   onNavigate,
+  onPlatformChange,
   accent,
   onSelectAccent,
   dark,
@@ -335,10 +340,18 @@ export const CatalogItemDetail: React.FC<CatalogItemDetailProps> = ({
           {item.description ||
             `Merach Design System ${LAYER_LABELS[item.layer]}${item.subGroup ? ` · ${item.subGroup}` : ''} 规范组件，对应 Figma 节点 ${item.figmaNodeId || '-'}。`}
         </p>
+        {['button', 'link', 'rate', 'avatar', 'badge', 'input-number', 'dialog', 'search', 'alert', 'tabs', 'radio', 'input', 'price', 'tag', 'CarouselControls', 'SubscribeForm',
+          'ImageHotspots', 'BundlePicker', 'FeatureCard', 'BenefitCard', 'ReviewCard', 'CardRail', 'product-card',
+          'radius', 'typography', 'layout', 'effects', 'image', 'icon', 'material'].includes(item.interactiveDemo ?? '') &&
+          <ViewportToolbar onChange={onPlatformChange} />}
       </div>
 
       {/* Interactive Live Section when available */}
-      {item.interactiveDemo === 'logo' ? (
+      {item.layer === 'pages' && item.interactiveDemo === 'homepage-v3' ? (
+        <React.Suspense fallback={<p>正在载入首页…</p>}>
+          <HomepageDocs onPlatformChange={onPlatformChange} />
+        </React.Suspense>
+      ) : item.interactiveDemo === 'logo' ? (
         <LogoSpecView />
       ) : item.interactiveDemo === 'colors' ? (
         <MerachColorsView />
@@ -348,6 +361,10 @@ export const CatalogItemDetail: React.FC<CatalogItemDetailProps> = ({
         <RadiusSpecView />
       ) : item.interactiveDemo === 'layout' ? (
         <LayoutSpecView />
+      ) : item.interactiveDemo === 'icon' ? (
+        <IconSpecView />
+      ) : item.interactiveDemo === 'material' ? (
+        <MaterialSpecView />
       ) : item.interactiveDemo === 'effects' ? (
         <EffectsSpecView />
       ) : item.interactiveDemo === 'tokens' ? (

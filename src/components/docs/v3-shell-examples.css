@@ -1,0 +1,41 @@
+/* Give the standalone header and footer the available catalog column. */
+.mv3-shell-example {
+  container: shell-example / inline-size;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.mv3-shell-example .mv3-store-inner {
+  margin-inline: 8px;
+  grid-template-columns: 132px 1fr 132px;
+}
+.mv3-shell-example .mv3-store-logo { max-width: 112px; }
+.mv3-shell-example .mv3-store-inner nav { column-gap: 16px; }
+.mv3-shell-example .mv3-store-tools { gap: 0; margin-right: 0; }
+.mv3-shell-example .mv3-store-footer {
+  padding-block: 24px;
+  min-height: 0;
+  --merach-v3-gutter: 16px;
+}
+.mv3-shell-example .mv3-footer-main {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(272px, 50%);
+  grid-template-areas: "support company news" "downloads downloads news";
+  gap: 16px 8px;
+}
+.mv3-shell-example .mv3-footer-main nav h2 { margin-bottom: 8px; }
+.mv3-shell-example .mv3-footer-main nav ul { gap: 0; }
+.mv3-shell-example .mv3-footer-main nav .mv3-store-action { min-height: var(--merach-v3-hit); }
+.mv3-shell-example .mv3-footer-news,
+.mv3-shell-example .mv3-footer-downloads { width: 100%; margin: 0; }
+.mv3-shell-example .mv3-footer-legal { margin-top: 16px; padding-top: 16px; }
+
+@container shell-example (max-width: 600px) {
+  .mv3-shell-example .mv3-store-inner { grid-template-columns: 1fr auto; }
+  .mv3-shell-example .mv3-store-inner nav { grid-area: 2 / 1 / 3 / -1; }
+  .mv3-shell-example .mv3-footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "support company" "news news" "downloads downloads";
+  }
+  .mv3-shell-example .mv3-footer-news h2 { font-size: 24px; line-height: 28px; margin-bottom: 12px; }
+}

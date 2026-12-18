@@ -16,9 +16,24 @@ import type { MerachButtonVariant, MerachCardSurface } from '@/components/merach
 
 应用入口需加载 `src/index.css`。优先使用组件已有的变体、语义颜色和插槽。用 `className` 或 `style` 做场景布局时保留组件自带样式。Input 的 className 用于外层，style 用于原生输入框。Tabs 的扩展样式用于 tablist，Dialog 和 Drawer 用于面板。
 
-## 官网首页约束
+## 基础控件与首页方案 3
 
-- 4px 用于默认按钮、输入框和标签。6px 用于 Card、ProductCard 和 Alert。Dialog 面板为 16px，顶部或底部 Drawer 的外露角为 16px。搜索、订阅的 pill 输入及 Toast 为 200px。
+- 整页预览仅放在页面层 `?doc=page-homepage`。组件详情使用独立示例，保留参数和代码。
+- 先看 [对照表](docs/homepage-v3.md) 和 [整页组合](src/components/v3/HomepageDemo.tsx)。以 390 / 1920 CSS px 为基准，767 / 768 切换布局。使用 .mv3-wrap、.mv3-heading 和 --merach-v3-*。间距为 4px 的倍数，固定圆角为 2px 的倍数，固定尺寸、字号、行高取整。
+- `<Button>` 默认 md，手机高 38px、圆角 6px，网页高 44px、圆角 6px。基础变量为 `--merach-button-height`、`--merach-button-radius`。显式 `shape="rounded"` 固定 4px，`shape="pill"` 固定 200px。
+- Button.preset 选择 hero / bundle / brand / dialog（6px），scene / app（4px），subscribe（8px），nav（0px）。用 variant 选色。手机套餐主操作高 38px，白色次操作高 40px。精确尺寸见 `constraints.homepageV3.buttonMetricsPx`。首屏在 DOM 中将蓝色操作排第一，手机 Shop Now，桌面 Learn More。不要将原型 .btn-pill 映射到 shape="pill"。
+- `Button preset="nav"` 配图标和 aria-label，点击区 44px，图标 21 / 24px。`Badge preset="bag"` 显示购物袋数量。`InputNumber preset="bag"` 提供加减步进。`Avatar preset="review"` 与 `Rate preset="review"` 可独立放在评价照片上。
+- 商城导航与详情使用 `Dialog preset="store"`，搜索和菜单加 `showActions={false}`。`Search preset="store"` 高 45px、圆角 4px。轻提示用 `Toast preset="store"`，距底部安全区 24px。尺寸对照见 [基础组件实测](docs/homepage-v3/primitives.json)。
+- Tabs variant="segmented" 配 segmentSize="category" | "scene" | "review"。选中项白底，悬停仅显示手型。无面板时为按压按钮组。切换后用所选 key 重置 CardRail。
+- 单图用 Carousel，多卡用 CardRail，外置翻页用 CarouselControls，默认仅标准桌面模式显示箭头，可传 showArrows 覆盖。hover 只给箭头 40px 方底，点击范围 44px。权益、优惠、指南和推荐商品条保持各自的反馈。
+- 套餐选项使用 `RadioGroup variant="bundle"` 组合 `Radio` 的 tierLabel、children、amount，由 value 和 onChange 管理。单独订阅输入框用 `Input preset="subscribe" type="email"`，完整表单用 SubscribeForm。
+- Price preset="bundle" 通过 tag 组合 Tag preset="savings"。图片角标用 preset="discount"。ProductCard variant="compact" 使用 MerachProductStripProps，默认卡片继续传 price。
+- 示例使用本地状态。替换图片、价格、文案和回调，接入方负责商品规则、购物车、订阅及视频。不要把示例内容当作真实报价或服务。
+- manifest 的 constraints.homepageV3 描述规范，新增组件见 example，扩展组件见 homepageExample。
+
+## 官网首页约束（默认样式）
+
+- sm / lg 按钮、常规输入框和标签为 4px。默认 md 按钮为 6px，首页订阅输入框和提交按钮为 8px。6px 用于 Card、ProductCard 和 Alert。Dialog 面板为 16px，顶部或底部 Drawer 的外露角为 16px。通用搜索、旧版订阅的 pill 输入及 Toast 为 200px。
 - 主 CTA 用纯黑底白字，暗色主题反白。深色 Hero 使用 `white` 或 `outline-white`。卡片 hover 抬升 3px，浅色阴影为 `0 12px 28px rgba(0,0,0,0.08)`。Dialog 使用 `--merach-shadow-modal` 和 4px 遮罩模糊。
 - 浅色官网表面使用白 `#FFFFFF`、暖白 `#F9F8F5` 或中性灰 `#F6F6F6`，分割线使用 `--merach-gray-3`。深色移动菜单用 Drawer 的 `tone="dark"`（`#111111`）。使用 Inter 与现有系统字栈。
 - 移动端以 390px 设计基准、16px 页边距排版。为关键操作保留至少 44×44px 触控目标，保留可见的键盘聚焦态并提供可访问名称。
@@ -32,7 +47,7 @@ import type { MerachButtonVariant, MerachCardSurface } from '@/components/merach
 
 ## 公开组件索引
 
-公开入口共 63 个组件。完整 props、默认值、嵌套类型和可编译示例见 manifest。
+公开入口共 75 个组件。完整 props、默认值、嵌套类型和可编译示例见 manifest。
 
 ### Atoms · 原子层
 
@@ -41,15 +56,20 @@ import type { MerachButtonVariant, MerachCardSurface } from '@/components/merach
 
 ### Molecules · 分子层
 
+#### 首页方案 3
+
+- CarouselControls — 展示当前页，支持分页点、循环或边界禁用。方形反馈仅用于翻页箭头。
+- SubscribeForm — 校验邮箱后调用业务回调，等待时阻止重复提交，失败后可重试。
+
 #### 操作
 
-- Button — 按钮与 CTA，支持样式变体、图标和加载状态。
-- Link — 带语义样式的文本链接。
+- Button — 响应式 md 按钮与八种场景 preset，支持图标和加载状态。
+- Link — 文本链接与 `preset="app"` 下载入口。保留原生 href 和键盘跳转。
 - Dropdown — 用点击、悬停或键盘打开动作菜单。
 
 #### 表单控件
 
-- Input — 支持标签、状态和清空的输入框。
+- Input — 输入框支持订阅样式、标签、状态和清空。
 - InputNumber — 带步进、边界和单位的数值输入。
 - Search — 搜索框、建议词和搜索按钮。
 - AutoComplete — 可输入文本、过滤候选项并用键盘选择。
@@ -57,8 +77,8 @@ import type { MerachButtonVariant, MerachCardSurface } from '@/components/merach
 - Upload — 点击或拖放上传，支持文件行和图片卡片。
 - Checkbox — 单独使用或加入 CheckboxGroup 的复选框。
 - CheckboxGroup — 管理一组复选框的选中值。
-- Radio — RadioGroup 内的单选项。
-- RadioGroup — 管理单选值与原生键盘选项。
+- Radio — RadioGroup 内的单选项，可传套餐标题与金额。
+- RadioGroup — 圆点、胶囊或套餐档位，保留原生单选键盘操作。
 - Select — 支持单选、多选、清空和搜索的下拉选择。
 - Cascader — 逐列浏览并选择多级路径。
 - TimePicker — 选择小时、分钟和可选的秒。
@@ -107,6 +127,19 @@ import type { MerachButtonVariant, MerachCardSurface } from '@/components/merach
 
 - Menu — 水平或垂直导航，支持选中项与子菜单。
 
+#### 首页方案 3
+
+- CardRail — 分类、场景、权益、评价、优惠与指南共用响应式轨道，切换数据组时重置到首项。
+- MediaBanner — 一组主标题和操作对应当前图片。手机优先购物，桌面优先了解详情。
+- AwardStrip — 每组默认 28 秒，悬停、聚焦或按住时暂停，减弱动态效果时静止。
+- FeatureCard — 支持器械分类、场景、优惠和选购指南，分别保留图片、按钮和箭头的反馈。
+- BenefitCard — 图标和浅蓝底色随悬停变化，手机每页最多纵排三张。
+- ReviewCard — 肖像、作者、星级和独立商品条。评价与商品分别响应操作。
+- ImageHotspots — 用百分比定位热点和说明，可为手机单独设置可见点与位置。
+- BundlePicker — 单选套餐同步图片、参数、价格与清单，分别回调详情和加购。
+- StoreHeader — 组合公告、徽标、购物袋、菜单和可搜索的入口。
+- StoreFooter — 按数据生成分组链接，插槽承载订阅、社交、地区及下载入口。
+
 #### 布局
 
 - PageHeader — 组合页面标题、面包屑、返回和动作。
@@ -139,8 +172,8 @@ import type { MerachButtonVariant, MerachCardSurface } from '@/components/merach
 
 ## 常用组合
 
-- 搜索与订阅用 Input 的 `shape="pill"`，配可见 label。搜索结果为空时用 Empty 的 `status="search"`，把清除筛选的 Button 传给 action。
+- 旧版搜索与旧版订阅用 Input 的 `shape="pill"`，配可见 label。搜索结果为空时用 Empty 的 `status="search"`，把清除筛选的 Button 传给 action。
 - 受控表单传当前值及 onChange，例如 Input 用 `value`，Switch 用 `checked`。非受控初值用 `defaultValue` 或 `defaultChecked`。
 - 商品列表用 ProductCard 的 image、badge、metrics 与操作插槽。需要自由布局时用 Card 组合 Price、Tag、Rate、Button。
-- 确认操作用 Dialog，移动端筛选或菜单用 Drawer，短暂的操作完成反馈用 Toast。保持浮层 open 与关闭回调由页面状态控制。
+- 确认操作用 Dialog，移动端筛选用 Drawer，方案 3 的移动菜单用 Dialog，短暂的操作完成反馈用 Toast。保持浮层 open 与关闭回调由页面状态控制。
 - 异步加载可以用 `<Skeleton loading={loading}><Card title="训练计划" /></Skeleton>`，再按结果状态显示内容或 Empty。

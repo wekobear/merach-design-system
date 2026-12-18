@@ -6,6 +6,8 @@ import { cn, type MerachCommonProps } from './utils';
 export type MerachAvatarShape = 'circle' | 'square';
 
 export interface MerachAvatarProps extends MerachCommonProps {
+  /** Responsive review portrait, 35px on desktop and 30px on phones. */
+  preset?: 'review';
   src?: string;
   /** @default name */
   alt?: string;
@@ -15,7 +17,7 @@ export interface MerachAvatarProps extends MerachCommonProps {
    */
   name?: string;
   /**
-   * Image and fallback diameter in pixels.
+   * Image and fallback diameter in pixels. Overrides the preset size.
    * @default 36
    */
   size?: number;
@@ -24,10 +26,11 @@ export interface MerachAvatarProps extends MerachCommonProps {
 }
 
 export const Avatar: React.FC<MerachAvatarProps> = ({
+  preset,
   src,
   alt,
   name = '',
-  size = 36,
+  size = preset === 'review' ? undefined : 36,
   shape = 'circle',
   className,
   style,
@@ -41,9 +44,10 @@ export const Avatar: React.FC<MerachAvatarProps> = ({
         'inline-flex shrink-0 select-none items-center justify-center overflow-hidden font-semibold',
         'bg-[#14C3FF]/14 text-[#0369A1] dark:text-[#14C3FF]',
         shape === 'circle' ? 'rounded-full' : 'rounded-[10px]',
+        preset === 'review' && 'mv3-review-avatar',
         className,
       )}
-      style={{ width: size, height: size, fontSize: Math.max(11, Math.round(size * 0.36)), ...style }}
+      style={size === undefined ? style : { width: size, height: size, fontSize: Math.max(11, Math.round(size * 0.36)), ...style }}
       aria-label={label || undefined}
       role={label ? 'img' : undefined}
       aria-hidden={!label || undefined}

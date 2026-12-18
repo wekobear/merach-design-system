@@ -1,9 +1,9 @@
-import { useId, useRef } from 'react';
+import { useEffect, useId, useRef } from 'react';
 import type { CSSProperties, FormEvent } from 'react';
 import { LoaderCircle, Search as SearchIcon, X } from 'lucide-react';
 import { cn, useControllableState, type MerachSize } from './utils';
 
-/* Homepage search: 200px warm-gray capsule by default, 4px crisp field as alternative, with shortcut hint, suggestion chips and an optional action button. */
+/* Search field with optional suggestions and actions. The V3 store preset uses a native search input. */
 
 export type MerachSearchShape = 'pill' | 'default';
 
@@ -14,7 +14,7 @@ export interface MerachSearchProps {
   onChange?: (value: string) => void;
   /** Fired on Enter, action button or suggestion click; receives "" when cleared. */
   onSearch?: (value: string) => void;
-  /** @default "搜索" */
+  /** Defaults to "搜索", or "Search equipment and collections" with the store preset. */
   placeholder?: string;
   /** @default "md" */
   size?: MerachSize;
@@ -23,6 +23,10 @@ export interface MerachSearchProps {
    * @default "pill"
    */
   shape?: MerachSearchShape;
+  /** V3 store search. Overrides size and shape without changing the value or submit contract. */
+  preset?: 'store';
+  /** Focus the field when mounted, including when a containing dialog opens. */
+  autoFocus?: boolean;
   /**
    * Show a clear glyph when there is content.
    * @default true
@@ -44,7 +48,7 @@ export interface MerachSearchProps {
   /** Applied to the form wrapper. */
   className?: string;
   style?: CSSProperties;
-  /** @default "搜索" */
+  /** Defaults to "搜索", or the supplied placeholder with the store preset. */
   ariaLabel?: string;
 }
 
@@ -71,7 +75,9 @@ export const Search: React.FC<MerachSearchProps> = ({
   defaultValue = '',
   onChange,
   onSearch,
-  placeholder = '搜索',
+  preset,
+  autoFocus = false,
+  placeholder = preset === 'store' ? 'Search equipment and collections' : '搜索',
   size = 'md',
   shape = 'pill',
   clearable = true,
@@ -82,7 +88,7 @@ export const Search: React.FC<MerachSearchProps> = ({
   disabled = false,
   className,
   style,
-  ariaLabel = '搜索',
+  ariaLabel = preset === 'store' ? placeholder : '搜索',
 }) => {
   const [value, setValue] = useControllableState<string>({
     value: valueProp,
@@ -93,8 +99,14 @@ export const Search: React.FC<MerachSearchProps> = ({
   const inputRef = useRef<HTMLInputElement>(null);
   const formId = useId();
   const listId = `${formId}-suggestions`;
+  const store = preset === 'store';
   const hasAction = Boolean(actionText);
   const canClear = clearable && !disabled && value.length > 0;
+
+  // Native dialogs are shown in a layout effect, after the input mounts.
+  useEffect(() => {
+    if (autoFocus) inputRef.current?.focus();
+  }, [autoFocus]);
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -116,29 +128,33 @@ export const Search: React.FC<MerachSearchProps> = ({
   };
 
   return (
-    <form role="search" onSubmit={submit} className={cn('w-full', className)} style={style}>
+    <form role="search" onSubmit={submit} className={cn('w-full', store && 'mv3-search-store', className)} style={style}>
       <div
         className={cn(
-          'flex w-full items-center gap-2 border transition-[border-color,box-shadow,background-color] duration-200',
-          shape === 'pill'
-            ? cn('rounded-[200px] bg-[var(--merach-gray-1)] pl-4', hasAction ? 'pr-1.5' : 'pr-4')
-            : cn('rounded-[4px] bg-[var(--surface)] pl-3', hasAction ? 'pr-1' : 'pr-3'),
-          shape === 'pill' && 'border-transparent focus-within:border-[#14C3FF] focus-within:ring-2 focus-within:ring-[#14C3FF]/20',
-          shape === 'default' &&
-            'border-[var(--merach-gray-3)] hover:border-black/22 dark:hover:border-white/30 focus-within:border-[#14C3FF] focus-within:ring-2 focus-within:ring-[#14C3FF]/20',
+          store ? 'mv3-search-row' : cn(
+            'flex w-full items-center gap-2 border transition-[border-color,box-shadow,background-color] duration-200',
+            shape === 'pill'
+              ? cn('rounded-[200px] bg-[var(--merach-gray-1)] pl-4', hasAction ? 'pr-1.5' : 'pr-4')
+              : cn('rounded-[4px] bg-[var(--surface)] pl-3', hasAction ? 'pr-1' : 'pr-3'),
+            shape === 'pill' && 'border-transparent focus-within:border-[#14C3FF] focus-within:ring-2 focus-within:ring-[#14C3FF]/20',
+            shape === 'default' &&
+              'border-[var(--merach-gray-3)] hover:border-black/22 dark:hover:border-white/30 focus-within:border-[#14C3FF] focus-within:ring-2 focus-within:ring-[#14C3FF]/20',
+          ),
           disabled && 'cursor-not-allowed opacity-40',
         )}
       >
-        <span className="flex shrink-0 items-center text-[var(--muted)]" aria-hidden>
-          {loading ? (
-            <LoaderCircle className={cn('motion-safe:animate-spin', ICON_SIZE[size])} />
-          ) : (
-            <SearchIcon className={ICON_SIZE[size]} />
-          )}
-        </span>
+        {(!store || loading) && (
+          <span className="flex shrink-0 items-center text-[var(--muted)]" aria-hidden>
+            {loading ? (
+              <LoaderCircle className={cn('motion-safe:animate-spin', ICON_SIZE[size])} />
+            ) : (
+              <SearchIcon className={ICON_SIZE[size]} />
+            )}
+          </span>
+        )}
         <input
           ref={inputRef}
-          type="text"
+          type={store ? 'search' : 'text'}
           role="searchbox"
           aria-label={ariaLabel}
           aria-describedby={suggestions && suggestions.length ? listId : undefined}
@@ -146,7 +162,7 @@ export const Search: React.FC<MerachSearchProps> = ({
           value={value}
           onChange={(e) => setValue(e.target.value)}
           placeholder={placeholder}
-          className={cn(
+          className={store ? 'mv3-search-input' : cn(
             'w-full min-w-0 flex-1 bg-transparent text-[var(--foreground)] outline-none',
             'placeholder:text-[var(--muted)]',
             SIZE_CLASSES[size],
@@ -177,7 +193,7 @@ export const Search: React.FC<MerachSearchProps> = ({
             disabled={disabled || loading}
             className={cn(
               'inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap font-medium transition-opacity hover:opacity-[0.88] disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14C3FF]',
-              shape === 'pill' ? 'rounded-[200px]' : 'rounded-[4px]',
+              !store && shape === 'pill' ? 'rounded-[200px]' : 'rounded-[4px]',
               'bg-black text-white dark:bg-white dark:text-black',
               ACTION_SIZE[size],
             )}

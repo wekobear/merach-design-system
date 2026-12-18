@@ -1,5 +1,7 @@
+import { useExamplePhone } from './docs/ExampleViewport';
 import React, { useState } from 'react';
 import { Check, Copy, SlidersHorizontal } from 'lucide-react';
+import { Button } from './merach-ui';
 
 interface TypeScaleItem {
   token: string;
@@ -17,14 +19,14 @@ interface TypeScaleItem {
 const TYPE_SCALE: TypeScaleItem[] = [
   {
     token: '--text-display',
-    role: 'Display · 首屏大标',
+    role: 'Display · 文档展示字',
     size: '48px',
     lineHeight: '1.1',
     tracking: '-0.03em',
     weight: 700,
     weightLabel: 'Bold 700',
     sample: '4X Fat-Burning Efficiency',
-    usage: '官网 Hero 主标、核心性能倍数与活动大字展示',
+    usage: '文档封面的展示字与性能数据示例',
     tailwind: 'text-[48px] font-bold leading-[1.1] tracking-[-0.03em]',
   },
   {
@@ -90,14 +92,14 @@ const TYPE_SCALE: TypeScaleItem[] = [
   {
     token: '--text-control',
     role: 'Control · 交互控件',
-    size: '13.5px',
-    lineHeight: '1.4',
+    size: '14px',
+    lineHeight: '20px',
     tracking: '0',
     weight: 500,
     weightLabel: 'Medium 500',
-    sample: 'Button 按钮 · Switch 开关 · Tabs 选项卡',
-    usage: '按钮文字、左侧导航项、输入框内容与选项卡标签',
-    tailwind: 'text-[13.5px] font-medium leading-[1.4]',
+    sample: '文档导航 · 示例选项',
+    usage: '文档的导航项和示例设置标签',
+    tailwind: 'text-[14px] font-medium leading-5',
   },
   {
     token: '--text-caption',
@@ -127,13 +129,14 @@ const TYPE_SCALE: TypeScaleItem[] = [
 
 const WEIGHTS = [
   { weight: 400, name: 'Regular', cn: '常规体', usage: '正文段落、长文本说明、输入内容' },
-  { weight: 500, name: 'Medium', cn: '中等体', usage: '按钮、导航菜单、标签、选项卡、辅助强调' },
-  { weight: 600, name: 'SemiBold', cn: '半粗体', usage: 'H1 / H2 / H3 标题、卡片标题、关键数据' },
-  { weight: 700, name: 'Bold', cn: '粗体', usage: '首屏 Display 大标题、价格主数字' },
+  { weight: 500, name: 'Medium', cn: '中等体', usage: '首页手机主标题、常规模块标题与桌面导航' },
+  { weight: 600, name: 'SemiBold', cn: '半粗体', usage: '首页桌面主标题、首屏按钮和分段选项' },
+  { weight: 700, name: 'Bold', cn: '粗体', usage: '文档封面的展示字' },
   { weight: 800, name: 'ExtraBold', cn: '特粗体', usage: '营销 KV 倍数指标（如 4X、150%）' },
 ];
 
 export const TypographySpecView: React.FC = () => {
+  const phone = useExamplePhone();
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [sampleText, setSampleText] = useState('MERACH 麦瑞克 · 4X Power Effect · 00:48:26');
   const [previewSize, setPreviewSize] = useState(28);
@@ -159,6 +162,24 @@ html {
 
   return (
     <div className="space-y-11">
+      <section className="hero-surface grid gap-5 rounded-[6px] border border-[var(--separator)] p-5">
+        <h2 className="text-base font-semibold">首页方案 3 · Inter</h2>
+        <div className="grid min-w-0 gap-2" style={{ fontFamily: 'var(--merach-v3-font)', fontFeatureSettings: 'normal' }}>
+          <code className="text-xs text-[var(--muted)]">H1 · {phone ? '32 / 36px · 500' : '56 / 68px · 600'}</code>
+          <p data-spec="h1" className="min-w-0 [overflow-wrap:anywhere]" style={{
+            fontSize: 'var(--merach-v3-h1)', lineHeight: 'var(--merach-v3-h1-line)',
+            fontWeight: 'var(--merach-v3-h1-weight)', maxWidth: phone ? 242 : undefined,
+          }}>The Cross Training Series</p>
+          <code className="text-xs text-[var(--muted)]">--merach-v3-h1 / --merach-v3-h1-line</code>
+          <code className="mt-3 text-xs text-[var(--muted)]">H2 · {phone ? '32 / 32px' : '48 / 58px'} · 500</code>
+          <p data-spec="h2" className="mv3-heading min-w-0 [overflow-wrap:anywhere]" style={{ color: 'var(--foreground)' }}>Smart Connectivity</p>
+          <code className="text-xs text-[var(--muted)]">--merach-v3-title / --merach-v3-title-line</code>
+          <code className="mt-3 text-xs text-[var(--muted)]">首屏按钮 · {phone ? '14' : '16'} / 14px · 600</code>
+          <Button className="justify-self-start" variant="brand" preset="hero">{phone ? 'Shop Now' : 'Learn More'}</Button>
+          <code className="text-xs text-[var(--muted)]">--merach-v3-body / 14px</code>
+        </div>
+        <p className="text-sm leading-5 text-[var(--muted)]">数值依次为字号、行高与字重。手机端分类、场景、权益标题行高分别为 33、38、35px。下方保留文档界面字阶。</p>
+      </section>
       {/* 1. 字体家族与全局规范 */}
       <section className="space-y-4">
         <div>
@@ -264,7 +285,7 @@ html {
       <section className="space-y-4">
         <div>
           <h2 className="text-[18px] font-semibold tracking-[-0.015em] text-[var(--foreground)]">
-            3. 字号阶梯与排版标尺（Type Scale）
+            3. 文档界面字号与排版标尺（Type Scale）
           </h2>
           <p className="mt-1 text-[13.5px] text-[var(--muted)]">
             大标题采用负字距（-0.02em ~ -0.03em）增强现代紧凑感，正文维持舒适行高（1.6 ~ 1.7）。点击任意行一键复制 Tailwind 类名。

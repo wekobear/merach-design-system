@@ -8,7 +8,7 @@ export type { MerachWatermarkProps } from './Watermark';
 
 // Molecules — actions and form controls
 export { Button } from './Button';
-export type { MerachButtonProps, MerachButtonShape, MerachButtonType, MerachButtonVariant } from './Button';
+export type { MerachButtonProps, MerachButtonPreset, MerachButtonShape, MerachButtonType, MerachButtonVariant } from './Button';
 export { Link } from './Link';
 export type { MerachLinkProps, MerachLinkVariant } from './Link';
 export { Input } from './Input';
@@ -77,7 +77,7 @@ export type { MerachPriceProps, MerachPriceSize, MerachPriceTone } from './Price
 
 // Molecules — navigation
 export { Tabs } from './Tabs';
-export type { MerachTabsProps, MerachTabItem, MerachTabsVariant } from './Tabs';
+export type { MerachTabsProps, MerachTabItem, MerachTabsVariant, MerachSegmentSize } from './Tabs';
 export { Breadcrumb } from './Breadcrumb';
 export type { MerachBreadcrumbProps, MerachBreadcrumbItem } from './Breadcrumb';
 export { Steps } from './Steps';
@@ -184,3 +184,30 @@ export type {
   MerachProductBadgeIntent,
   MerachProductMetric,
 } from './ProductCard';
+
+// Homepage V3 — composable navigation and responsive tracks
+export { CarouselControls } from './CarouselControls';
+export type { MerachCarouselControlsProps } from './CarouselControls';
+export { CardRail } from './CardRail';
+export type { MerachCardRailProps, MerachRailLayout } from './CardRail';
+export { MediaBanner } from './MediaBanner';
+export type { MerachMediaBannerProps, MerachBannerSlide } from './MediaBanner';
+export { AwardStrip } from './AwardStrip';
+export type { MerachAwardStripProps, MerachAwardItem } from './AwardStrip';
+export { FeatureCard } from './FeatureCard';
+export type { MerachFeatureCardProps, MerachFeatureCardVariant } from './FeatureCard';
+export { BenefitCard } from './BenefitCard';
+export type { MerachBenefitCardProps } from './BenefitCard';
+export { ReviewCard } from './ReviewCard';
+export type { MerachReviewCardProps } from './ReviewCard';
+export type { MerachProductStripProps } from './ProductCard';
+export { BundlePicker } from './BundlePicker';
+export type { MerachBundlePickerProps, MerachBundleOption, MerachBundleFact } from './BundlePicker';
+export { ImageHotspots } from './ImageHotspots';
+export type { MerachImageHotspotsProps, MerachHotspot } from './ImageHotspots';
+export { StoreHeader } from './StoreHeader';
+export type { MerachStoreHeaderProps, MerachStoreNavItem, MerachStoreTool } from './StoreHeader';
+export { StoreFooter } from './StoreFooter';
+export type { MerachStoreFooterProps, MerachStoreFooterGroup } from './StoreFooter';
+export { SubscribeForm } from './SubscribeForm';
+export type { MerachSubscribeFormProps } from './SubscribeForm';

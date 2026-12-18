@@ -3,7 +3,7 @@ import type { InputHTMLAttributes, ReactNode } from 'react';
 import { X } from 'lucide-react';
 import { cn, useControllableState, type MerachSize } from './utils';
 
-/* Homepage field with a 4px default radius, 200px pill option and intent-specific border and helper text colors. */
+/* Standard field, pill and opt-in homepage newsletter styling share the same input behavior. */
 
 export type MerachInputShape = 'default' | 'pill';
 export type MerachInputStatus = 'default' | 'error' | 'success';
@@ -17,10 +17,12 @@ export interface MerachInputProps
   /** @default "md" */
   size?: MerachSize;
   /**
-   * `default` = 4px crisp field; `pill` = 200px homepage search / newsletter capsule.
+   * `default` = 4px crisp field; `pill` = 200px capsule.
    * @default "default"
    */
   shape?: MerachInputShape;
+  /** Homepage V3 email field. Overrides size and shape, without changing input type or validation. */
+  preset?: 'subscribe';
   /**
    * Show a clear glyph when there is content.
    * @default false
@@ -66,6 +68,7 @@ export const Input: React.FC<MerachInputProps> = ({
   onChange,
   size = 'md',
   shape = 'default',
+  preset,
   clearable = false,
   maxLength,
   showCount = false,
@@ -99,6 +102,11 @@ export const Input: React.FC<MerachInputProps> = ({
   const description = [describedBy, helperText && helperId, showLength && countId].filter(Boolean).join(' ') || undefined;
   const isFile = type === 'file';
   const canClear = clearable && !disabled && !readOnly && value.length > 0;
+  const subscribe = preset === 'subscribe';
+  // A plain subscription input owns the border. With icons or a clear action
+  // the whole row shares that border and its focus ring instead.
+  const grouped = Boolean(prefix || suffix || canClear);
+  const subscribeField = subscribe && cn('mv3-input-subscribe', status !== 'default' && STATUS_RING[status]);
   const helperTone =
     status === 'error'
       ? 'text-[#B93812] dark:text-[#FF7049]'
@@ -107,7 +115,7 @@ export const Input: React.FC<MerachInputProps> = ({
         : 'text-[var(--muted)]';
 
   return (
-    <div className={cn('w-full', className)}>
+    <div className={cn('w-full', subscribe && 'mv3-input', className)}>
       {label && (
         <label htmlFor={inputId} className="mb-1.5 block text-[13px] font-medium text-[var(--foreground)]">
           {label}
@@ -115,13 +123,16 @@ export const Input: React.FC<MerachInputProps> = ({
       )}
       <div
         className={cn(
-          'flex w-full items-center gap-2 border transition-[border-color,box-shadow,background-color] duration-200',
-          shape === 'pill'
-            ? 'rounded-[200px] bg-[var(--merach-gray-1)] px-4'
-            : 'rounded-[4px] bg-[var(--surface)] px-3',
-          STATUS_RING[status],
+          'flex w-full items-center gap-2 transition-[border-color,box-shadow,background-color] duration-200',
+          subscribe ? grouped && subscribeField : cn(
+            'border',
+            shape === 'pill'
+              ? 'rounded-[200px] bg-[var(--merach-gray-1)] px-4'
+              : 'rounded-[4px] bg-[var(--surface)] px-3',
+            STATUS_RING[status],
+            readOnly && 'bg-[var(--default)]',
+          ),
           disabled && 'cursor-not-allowed opacity-40',
-          readOnly && 'bg-[var(--default)]',
         )}
       >
         {prefix && (
@@ -142,9 +153,11 @@ export const Input: React.FC<MerachInputProps> = ({
           value={isFile ? undefined : value}
           onChange={(e) => setValue(e.target.value)}
           className={cn(
-            'w-full min-w-0 flex-1 bg-transparent text-[var(--foreground)] outline-none',
-            'placeholder:text-[var(--muted)]',
-            SIZE_CLASSES[size],
+            'w-full min-w-0 flex-1 bg-transparent outline-none',
+            subscribe ? (grouped ? 'mv3-input-inner' : subscribeField) : cn(
+              'text-[var(--foreground)] placeholder:text-[var(--muted)]',
+              SIZE_CLASSES[size],
+            ),
           )}
         />
         {canClear && (
