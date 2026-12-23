@@ -8,6 +8,7 @@ import React, { lazy, Suspense, useEffect, useId, useRef, useState } from 'react
 import type { ReactNode } from 'react';
 import {
   Check,
+  ChevronDown,
   Copy,
   Dumbbell,
   Flame,
@@ -159,12 +160,19 @@ export function Segmented<T extends string>({
   );
 }
 
-export const PropsTable: React.FC<{ rows: ApiRow[] }> = ({ rows }) => (
-  <section className="hero-surface overflow-hidden rounded-[6px] border border-[var(--merach-gray-3)]/70">
-    <div className="border-b border-[var(--separator)] px-5 py-4">
-      <h3 className="text-[14px] font-semibold text-[var(--foreground)]">Props API</h3>
-    </div>
-    <div role="region" aria-label="组件属性" tabIndex={0} className="overflow-x-auto">
+export const PropsTable: React.FC<{ rows: ApiRow[]; label?: string }> = ({ rows, label }) => (
+  <details className="hero-surface group min-w-0 overflow-hidden rounded-[6px] border border-[var(--merach-gray-3)]/70">
+    <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 px-5 py-4 text-[var(--foreground)] hover:bg-[var(--default)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--merach-v3-focus)] [&::-webkit-details-marker]:hidden">
+      <span className="flex flex-1 flex-wrap items-center gap-x-2 gap-y-1">
+        <span className="text-sm font-semibold">{label}开发参数（Props API）</span>
+        <span className="rounded-full bg-[var(--default)] px-2 py-0.5 text-xs tabular-nums">{rows.length} 项</span>
+        <span className="text-xs text-[var(--muted)]">
+          研发与 AI 参考 · <span className="group-open:hidden">点击展开</span><span className="hidden group-open:inline">点击收起</span>
+        </span>
+      </span>
+      <ChevronDown aria-hidden className="size-4 shrink-0 group-open:rotate-180" />
+    </summary>
+    <div role="region" aria-label="组件属性" tabIndex={0} className="overflow-x-auto border-t border-[var(--separator)]">
       <table className="w-full min-w-[560px] text-left text-[12.5px]">
         <thead>
           <tr className="border-b border-[var(--separator)] text-[var(--muted)]">
@@ -188,7 +196,7 @@ export const PropsTable: React.FC<{ rows: ApiRow[] }> = ({ rows }) => (
         </tbody>
       </table>
     </div>
-  </section>
+  </details>
 );
 
 export const CodeBlock: React.FC<{ code: string }> = ({ code }) => {
@@ -240,14 +248,16 @@ export const DocShell: React.FC<{
   evolution: string;
   api: ApiRow[];
   code: string;
+  afterCode?: ReactNode;
   children: ReactNode;
-}> = ({ intro, evolution, api, code, children }) => (
+}> = ({ intro, evolution, api, code, afterCode, children }) => (
   <div className="space-y-5">
     <p className="text-[14.5px] leading-relaxed text-[var(--foreground)]/85">{intro}</p>
     <EvolutionNote text={evolution} />
     <div className="space-y-4">{children}</div>
-    <PropsTable rows={api} />
     <CodeBlock code={code} />
+    {afterCode}
+    <PropsTable rows={api} />
   </div>
 );
 
@@ -1826,6 +1836,12 @@ const ProductCardDoc: React.FC = () => {
 
   return (
     <DocShell
+      afterCode={
+        <section className="mt-8">
+          <h2 className="mb-4 text-xl font-semibold">紧凑商品条 · compact</h2>
+          <ComponentDocs entry="ProductCard" />
+        </section>
+      }
       intro="电商产品卡片：对齐官网 6px 卡片圆角、4px 内嵌图区与 4px 等高行动按钮；默认静置无阴影，PC 端鼠标悬浮呈现 -3px 抬升与 0 4px 16px 0 rgba(156, 164, 172, 0.3) 投影（支持 shadow=&quot;none&quot; | &quot;hover&quot; | &quot;always&quot;）。"
       evolution="整合 NutUI Card 与 Price 的电商语义，默认无静置阴影，PC 悬停与显式阴影均使用 #9CA4AC 30% 官方投影参数。"
       api={[
@@ -1943,12 +1959,6 @@ export const MerachComponentDocs: React.FC<{ docKey: string }> = ({ docKey }) =>
     <Suspense fallback={<p>正在载入示例…</p>}>
       {LivePreview && <LivePreview phone={phone} />}
       <Doc />
-      {docKey === 'product-card' && (
-        <section className="mt-8">
-          <h2 className="mb-4 text-xl font-semibold">紧凑商品条 · compact</h2>
-          <ComponentDocs entry="ProductCard" />
-        </section>
-      )}
     </Suspense>
   );
 };

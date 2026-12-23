@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { Input, Price, Switch, Tag } from '../merach-ui';
 import { CodeBlock, Section } from '../MerachComponentDocs';
+import { measuredSize } from './measurements';
 import './v3-commerce.css';
 
 interface ViewportProps { phone: boolean }
@@ -74,7 +75,7 @@ function TagSample({ preset, text, onChange }: { preset: Promo; text: string; on
   useLayoutEffect(() => {
     const tag = tray.current?.firstElementChild;
     if (!(tag instanceof HTMLElement)) return;
-    const observer = new ResizeObserver(() => setSize(`${tag.offsetWidth} × ${tag.offsetHeight} px`));
+    const observer = new ResizeObserver(() => setSize(measuredSize(tag)));
     observer.observe(tag);
     return () => observer.disconnect();
   }, []);

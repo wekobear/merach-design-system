@@ -45,7 +45,7 @@ const styles = ['controls', 'commerce', 'media', 'cards', 'shell'].map(part => r
 styles.push(read('src/components/v3/demo.css'), read('src/components/v3/documentation.css'),
   read('src/components/docs/v3-commerce.css'), read('src/components/docs/v3-navigation.css'),
   read('src/components/v3/mediaSamples.css'), read('src/components/docs/v3-commerce-examples.css'),
-  read('src/components/docs/v3-shell-examples.css'));
+  read('src/components/docs/v3-shell-examples.css'), read('src/components/docs/v3-button.css'));
 for (const css of styles) {
   for (const [, property, value] of css.matchAll(/(?:^|[;{])\s*([\w-]+)\s*:\s*([^;{}]+)/gm)) {
     if (!/^(?:padding|margin|gap|row-gap|column-gap|border-radius|font-size|line-height|width|height|min-width|min-height|max-width|max-height)/.test(property)) continue;

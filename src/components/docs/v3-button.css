@@ -1,0 +1,88 @@
+.button-states { container-type: inline-size; }
+.button-state-grid {
+  display: grid;
+  grid-template-columns: 92px repeat(4, minmax(0, 1fr));
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--merach-v3-ice);
+  color: var(--merach-v3-ink);
+  font-size: 12px;
+  line-height: 16px;
+}
+.button-state-key, .button-state-column {
+  display: grid;
+  grid-template-rows: 44px;
+  grid-auto-rows: 64px;
+}
+.button-state-key > *, .button-state-column > * {
+  display: grid;
+  align-content: center;
+  border-top: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+}
+.button-state-key > * { padding-left: 12px; }
+.button-state-column > * { justify-items: center; }
+.button-state-column h4, .button-state-key strong { border: 0; font-weight: 600; }
+.button-state-grid small { font-size: 11px; opacity: .76; }
+.button-state-column:is([data-variant="white"], [data-variant="outline-white"]) {
+  background: var(--merach-v3-ink);
+  color: var(--merach-white);
+}
+
+/* Keep the caption with each sample when four full-size columns no longer fit. */
+@container (min-width: 706px) {
+  .button-state-cell > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@container (width < 706px) {
+  .button-state-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 304px), 1fr));
+    gap: 12px;
+    background: transparent;
+  }
+  .button-state-key { display: none; }
+  .button-state-column {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 40px;
+    grid-auto-rows: 92px;
+    border-radius: 6px;
+    background: var(--merach-v3-ice);
+  }
+  .button-state-column h4 { grid-column: 1 / -1; }
+  .button-state-cell { gap: 12px; }
+}
+@container (width < 304px) {
+  [data-merach-viewport="desktop"] .button-state-column { grid-template-columns: 1fr; }
+}
+@container (width < 268px) {
+  .button-state-column { grid-template-columns: 1fr; }
+}
+
+/* Freeze pointer/keyboard states for comparison, including on touch screens.
+   Disabled and loading render via the Button props. Live styles are checked in test:v3. */
+.button-states [data-button-state="focus-visible"] {
+  outline: 3px solid #006b99;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--merach-white);
+}
+.button-states [data-v3-tone="primary"][data-button-state="hover"] { background: var(--merach-v3-heading); }
+.button-states [data-v3-tone="white"][data-button-state="hover"] { background: var(--merach-button-hover-white); }
+.button-states [data-v3-tone="primary"][data-button-state="active"] {
+  background: var(--merach-v3-ink);
+  box-shadow: inset 0 0 0 2px #5f646a;
+}
+.button-states [data-v3-tone="white"][data-button-state="active"] {
+  background: #d6e1e8;
+  box-shadow: inset 0 0 0 2px var(--merach-v3-ink);
+}
+.button-states [data-v3-tone="brand"]:is([data-button-state="hover"], [data-button-state="active"]) { opacity: .88; }
+.button-states [data-v3-tone="outline-white"]:is([data-button-state="hover"], [data-button-state="active"]) {
+  background: color-mix(in oklab, var(--color-white) 12%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .button-states :is([data-v3-tone="brand"], [data-v3-tone="outline-white"])[data-button-state="active"] { scale: .98; }
+}

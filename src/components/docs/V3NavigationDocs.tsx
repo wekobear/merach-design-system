@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { CarouselControls, Switch, Tabs, type MerachSegmentSize } from '../merach-ui';
 import { CodeBlock, Section } from '../MerachComponentDocs';
+import { measuredSize } from './measurements';
 import './v3-navigation.css';
 
 interface PreviewProps {
@@ -41,7 +42,7 @@ function SegmentRow({ name, size, items }: SegmentExample) {
     const track = frame.current?.firstElementChild;
     if (!(track instanceof HTMLElement)) return;
     const observer = new ResizeObserver(() => {
-      setDimensions(track.offsetWidth + ' × ' + track.offsetHeight + ' px');
+      setDimensions(measuredSize(track));
     });
     observer.observe(track);
     return () => observer.disconnect();
@@ -162,7 +163,7 @@ export function CarouselControlsPreview({ phone }: PreviewProps) {
               ariaLabel="首屏分页"
             />
           </div>
-          <p>深色背景用半透明白点，选中后白色填充长 28.625px。两点间距 8px。可用方向键、Home 或 End 切换。</p>
+          <p>深色背景用半透明白点，选中后白色填充长约 29px。两点间距 8px。可用方向键、Home 或 End 切换。</p>
         </div>
       </div>
     </Section>

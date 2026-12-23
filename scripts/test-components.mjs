@@ -8,6 +8,47 @@ function contrast(first, second) {
   return Math.max(a, b) / Math.min(a, b);
 }
 
+async function testPropsDisclosure(root) {
+  const summary = root.locator('summary').filter({hasText:'Props API'});
+  const region = root.getByRole('region', {name:'组件属性'});
+  assert.equal(await region.count(), 0, 'Props API starts collapsed');
+  await summary.click();
+  await region.waitFor();
+  const count = await region.locator('tbody tr').count();
+  assert.ok(count > 0 && (await summary.innerText()).includes(count + ' 项'));
+  await summary.press('Enter');
+  await region.waitFor({state:'hidden'});
+}
+
+async function testButtonStates(page, sample) {
+  const appearance = button => button.evaluate(el => {
+    const style = getComputedStyle(el);
+    return [style.backgroundColor, style.color, style.borderColor, style.opacity, style.scale,
+      style.outline, style.outlineOffset, style.boxShadow];
+  });
+  for (const variant of ['primary', 'brand', 'white', 'outline-white']) {
+    const column = page.locator(`[data-variant="${variant}"]`);
+    const state = name => column.locator(`[data-button-state="${name}"]`);
+    const compare = async name => assert.deepEqual(await appearance(state(name)), await appearance(sample), variant + ' ' + name);
+    await page.getByRole('group',{name:'颜色',exact:true}).getByRole('button',{name:variant,exact:true}).click();
+    await compare('default');
+    await sample.hover();
+    await compare('hover');
+    await page.mouse.down();
+    await compare('active');
+    await page.mouse.up();
+    await page.mouse.move(0,0);
+    await page.keyboard.press('Tab');
+    await sample.focus();
+    assert.ok(await sample.evaluate(el => el.matches(':focus-visible')));
+    await compare('focus-visible');
+    assert.ok(await state('disabled').isDisabled());
+    assert.ok(await state('loading').isDisabled());
+    assert.equal(await state('loading').getAttribute('aria-busy'), 'true');
+    assert.equal(await state('loading').locator('svg').count(), 1);
+  }
+}
+
 // Exercise the components as consumers see them from the catalog, outside the home page.
 export async function testComponents({ open, capture, css, measure }) {
   async function noPagePreview(page) {
@@ -27,6 +68,8 @@ export async function testComponents({ open, capture, css, measure }) {
     await dimensions(sample, 38, 6);
     await page.locator('dd').getByText('38px', {exact:true}).first().waitFor();
     assert.equal(await css(sample, 'height', '::after'), '44px');
+    await page.getByRole('link',{name:'实时预览'}).click();
+    await sample.scrollIntoViewIfNeeded();
     const box = await sample.boundingBox();
     const outer = await page.evaluate(([x,y]) => document.elementFromPoint(x,y)?.closest('button')?.textContent,
       [box.x + box.width / 2, box.y - 2]);
@@ -48,6 +91,15 @@ export async function testComponents({ open, capture, css, measure }) {
     const select = text => page.getByRole('group',{name:'使用场景'}).getByRole('button',{name:text,exact:true}).click();
     for (const phone of [true,false]) {
       await choose(page,phone ? '手机 390' : '桌面 1920');
+      const cells = page.locator('[data-button-state]');
+      assert.equal(await cells.count(), 24);
+      assert.ok(await cells.evaluateAll((buttons, [w,h]) => buttons.every(button => {
+        const rect = button.getBoundingClientRect(), cell = button.parentElement.getBoundingClientRect();
+        // Active can scale the painted button. Check layout size separately from visual bounds.
+        return button.inert && button.offsetWidth === w && button.offsetHeight === h &&
+          rect.left >= cell.left + 5 && rect.right <= cell.right - 5 &&
+          rect.top >= cell.top + 5 && rect.bottom <= cell.bottom - 5;
+      }), phone ? [120,38] : [140,44]), 'Full-size buttons and focus rings fit inside the grid');
       await select('通用');
       await dimensions(sample,phone ? 38 : 44, 6);
       assert.equal(await css(sample,'fontSize'), phone ? '14px' : '16px');
@@ -59,6 +111,11 @@ export async function testComponents({ open, capture, css, measure }) {
       ]) {
         await select(label);
         await dimensions(sample, phone ? mobile : desktop, radius);
+        await page.waitForFunction(() => {
+          const style = getComputedStyle(document.querySelector('[data-button-sample] button'));
+          const values = [style.width, style.height, style.borderRadius, style.fontSize, style.lineHeight];
+          return values.every((value, i) => document.querySelectorAll('dl dd')[i]?.textContent === Math.round(parseFloat(value)) + 'px');
+        });
         if (label === '首屏') {
           assert.equal(await css(sample, 'width'),phone ? '120px' : '140px');
           assert.equal(await css(sample, 'backgroundColor'),'rgb(0, 0, 0)');
@@ -90,6 +147,7 @@ export async function testComponents({ open, capture, css, measure }) {
         if (label === '首屏' && width === 1920 && !phone) {
           await page.evaluate(() => window.scrollTo(0,0));
           await capture(page, 'button-hero-1920');
+          await testButtonStates(page, sample);
         }
       }
     }
@@ -107,9 +165,15 @@ export async function testComponents({ open, capture, css, measure }) {
     await lock.click();
     assert.ok(await sample.isDisabled());
     await lock.click();
+    await testPropsDisclosure(page);
+    if (width === 390) {
+      await page.setViewportSize({width:320,height:844});
+      await choose(page,'桌面 1920');
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+    }
     await page.close();
   }
-  console.log('Button: real mobile hit area, platform switch and all eight presets passed');
+  console.log('Button: mobile hit area, platform switch, eight presets, rounded metrics, 24 states and Props API passed');
   for (const [id, selector] of [
     ['atom-typography','[data-spec=h1]'], ['atom-layout','[aria-label="模拟视口宽度"]'],
     ['atom-radius','.mv3-cta-hero'], ['mol-input-field','.mv3-input-subscribe'], ['mol-link','a.mv3-cta-app'],
@@ -141,6 +205,7 @@ export async function testComponents({ open, capture, css, measure }) {
       if (id === 'mol-tabs') {
         const tracks = await page.locator('.mv3-segments').all();
         assert.deepEqual(await Promise.all(tracks.map(measure)),expect([[225,49],[315,49],[234,49]],[[246,60],[342,60],[246,60]]));
+        await page.locator('.mv3-nav-doc-row').first().getByText(expect('225 × 49 px','246 × 60 px'), {exact:true}).waitFor();
         await tracks[0].locator('button').last().click();
         assert.equal(await tracks[0].locator('button').last().getAttribute('aria-pressed'),'true');
       }
@@ -232,6 +297,7 @@ export async function testComponents({ open, capture, css, measure }) {
       }
       if (id === 'mol-tag') {
         assert.deepEqual(await measure(el),expect([71,22],[97,27]));
+        await page.locator('.v3-commerce-sample').first().getByText(expect('71 × 22 px','97 × 27 px')).waitFor();
         assert.equal(await css(el,'borderRadius'),'6px');
         assert.equal(await css(page.locator('.mv3-tag-discount').first(),'borderRadius'),'4px');
       }
@@ -357,7 +423,7 @@ export async function testComponents({ open, capture, css, measure }) {
     const sample = page.locator('[data-component]');
     await sample.locator(selector).first().waitFor();
     await noPagePreview(page);
-    await sample.getByRole('region', { name:'组件属性' }).waitFor();
+    await testPropsDisclosure(sample);
     if (name === 'bundle-picker') {
       await sample.locator(selector).first().click();
       assert.ok((await sample.locator('.mv3-bundle-price').innerText()).includes('299'));

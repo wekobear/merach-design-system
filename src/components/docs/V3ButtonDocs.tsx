@@ -1,8 +1,10 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { ChevronRight, Search } from 'lucide-react';
+import { ArrowDown, ChevronRight, Search } from 'lucide-react';
 import { Button, Switch, type MerachButtonPreset, type MerachButtonVariant, type MerachSize } from '../merach-ui';
 import { CodeBlock, Field, PropsTable, Section, Segmented } from '../MerachComponentDocs';
 import { useExamplePhone } from './ExampleViewport';
+import { measuredPx } from './measurements';
+import './v3-button.css';
 
 type Choice = 'default' | MerachButtonPreset;
 const presets: { value: Choice; label: string }[] = [
@@ -11,6 +13,53 @@ const presets: { value: Choice; label: string }[] = [
   { value: 'subscribe', label: '订阅' }, { value: 'dialog', label: '弹窗' }, { value: 'nav', label: '导航' },
 ];
 const variants: MerachButtonVariant[] = ['primary', 'brand', 'white', 'outline-white', 'secondary', 'soft', 'outline', 'ghost', 'danger'];
+
+const showcase = [
+  ['primary', '黑底主按钮', 'Shop Now'],
+  ['brand', '星河蓝品牌按钮', 'Shop Now'],
+  ['white', '白色次按钮', 'Learn More'],
+  ['outline-white', '深底描边按钮', 'Learn More'],
+] as const;
+const states = [
+  ['default', '默认', 'Default'], ['hover', '悬停', 'Hover'], ['active', '按下', 'Active'],
+  ['focus-visible', '键盘聚焦', 'Focus-visible'], ['disabled', '禁用', 'Disabled'], ['loading', '加载中', 'Loading'],
+] as const;
+
+function ButtonStates({ phone }: { phone: boolean }) {
+  return (
+    <section className="hero-surface button-states rounded-[6px] border border-[var(--merach-gray-3)]/70 p-5">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 className="text-sm font-semibold">按钮全部状态（All States）</h3>
+          <p className="mt-1 text-xs text-[var(--muted)]">首屏按钮 · {phone ? '手机 120 × 38px' : '桌面 140 × 44px'} · 圆角 6px</p>
+        </div>
+        <a href="#button-preview" className="inline-flex min-h-11 items-center gap-1 text-xs font-medium text-[var(--merach-primary-text)]">
+          实时预览 <ArrowDown aria-hidden className="size-3.5" />
+        </a>
+      </div>
+      <div className="button-state-grid">
+        <div className="button-state-key" aria-hidden>
+          <strong>交互状态</strong>
+          {states.map(([state, label, name]) => <div key={state}>{label}<small>{name}</small></div>)}
+        </div>
+        {showcase.map(([variant, title, text]) => (
+          <div key={variant} className="button-state-column" data-variant={variant}>
+            <h4>{title}</h4>
+            {states.map(([state, label, name]) => (
+              <div key={state} className="button-state-cell">
+                <span>{label} <small>{name}</small></span>
+                <Button inert preset="hero" variant={variant} data-button-state={state}
+                  disabled={state === 'disabled'} loading={state === 'loading'}>
+                  {text}
+                </Button>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
 
 export function ButtonDoc() {
   const phone = useExamplePhone();
@@ -47,7 +96,7 @@ export function ButtonDoc() {
     const el = tray.current!.querySelector('button')!;
     const observer = new ResizeObserver(() => {
       const css = getComputedStyle(el);
-      setMetrics([css.width, css.height, css.borderRadius, css.fontSize, css.lineHeight]);
+      setMetrics([css.width, css.height, css.borderRadius, css.fontSize, css.lineHeight].map(measuredPx));
     });
     observer.observe(el);
     return () => observer.disconnect();
@@ -69,10 +118,11 @@ export function ButtonDoc() {
   ].filter(Boolean).join('\n');
 
   return (
-    <div className="grid min-w-0 gap-4">
-      <Section title="按钮实时预览" note="切换使用场景可查看对应控件。下方尺寸由浏览器读取，单位为 CSS px。">
-        <div ref={tray} data-button-sample={choice}
-          className={'grid min-h-24 justify-items-center items-center rounded-[6px] p-4 ' +
+    <div className="grid min-w-0 grid-cols-1 gap-4">
+      <ButtonStates phone={phone} />
+      <Section title="按钮实时预览" note="切换使用场景可查看对应控件。实测尺寸四舍五入到整数 px。">
+        <div ref={tray} id="button-preview" data-button-sample={choice}
+          className={'grid min-h-24 scroll-mt-44 grid-cols-1 justify-items-center items-center rounded-[6px] p-4 ' +
             (dark ? 'bg-[var(--merach-v3-ink)]' : preset ? 'bg-[var(--merach-v3-ice)]' : 'bg-[var(--background)]')}>
           <Button preset={preset} size={size} shape={shape} variant={variant}
             block={block} loading={loading} disabled={disabled} iconRight={arrow && <ChevronRight aria-hidden />}
@@ -121,7 +171,7 @@ export function ButtonDoc() {
       </Section>
       <CodeBlock code={code} />
       <Section title="首页方案 3 · 各场景按钮" note="按原型区分按钮高度与圆角。选用 preset 后，切换端会自动切换布局。">
-        <div className="grid gap-4">
+        <div className="grid grid-cols-1 gap-4">
           <div className={'flex flex-wrap items-center rounded-[6px] bg-[var(--merach-v3-ice)] p-3 text-black ' + (phone ? 'gap-2' : 'gap-4')}>
             <Button preset="hero">Shop Now</Button>
             <Button preset="hero" variant="outline">Learn More</Button>

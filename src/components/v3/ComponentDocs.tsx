@@ -70,7 +70,7 @@ export default function ComponentDocs({ entry: name }: { entry: HomepageEntry })
       <Example entry={name} key={name} />
       <CodeBlock code={snippet(example)} />
       <p className="mv3-doc-note">* 为必填参数。请替换示例资源和回调。</p>
-      <PropsTable rows={rows} />
+      <PropsTable rows={rows} label={name === 'ProductCard' ? '紧凑商品条 · ' : undefined} />
     </div>
   );
 }
