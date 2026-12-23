@@ -21,20 +21,20 @@ import type { MerachButtonVariant, MerachCardSurface, MerachCardShadow } from '@
 - 整页预览仅放在页面层 `?doc=page-homepage`。组件详情使用独立示例，保留参数和代码。
 - 先看 [对照表](docs/homepage-v3.md) 和 [整页组合](src/components/v3/HomepageDemo.tsx)。以 390 / 1920 CSS px 为基准，767 / 768 切换布局。使用 .mv3-wrap、.mv3-heading 和 --merach-v3-*。间距为 4px 的倍数，固定圆角为 2px 的倍数，固定尺寸、字号、行高取整。
 - `<Button>` 默认 md，手机高 38px、圆角 6px，网页高 44px、圆角 6px。基础变量为 `--merach-button-height`、`--merach-button-radius`。显式 `shape="rounded"` 固定 4px，`shape="pill"` 固定 200px。
-- Button.preset 选择 hero / bundle / brand / dialog（6px），scene / app（4px），subscribe（8px），nav（0px）。用 variant 选色。手机套餐主操作高 38px，白色次操作高 40px。精确尺寸见 `constraints.homepageV3.buttonMetricsPx`。首屏在 DOM 中将蓝色操作排第一，手机 Shop Now，桌面 Learn More。不要将原型 .btn-pill 映射到 shape="pill"。
+- Button.preset 选择 hero / bundle / brand / dialog（6px），scene / app（4px），subscribe（8px），nav（0px）。用 variant 选色。手机套餐主操作高 38px，白色次操作高 40px。精确尺寸见 `constraints.homepageV3.buttonMetricsPx`。首屏两端都先放 Shop Now（primary 黑底白字），再放 Learn More（outline，深底用 outline-white）。首屏宽高为手机 120×38px、桌面 140×44px。黑底悬停 #333333，白底悬停 #E3E9ED，保持不透明。brand 仍为星河蓝底黑字。不要将原型 .btn-pill 映射到 shape="pill"。
 - `Button preset="nav"` 配图标和 aria-label，点击区 44px，图标 21 / 24px。`Badge preset="bag"` 显示购物袋数量。`InputNumber preset="bag"` 提供加减步进。`Avatar preset="review"` 与 `Rate preset="review"` 可独立放在评价照片上。
-- 商城导航与详情使用 `Dialog preset="store"`，搜索和菜单加 `showActions={false}`。`Search preset="store"` 高 45px、圆角 4px。轻提示用 `Toast preset="store"`，距底部安全区 24px。尺寸对照见 [基础组件实测](docs/homepage-v3/primitives.json)。
+- 商城导航与详情使用 `Dialog preset="store"`，搜索和菜单加 `showActions={false}`。套餐选择用 `<Dialog preset="store" position="bottom">`，手机全宽贴底，上角 16px，底部含安全区，桌面居中。关闭键 44px，支持 Esc、遮罩关闭、Tab 循环和焦点归还，减弱动态效果时关闭滑入。`Search preset="store"` 高 45px、圆角 4px。轻提示用 `Toast preset="store"`，距底部安全区 24px。尺寸对照见 [基础组件实测](docs/homepage-v3/primitives.json)。
 - Tabs variant="segmented" 配 segmentSize="category" | "scene" | "review"。选中项白底，悬停仅显示手型。无面板时为按压按钮组。切换后用所选 key 重置 CardRail。
-- 单图用 Carousel，多卡用 CardRail，外置翻页用 CarouselControls，默认仅标准桌面模式显示箭头，可传 showArrows 覆盖。hover 只给箭头 40px 方底，点击范围 44px。权益、优惠、指南和推荐商品条保持各自的反馈。
-- 套餐选项使用 `RadioGroup variant="bundle"` 组合 `Radio` 的 tierLabel、children、amount，由 value 和 onChange 管理。单独订阅输入框用 `Input preset="subscribe" type="email"`，完整表单用 SubscribeForm。
-- Price preset="bundle" 通过 tag 组合 Tag preset="savings"。图片角标用 preset="discount"。ProductCard variant="compact" 使用 MerachProductStripProps，默认卡片继续传 price。
+- 单图用 Carousel，多卡用 CardRail，外置翻页用 CarouselControls，默认仅标准桌面模式显示箭头，可传 showArrows 覆盖。分页点 8×8px，选中为 32×8px，hero 白色填充 28.625px。按钮间隔 8px，热区各占一半间隙。手机每个按钮至少 44×44px，三页及以上圆点随按钮拉开。箭头悬停 40px 方底，点击范围 44px。权益、优惠、指南和推荐商品条保持各自的反馈。
+- 套餐选项使用 `RadioGroup variant="bundle"` 组合 `Radio` 的 tierLabel、children、amount，由 value 和 onChange 管理。默认档位网格，传 `bundleLayout="list"` 切换套餐列表，可用 `selectedCount` 传本地化计数。桌面方形勾选 20px，手机档位 16px，列表行高至少 44px。保留原生单选语义。单独订阅输入框用 `Input preset="subscribe" type="email"`，完整表单用 SubscribeForm。
+- `Price preset="bundle"` 通过 tag 组合 `Tag preset="savings"`。使用 tabular-nums，动态合计可传 `aria-live="polite"`。促销字 #B93812 配 #FFF4F0（5.35∶1），划线价 #5F646A 配白底（5.97∶1）。图片角标用 preset="discount"。ProductCard variant="compact" 使用 MerachProductStripProps，默认卡片继续传 price。
 - 示例使用本地状态。替换图片、价格、文案和回调，接入方负责商品规则、购物车、订阅及视频。不要把示例内容当作真实报价或服务。
 - manifest 的 constraints.homepageV3 描述规范，新增组件见 example，扩展组件见 homepageExample。
 
 ## 官网首页约束（默认样式）
 
 - sm / lg 按钮、常规输入框和标签为 4px。默认 md 按钮为 6px，首页订阅输入框和提交按钮为 8px。6px 用于 Card、ProductCard 和 Alert。Dialog 面板为 16px，顶部或底部 Drawer 的外露角为 16px。通用搜索、旧版订阅的 pill 输入及 Toast 为 200px。
-- 主 CTA 用纯黑底白字，暗色主题反白。深色 Hero 使用 `white` 或 `outline-white`。卡片默认不带阴影（仅描边与表面色区分层级）；PC 端鼠标悬浮（`hoverable` / `shadow="hover"`）或特定卡片明确要求时（`shadow="always"`）使用官方阴影 `0 4px 16px 0 rgba(156, 164, 172, 0.3)`（X:0 Y:4 模糊:16 扩展:0 #9CA4AC 30%，暗色 `0 4px 16px 0 rgba(0, 0, 0, 0.45)`），配合 hover 抬升 3px。Dialog 使用 `--merach-shadow-modal` 和 4px 遮罩模糊。
+- 通用 primary 黑底白字，暗色主题反白。首页 CTA 预设保持黑底白字。深色 Hero 使用 `white` 或 `outline-white`。卡片默认不带阴影（仅描边与表面色区分层级）；PC 端鼠标悬浮（`hoverable` / `shadow="hover"`）或特定卡片明确要求时（`shadow="always"`）使用官方阴影 `0 4px 16px 0 rgba(156, 164, 172, 0.3)`（X:0 Y:4 模糊:16 扩展:0 #9CA4AC 30%，暗色 `0 4px 16px 0 rgba(0, 0, 0, 0.45)`），配合 hover 抬升 3px。Dialog 使用 `--merach-shadow-modal` 和 4px 遮罩模糊。
 - 浅色官网表面使用白 `#FFFFFF`、暖白 `#F9F8F5` 或中性灰 `#F6F6F6`，分割线使用 `--merach-gray-3`。深色移动菜单用 Drawer 的 `tone="dark"`（`#111111`）。使用 Inter 与现有系统字栈。
 - 移动端以 390px 设计基准、16px 页边距排版。为关键操作保留至少 44×44px 触控目标，保留可见的键盘聚焦态并提供可访问名称。
 
@@ -78,7 +78,7 @@ import type { MerachButtonVariant, MerachCardSurface, MerachCardShadow } from '@
 - Checkbox — 单独使用或加入 CheckboxGroup 的复选框。
 - CheckboxGroup — 管理一组复选框的选中值。
 - Radio — RadioGroup 内的单选项，可传套餐标题与金额。
-- RadioGroup — 圆点、胶囊或套餐档位，保留原生单选键盘操作。
+- RadioGroup — 圆点、胶囊、套餐档位或套餐单选列表，保留原生单选键盘操作。
 - Select — 支持单选、多选、清空和搜索的下拉选择。
 - Cascader — 逐列浏览并选择多级路径。
 - TimePicker — 选择小时、分钟和可选的秒。
@@ -107,7 +107,7 @@ import type { MerachButtonVariant, MerachCardSurface, MerachCardShadow } from '@
 
 #### 反馈与浮层
 
-- Dialog — 带确认与取消操作的模态对话框。
+- Dialog — 通用确认框、商城居中弹窗与手机底部抽屉。
 - Drawer — 从指定边缘打开的抽屉。
 - Alert — 页面内联的状态提示。
 - Toast — 可自动关闭的短时操作反馈。

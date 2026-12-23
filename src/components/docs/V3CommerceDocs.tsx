@@ -9,10 +9,12 @@ export function PricePreview({ phone }: ViewportProps) {
   const [original, setOriginal] = useState(true);
   const [savings, setSavings] = useState(true);
   const [decimals, setDecimals] = useState(true);
+  const [promo, setPromo] = useState(false);
   const code = [
     `import { ${savings ? 'Price, Tag' : 'Price'} } from '@/components/merach-ui';`,
     '',
-    '<Price preset="bundle" price={399} symbol="$"',
+    '<Price preset="bundle" price={399} symbol="$" aria-live="polite"',
+    promo && '  tone="promo"',
     original && '  originalPrice={498}',
     !decimals && '  digits={0}',
     savings && '  tag={<Tag preset="savings">Save $99</Tag>}',
@@ -23,19 +25,22 @@ export function PricePreview({ phone }: ViewportProps) {
     <div className="v3-commerce-doc">
       <Section
         title="首页方案 3 · 套餐价格"
-        note={'preset="bundle" 让货币符号、整数与小数等大显示。节省金额由调用方传入。'}
+        note="现价、原价和节省金额使用 Inter 等宽数字。促销字色 #B93812，划线价 #5F646A。动态合计使用 aria-live 低优先级播报。"
       >
-        <div className="v3-commerce-tray" aria-live="polite">
+        <div className="v3-commerce-tray">
           <Price
             preset="bundle"
             price={399}
             symbol="$"
+            aria-live="polite"
+            tone={promo ? 'promo' : 'default'}
             originalPrice={original ? 498 : undefined}
             digits={decimals ? 2 : 0}
             tag={savings && <Tag preset="savings">Save $99</Tag>}
           />
         </div>
         <div className="v3-commerce-options">
+          <Switch label="促销现价" checked={promo} onChange={setPromo} />
           <Switch label="划线原价" checked={original} onChange={setOriginal} />
           <Switch label="节省标签" checked={savings} onChange={setSavings} />
           <Switch label="两位小数" checked={decimals} onChange={setDecimals} />
@@ -45,7 +50,7 @@ export function PricePreview({ phone }: ViewportProps) {
             <tr><th>基准 (px)</th><th>现价字号</th><th>原价字号</th><th>间距</th><th>最小高度</th></tr>
           </thead>
           <tbody>
-            <tr aria-current={phone}><th scope="row">手机 390</th><td>24</td><td>20</td><td>8</td><td>45</td></tr>
+            <tr aria-current={phone}><th scope="row">手机 390</th><td>24</td><td>20</td><td>8</td><td>44</td></tr>
             <tr aria-current={!phone}><th scope="row">桌面 1920</th><td>28</td><td>24</td><td>12</td><td>60</td></tr>
           </tbody>
         </table>

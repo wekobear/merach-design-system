@@ -143,7 +143,7 @@ Merach 视觉气质为**利落克制的专业运动工程美学**，严禁无节
 
 ### 7.2 动效曲线与交互反馈
 
-- **短促交互**：`--merach-transition-fast: 0.2s ease`（按钮 hover `opacity: 0.88`、active `scale(0.98)`、颜色与边框切换）。
+- **短促交互**：`--merach-transition-fast: 0.2s ease`（通用按钮按下缩放，首页黑白 CTA 用背景色和内描边反馈）。
 - **面板与位移**：`--merach-transition-med: 0.35s cubic-bezier(0.22, 1, 0.36, 1)`（卡片抬升、抽屉滑入、轮播切换、折叠面板）。
 - **键盘焦点环**：全站交互控件禁用默认浏览器虚线，统一 **`focus-visible: outline: 2px solid #14C3FF; outline-offset: 2px`**；输入框聚焦采用 `#14C3FF` 边框 + `20%` 星河蓝外环。
 - **减弱动效尊重**：所有位移动画统一使用 `motion-safe:`，自动尊重系统 `prefers-reduced-motion`。
@@ -214,7 +214,8 @@ Merach 视觉气质为**利落克制的专业运动工程美学**，严禁无节
 | `--merach-v3-section` / `--merach-v3-block` / `--merach-v3-gap` | 100 / 32 / 12px | 160 / 96 / 20px |
 | Inter 首屏 H1、常规 H2 字号与行高 | 32/36、32/32px | 56/68、48/58px |
 | 通用 `Button` md 高度 / 圆角 | 38 / 6px | 44 / 6px |
-| `hero`、`bundle` 主操作、`brand` 高度，圆角 6px | 38 / 38 / 38px | 46 / 56 / 48px |
+| `hero` 宽高，圆角 6px | 120 × 38px | 140 × 44px |
+| `bundle` 主操作、`brand` 高度，圆角 6px | 38 / 38px | 56 / 48px |
 | `bundle` 白色次操作高度 / 圆角 | 40 / 6px | 56 / 6px |
 | `scene`、`app` 高度，圆角 4px | 48 / 48px | 47 / 56px |
 | `subscribe` 输入框和按钮高度，圆角 8px | 53 / 42px | 60 / 60px |
@@ -225,13 +226,17 @@ Merach 视觉气质为**利落克制的专业运动工程美学**，严禁无节
 | 场景卡 / 评价卡圆角 | 4 / 8px | 6 / 6px |
 | `Tabs variant="segmented"` 分类 / 场景 / 评价 | 宽 225 / 315 / 234px | 宽 246 / 342 / 246px |
 
+- 首屏两端均为 `<Button preset="hero">Shop Now</Button>` 在前，Learn More 使用 `outline`，深色图片使用 `outline-white`。套餐主操作用 `primary`，白底次操作用 `white`。主操作黑底白字，悬停底色 `#333333`，按下 `#101820`。白底按钮悬停 `#E3E9ED`，按下 `#D6E1E8`。悬停保持不透明，键盘聚焦用 3px 外描边与 2px 白色间隔。品牌操作仍可选 `variant="brand"` 星河蓝底黑字。
 - `Button` 的 `--merach-button-height` 和 `--merach-button-radius` 直接用于默认 md。`shape="rounded"` 固定 4px，`shape="pill"` 固定 200px。指定 `preset` 时场景规格优先。App 跳转用 `Link preset="app"` 保留 `href` 语义。
 - 布局在 767 / 768px 切换。内外边距和间隔使用 `--merach-v3-step` 的整数倍（4px），弹性余量由列宽吸收。字号、行高和固定尺寸取整。固定圆角为 2px 的倍数，`--merach-v3-radius-sm/md/lg` 分别为 4 / 6 / 8px，弹窗沿用 16px。圆形热点、头像、播放键保留轮廓。
 - 分类、场景和评价的分段栏以 `segmentSize` 区分。文字 `#080A0F`，白底跟随选中项，悬停只改光标。`CarouselControls` 箭头图标 24px，方底 40px，命中区 44px，悬停 `#E9EDF0`，按下 `#14C3FF`，键盘内描边 2px、`#0077A8`。
+- `CarouselControls` 未选圆点 8×8px，选中胶囊 32×8px。常规配色为 `#5F646A` 与 `#0077A8`，Hero 为半透明白轨与 28.625px 白色填充。按钮间隔 8px，各承接 4px 间隙，焦点环跟随激活色。手机与粗指针保留独立的 44×44px 最小热区，双页向两侧扩展，多页圆点随热区拉开。
 - `CardRail` 组合 `FeatureCard`、`BenefitCard` 或 `ReviewCard`。静置无投影。器械卡放大图片，场景卡反馈在按钮上，权益卡变更底色、图标和描边，优惠卡反馈在箭头方框，指南仅改变箭头颜色。`ProductCard variant="compact"` 独立响应详情点击。
 - `MediaBanner` 复用 `Carousel`。`ImageHotspots` 脉冲 2 秒，`AwardStrip` 每组 28 秒，悬停和聚焦时暂停滚动。偏好减弱动态效果时关闭自动动画。
-- `BundlePicker` 用 `RadioGroup variant="bundle"` 组合 `Radio` 的 `tierLabel`、正文和 `amount`，按所选项同步图片、参数、价格和清单。`Price preset="bundle"` 通过 `tag` 放置 `Tag preset="savings"`（6px），图片折扣用 `Tag preset="discount"`（4px）。V3 小字促销色与桌面划线价的对比度限制见[实测记录](docs/homepage-v3.md)。
+- `RadioGroup variant="bundle"` 默认保留档位网格。设置 `bundleLayout="list"` 生成带分隔线的单选列表，`selectedCount` 放置本地化计数。列表每行至少 44px。桌面方形勾选 20px，手机档位 16px。选中使用 `#00BEFA` 配深色勾，悬停列表文字 `#006B99`，键盘聚焦描边 2px。强制颜色模式回退原生单选。
+- `BundlePicker` 用 `RadioGroup variant="bundle"` 组合 `Radio` 的 `tierLabel`、正文和 `amount`，按所选项同步图片、参数、价格和清单。`Price preset="bundle"` 通过 `tag` 放置 `Tag preset="savings"`（6px），图片折扣用 `Tag preset="discount"`（4px）。价格统一使用 `tabular-nums`。动态合计可传 `aria-live="polite"`。促销文字 `#B93812` 在 `#FFF4F0` 上为 5.35∶1，划线价 `#5F646A` 在白底为 5.97∶1，均达到普通文字 AA。
 - `Dialog preset="store"` 面板上限 440px，圆角 16px，右上角关闭键 44px。`showActions={false}` 适用于搜索和菜单。`Toast preset="store"` 置于底部安全区上方 24px。
+- `Dialog preset="store" position="bottom"` 在手机全宽贴底，上角 16px、下角 0，内边距 24px 16px 16px，底部叠加安全区。手机标题 22/28px，确认键高 48px。桌面保持居中，标题 24px。两端正文 16/24px。焦点在弹窗内循环，Esc、遮罩或关闭键退出后归还触发元素。开启减弱动态效果时禁用滑入。
 - `Badge preset="bag"` 高 16px，数字 0 隐藏。`InputNumber preset="bag"` 组合框 46px 高、圆角 4px，内部加减按钮 44px。
 - `StoreHeader` 和 `StoreFooter` 接收分组导航、搜索数据、操作与插槽。`SubscribeForm` 输入框与提交按钮间隔 8px，按钮水平内边距 20px。提交使用外部 `onSubscribe`，等待时阻止重复提交。
 

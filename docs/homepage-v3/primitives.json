@@ -14,30 +14,30 @@
       "backgroundColor": "rgb(0, 0, 0)"
     },
     ".hero-shop": {
-      "width": "108px",
+      "width": "120px",
       "height": "38px",
       "borderRadius": "6px",
       "fontSize": "14px",
-      "lineHeight": "14px",
+      "lineHeight": "18px",
       "fontWeight": "600",
-      "padding": "12px 20px",
-      "borderWidth": "0px",
+      "padding": "0px 12px",
+      "borderWidth": "1px",
       "gap": "normal",
-      "color": "rgb(0, 0, 0)",
-      "backgroundColor": "rgb(20, 195, 255)"
+      "color": "rgb(255, 255, 255)",
+      "backgroundColor": "rgb(0, 0, 0)"
     },
     ".hero-learn": {
-      "width": "115px",
+      "width": "120px",
       "height": "38px",
       "borderRadius": "6px",
       "fontSize": "14px",
-      "lineHeight": "14px",
+      "lineHeight": "18px",
       "fontWeight": "600",
-      "padding": "12px 20px",
-      "borderWidth": "0px",
+      "padding": "0px 12px",
+      "borderWidth": "1px",
       "gap": "normal",
       "color": "rgb(0, 0, 0)",
-      "backgroundColor": "rgb(255, 255, 255)"
+      "backgroundColor": "rgba(0, 0, 0, 0)"
     },
     ".bundle-actions .btn-dark": {
       "width": "326px",
@@ -187,7 +187,7 @@
       "fontWeight": "500",
       "padding": "4px 8px",
       "borderWidth": "0px",
-      "color": "rgb(249, 58, 1)",
+      "color": "rgb(185, 56, 18)",
       "backgroundColor": "rgb(255, 244, 240)"
     },
     ".bundle-total strong": {
@@ -196,6 +196,11 @@
       "lineHeight": "29px",
       "fontWeight": "600",
       "color": "rgb(0, 0, 0)"
+    },
+    ".bundle-total s": {
+      "fontSize": "20px",
+      "lineHeight": "24px",
+      "color": "rgb(95, 100, 106)"
     },
     ".vf-footer form input": {
       "height": "53px",
@@ -234,6 +239,11 @@
       "borderRadius": "0px",
       "fontSize": "20px",
       "lineHeight": "24px"
+    },
+    ".v3-dialog[data-kind=bundles]": {
+      "width": "390px",
+      "borderRadius": "16px 16px 0px 0px",
+      "padding": "24px 16px 16px"
     }
   },
   "1920": {
@@ -250,31 +260,31 @@
       "color": "rgb(255, 255, 255)",
       "backgroundColor": "rgb(0, 0, 0)"
     },
-    ".hero-learn": {
-      "width": "138px",
-      "height": "46px",
-      "borderRadius": "6px",
-      "fontSize": "16px",
-      "lineHeight": "14px",
-      "fontWeight": "600",
-      "padding": "16px 24px",
-      "borderWidth": "0px",
-      "gap": "normal",
-      "color": "rgb(0, 0, 0)",
-      "backgroundColor": "rgb(20, 195, 255)"
-    },
     ".hero-shop": {
-      "width": "126px",
-      "height": "46px",
+      "width": "140px",
+      "height": "44px",
       "borderRadius": "6px",
       "fontSize": "16px",
-      "lineHeight": "14px",
+      "lineHeight": "20px",
       "fontWeight": "600",
-      "padding": "16px 24px",
-      "borderWidth": "0px",
+      "padding": "0px 20px",
+      "borderWidth": "1px",
+      "gap": "normal",
+      "color": "rgb(255, 255, 255)",
+      "backgroundColor": "rgb(0, 0, 0)"
+    },
+    ".hero-learn": {
+      "width": "140px",
+      "height": "44px",
+      "borderRadius": "6px",
+      "fontSize": "16px",
+      "lineHeight": "20px",
+      "fontWeight": "600",
+      "padding": "0px 20px",
+      "borderWidth": "1px",
       "gap": "normal",
       "color": "rgb(0, 0, 0)",
-      "backgroundColor": "rgb(255, 255, 255)"
+      "backgroundColor": "rgba(0, 0, 0, 0)"
     },
     ".bundle-actions .btn-dark": {
       "width": "528px",
@@ -424,7 +434,7 @@
       "fontWeight": "500",
       "padding": "4px 12px",
       "borderWidth": "0px",
-      "color": "rgb(249, 58, 1)",
+      "color": "rgb(185, 56, 18)",
       "backgroundColor": "rgb(255, 244, 240)"
     },
     ".bundle-total strong": {
@@ -433,6 +443,11 @@
       "lineHeight": "34px",
       "fontWeight": "600",
       "color": "rgb(0, 0, 0)"
+    },
+    ".bundle-total s": {
+      "fontSize": "24px",
+      "lineHeight": "29px",
+      "color": "rgb(95, 100, 106)"
     },
     ".vf-footer form input": {
       "height": "60px",
@@ -476,6 +491,11 @@
       "width": "40px",
       "height": "40px",
       "borderRadius": "0px"
+    },
+    ".v3-dialog[data-kind=bundles]": {
+      "width": "440px",
+      "borderRadius": "16px",
+      "padding": "32px"
     }
   }
 }

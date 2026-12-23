@@ -230,7 +230,7 @@ export const MERACH_SIDEBAR: SidebarGroup[] = [
         title: '通知反馈',
         defaultOpen: false,
         items: [
-          { id: 'mol-dialog', label: 'Dialog 弹窗', enName: 'Dialog', cnName: '弹窗', layer: 'molecules', subGroup: '通知反馈', status: 'review', figmaNodeId: '7-596773', interactiveDemo: 'dialog' },
+          { id: 'mol-dialog', label: 'Dialog 弹窗', enName: 'Dialog', cnName: '弹窗', layer: 'molecules', subGroup: '通知反馈', status: 'review', figmaNodeId: '7-596773', interactiveDemo: 'dialog', description: '商城底部抽屉与居中弹窗，支持确认、取消与焦点返回。' },
           { id: 'mol-message', label: 'Message 全局提示', enName: 'Message', cnName: '全局提示', layer: 'molecules', subGroup: '通知反馈', status: 'review', figmaNodeId: '7-611613', interactiveDemo: 'message' },
           { id: 'mol-notification', label: 'Notification 消息通知框', enName: 'Notification', cnName: '消息通知框', layer: 'molecules', subGroup: '通知反馈', status: 'review', figmaNodeId: '7-611614', interactiveDemo: 'notification' },
           { id: 'mol-popover', label: 'Popover 气泡卡片', enName: 'Popover', cnName: '气泡卡片', layer: 'molecules', subGroup: '通知反馈', status: 'review', figmaNodeId: '7-583355', interactiveDemo: 'popover' },

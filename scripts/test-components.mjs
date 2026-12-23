@@ -1,5 +1,13 @@
 import assert from 'node:assert/strict';
 
+function contrast(first, second) {
+  const luminance = color => color.match(/\d+/g).map(value => Number(value) / 255)
+    .map(x => x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4)
+    .reduce((sum, x, i) => sum + x * [.2126, .7152, .0722][i], .05);
+  const a = luminance(first), b = luminance(second);
+  return Math.max(a, b) / Math.min(a, b);
+}
+
 // Exercise the components as consumers see them from the catalog, outside the home page.
 export async function testComponents({ open, capture, css, measure }) {
   async function noPagePreview(page) {
@@ -47,13 +55,32 @@ export async function testComponents({ open, capture, css, measure }) {
       assert.equal(await css(sample,'paddingLeft'), phone ? '12px' : '20px');
       assert.equal(await css(sample,'fontWeight'), '600');
       for (const [label,mobile,desktop,radius] of [
-        ['首屏',38,46,6], ['套餐',38,56,6], ['品牌',38,48,6], ['场景',48,47,4], ['App',48,56,4], ['订阅',42,60,8], ['弹窗',46,46,6], ['导航',44,44,0],
+        ['首屏',38,44,6], ['套餐',38,56,6], ['品牌',38,48,6], ['场景',48,47,4], ['App',48,56,4], ['订阅',42,60,8], ['弹窗',46,46,6], ['导航',44,44,0],
       ]) {
         await select(label);
         await dimensions(sample, phone ? mobile : desktop, radius);
+        if (label === '首屏') {
+          assert.equal(await css(sample, 'width'),phone ? '120px' : '140px');
+          assert.equal(await css(sample, 'backgroundColor'),'rgb(0, 0, 0)');
+          assert.equal(await css(sample, 'color'),'rgb(255, 255, 255)');
+          if (width === 1920) {
+            await sample.hover();
+            assert.equal(await css(sample,'backgroundColor'),'rgb(51, 51, 51)');
+            assert.equal(await css(sample,'opacity'),'1');
+            await page.mouse.down();
+            assert.equal(await css(sample,'backgroundColor'),'rgb(16, 24, 32)');
+            await page.mouse.up();
+            await page.mouse.move(0,0);
+          }
+        }
         if (label === '套餐') {
           await page.getByRole('group', {name:'颜色', exact:true}).getByRole('button',{name:'white',exact:true}).click();
           await dimensions(sample,phone ? 40 : 56,6);
+          if (width === 1920) {
+            await sample.hover();
+            assert.equal(await css(sample,'backgroundColor'),'rgb(227, 233, 237)');
+            assert.equal(await css(sample,'opacity'),'1');
+          }
         }
         if (label === '首屏' && width === 390 && phone) {
           await page.evaluate(() => window.scrollTo(0,0));
@@ -105,7 +132,7 @@ export async function testComponents({ open, capture, css, measure }) {
         assert.equal(await css(page.locator('[data-spec=h2]'),'lineHeight'),expect('32px','58px'));
       }
       if (id === 'atom-layout') await page.getByText(expect('358px','1440px'), {exact:true}).first().waitFor();
-      if (id === 'atom-radius') await dimensions(el,expect(38,46),6);
+      if (id === 'atom-radius') await dimensions(el,expect(38,44),6);
       if (id === 'mol-link') {
         assert.deepEqual(await measure(el),expect([228,48],[258,56]));
         assert.equal(await css(el,'borderRadius'),'4px');
@@ -119,8 +146,29 @@ export async function testComponents({ open, capture, css, measure }) {
       }
       if (id === 'mol-carousel-controls') {
         assert.equal(await el.locator('.mv3-arrow').count(), expect(0,2));
+        const pages = el.locator('.mv3-page');
+        const hero = page.locator('.mv3-pager-hero').first();
+        const activeMark = '.mv3-page[aria-pressed=true] .mv3-page-mark';
+        assert.equal(await css(el.locator('.mv3-marks'),'gap'),'8px');
+        assert.deepEqual(await measure(el.locator(activeMark)),[32,8]);
+        assert.deepEqual(await measure(el.locator('[aria-pressed=false] .mv3-page-mark').first()),[8,8]);
+        assert.equal(await css(hero.locator(activeMark),'width','::before'),'28.625px');
+        const heroMarks = await hero.locator('.mv3-page-mark').evaluateAll(marks => marks.map(e=>e.getBoundingClientRect()));
+        assert.equal(heroMarks[1].left - heroMarks[0].right,8);
+        if (phone) {
+          for (const group of [el,hero]) {
+            await group.scrollIntoViewIfNeeded();
+            assert.ok(await group.locator('.mv3-page').evaluateAll(buttons => buttons.every(button => {
+              const { x, y, width, height } = button.getBoundingClientRect();
+              return width >= 44 && height >= 44 && [1,43].every(dx => [1,43].every(dy =>
+                document.elementFromPoint(x + dx,y + dy)?.closest('button') === button));
+            })));
+          }
+        }
         await el.locator('.mv3-page').first().press('End');
         assert.equal(await el.locator('.mv3-page').last().getAttribute('aria-pressed'),'true');
+        assert.equal(await css(pages.last().locator('.mv3-page-mark'),'outlineColor'),'rgb(0, 119, 168)');
+        await pages.last().press('Home');
         if (!phone) await dimensions(el.locator('.mv3-arrow').last(),40,0);
       }
       if (id === 'mol-radio') {
@@ -128,6 +176,20 @@ export async function testComponents({ open, capture, css, measure }) {
         assert.equal(await css(page.locator('.mv3-bundle-tiers'),'gap'),expect('4px','8px'));
         await el.click();
         assert.ok(await el.locator('input').isChecked());
+        assert.deepEqual(await measure(el.locator('input')), expect([16,16],[20,20]));
+        const options = page.locator('.mv3-bundle-option');
+        const first = options.first().locator('input');
+        assert.deepEqual(await measure(first),[20,20]);
+        assert.ok((await measure(options.first()))[1] >= 44);
+        await first.press('ArrowDown');
+        assert.ok(await options.nth(1).locator('input').isChecked());
+        assert.equal(await css(options.nth(1),'outlineWidth'),'2px');
+        assert.equal(await css(options.nth(1).locator('input'),'backgroundColor'),'rgb(0, 190, 250)');
+        await options.first().hover();
+        assert.equal(await css(options.first(),'color'),'rgb(0, 107, 153)');
+        await page.emulateMedia({ forcedColors:'active' });
+        assert.notEqual(await css(first,'appearance'),'none');
+        await page.emulateMedia({ forcedColors:'none' });
       }
       if (id === 'mol-input-field' || id === 'mol-subscribe-form') {
         const email = page.locator('.mv3-input-subscribe').first();
@@ -140,7 +202,34 @@ export async function testComponents({ open, capture, css, measure }) {
           await page.getByText(/邮箱格式校验通过/).waitFor();
         }
       }
-      if (id === 'mol-price-label') assert.equal(await css(el.locator('strong'),'fontSize'),expect('24px','28px'));
+      if (id === 'mol-price-label') {
+        assert.equal(await css(el.locator('strong'),'fontSize'),expect('24px','28px'));
+        assert.equal(await el.getAttribute('aria-live'),'polite');
+        const tag = el.locator('.mv3-tag-savings');
+        for (const target of [el.locator('strong'),el.locator('s'),tag]) {
+          assert.equal(await css(target,'fontVariantNumeric'),'tabular-nums');
+        }
+        const promo = await css(tag,'color');
+        const original = await css(el.locator('s'),'color');
+        assert.equal(promo,'rgb(185, 56, 18)');
+        assert.equal(original,'rgb(95, 100, 106)');
+        assert.equal(contrast(promo,await css(tag,'backgroundColor')).toFixed(2),'5.35');
+        assert.equal(contrast(original,await css(page.locator('.v3-commerce-tray').first(),'backgroundColor')).toFixed(2),'5.97');
+        const toggle = page.getByRole('switch',{name:'促销现价'});
+        await toggle.click();
+        assert.equal(await css(el.locator('strong'),'color'),promo);
+        await toggle.click();
+      }
+      if (['mol-price-label','mol-carousel-controls','mol-radio'].includes(id)) {
+        await page.setViewportSize({width:expect(390,1920),height:expect(844,1080)});
+        if (phone) {
+          const target = id === 'mol-radio' ? page.locator('.mv3-bundle-options') : el;
+          await target.evaluate(e => e.scrollIntoView({block:'center'}));
+        } else await page.evaluate(() => window.scrollTo(0,0));
+        await capture(page,id + '-' + expect(390,1920));
+        await page.setViewportSize({width:1536,height:1080});
+        await page.evaluate(() => window.scrollTo(0,0));
+      }
       if (id === 'mol-tag') {
         assert.deepEqual(await measure(el),expect([71,22],[97,27]));
         assert.equal(await css(el,'borderRadius'),'6px');
@@ -167,6 +256,50 @@ export async function testComponents({ open, capture, css, measure }) {
   for (const width of [390, 1920]) {
     const phone = width === 390;
     const page = await open(width, '?doc=mol-dialog');
+    if (!phone) await choose(page,'桌面 1920');
+    const trigger = page.getByRole('button',{name:'选择套餐',exact:true});
+    const sheet = page.locator('.mv3-dialog-sheet .mv3-dialog');
+    const close = sheet.locator('.mv3-dialog-close');
+    const confirm = sheet.getByRole('button',{name:'确认选择'});
+    await trigger.click();
+    assert.deepEqual(await measure(close),[44,44]);
+    assert.ok(await close.evaluate(e=>e.matches(':focus')));
+    assert.equal(await css(sheet,'borderRadius'),phone ? '16px 16px 0px 0px' : '16px');
+    assert.equal(await css(sheet,'width'),phone ? '390px' : '440px');
+    assert.equal(await css(sheet,'animationName'),'none');
+    assert.equal(await css(sheet.locator('h2'),'fontSize'),phone ? '22px' : '24px');
+    assert.equal(await css(sheet.locator('.mv3-dialog-description'),'fontSize'),'16px');
+    await dimensions(confirm,phone ? 48 : 46,6);
+    const bounds = await sheet.boundingBox();
+    assert.equal(phone ? bounds.y + bounds.height : bounds.y + bounds.height/2,phone ? 844 : 540);
+    await capture(page,'sheet-' + width);
+    await page.keyboard.press('Shift+Tab');
+    assert.ok(await confirm.evaluate(e=>e.matches(':focus')));
+    await page.keyboard.press('Tab');
+    assert.ok(await close.evaluate(e=>e.matches(':focus')));
+    await sheet.locator('.mv3-bundle-option').nth(1).click();
+    await page.keyboard.press('Escape');
+    await sheet.waitFor({state:'hidden'});
+    assert.ok(await trigger.evaluate(e=>e.matches(':focus')));
+    await trigger.click();
+    assert.ok(await sheet.locator('input').first().isChecked());
+    await page.mouse.click(8,8);
+    await sheet.waitFor({state:'hidden'});
+    await trigger.click();
+    await sheet.locator('.mv3-bundle-option').nth(1).click();
+    await confirm.click();
+    await page.getByText('已选 NovaRow 950',{exact:true}).waitFor();
+    await trigger.click();
+    await close.click();
+    assert.ok(await trigger.evaluate(e=>e.matches(':focus')));
+    if (phone) {
+      await page.emulateMedia({reducedMotion:'no-preference'});
+      await trigger.click();
+      assert.equal(await css(sheet,'animationName'),'mv3-show-sheet');
+      await page.keyboard.press('Escape');
+      await sheet.waitFor({state:'hidden'});
+      await page.emulateMedia({reducedMotion:'reduce'});
+    }
     await page.getByText('打开商城弹窗',{exact:true}).click();
     const panel = page.locator('.mv3-dialog');
     await dimensions(panel.locator('.mv3-cta-dialog'),46,6);

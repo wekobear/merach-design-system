@@ -69,10 +69,10 @@ export default function HomepageDemo() {
       <HeaderDemo count={count} onBag={() => setBagOpen(true)} onNotify={notify} onCategory={setCategory} onDetail={show} />
       <main>
         <div id="hero">
-          <MediaBanner slides={slides} ariaLabel="Featured equipment" actions={(_, phone) => (
+          <MediaBanner slides={slides} ariaLabel="Featured equipment" actions={slide => (
             <>
-              <Button preset="hero" variant="brand" onClick={() => go(phone ? 'bundle' : 'system')}>{phone ? 'Shop Now' : 'Learn More'}</Button>
-              <Button preset="hero" variant="white" onClick={() => go(phone ? 'system' : 'bundle')}>{phone ? 'Learn More' : 'Shop Now'}</Button>
+              <Button preset="hero" onClick={() => go('bundle')}>Shop Now</Button>
+              <Button preset="hero" variant={slide.key === 'training' ? 'outline' : 'outline-white'} onClick={() => go('system')}>Learn More</Button>
             </>
           )} />
         </div>

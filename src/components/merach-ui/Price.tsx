@@ -1,10 +1,11 @@
-import type { ReactNode } from 'react';
+import type { AriaAttributes, ReactNode } from 'react';
 import { cn, formatFixed, formatThousands, parseDecimal, type MerachCommonProps } from './utils';
 
 /* Formatted current and original prices with tabular numerals. */
 
 export type MerachPriceSize = 'sm' | 'md' | 'lg' | 'xl';
 export type MerachPriceTone = 'default' | 'brand' | 'promo';
+export type MerachPricePreset = 'bundle';
 
 export interface MerachPriceProps extends MerachCommonProps {
   price: number | string;
@@ -23,7 +24,9 @@ export interface MerachPriceProps extends MerachCommonProps {
   /** @default "default" */
   tone?: MerachPriceTone;
   /** Full-size amount, compare-at price and savings in a responsive row. */
-  preset?: 'bundle';
+  preset?: MerachPricePreset;
+  /** Use polite for a changing total. Static prices do not announce updates. */
+  'aria-live'?: AriaAttributes['aria-live'];
   /** Slot for a Tag (e.g. 限时直降). */
   tag?: ReactNode;
 }
@@ -38,7 +41,7 @@ const SIZES = {
 const TONES = {
   default: 'text-[var(--foreground)]',
   brand: 'text-[#0369A1] dark:text-[#14C3FF]',
-  promo: 'text-[#B93812] dark:text-[#FF7049]',
+  promo: 'text-[var(--merach-v3-promo-text)] dark:text-[#FF7049]',
 } as const;
 
 function parsePrice(price: number | string) {
@@ -57,6 +60,7 @@ export const Price: React.FC<MerachPriceProps> = ({
   size = 'md',
   tone = 'default',
   preset,
+  'aria-live': live,
   tag,
   className,
   style,
@@ -76,8 +80,8 @@ export const Price: React.FC<MerachPriceProps> = ({
     const amount = (value: ReturnType<typeof format>) =>
       value.sign + symbol + value.integer + (value.decimal === undefined ? '' : '.' + value.decimal);
     return (
-      <div className={cn('mv3-bundle-price', className)} style={style}>
-        <strong className={tone === 'default' ? undefined : TONES[tone]}>
+      <div className={cn('mv3-bundle-price', className)} style={style} aria-live={live}>
+        <strong data-tone={tone}>
           {formatted ? amount(formatted) : fallback}
         </strong>
         {original && <s>{amount(original)}</s>}
@@ -89,7 +93,7 @@ export const Price: React.FC<MerachPriceProps> = ({
   const s = SIZES[size];
 
   return (
-    <div className={cn('inline-flex flex-wrap items-baseline gap-x-2 gap-y-1', className)} style={style}>
+    <div className={cn('inline-flex flex-wrap items-baseline gap-x-2 gap-y-1 font-[family-name:var(--merach-v3-font)] tabular-nums', className)} style={style} aria-live={live}>
       <span
         className={cn(
           'inline-flex items-baseline font-semibold leading-none tabular-nums',
@@ -108,7 +112,7 @@ export const Price: React.FC<MerachPriceProps> = ({
       </span>
 
       {original && (
-        <span className={cn('leading-none text-[var(--muted)] tabular-nums', s.original)}>
+        <span className={cn('leading-none text-[var(--merach-gray-7)] tabular-nums', s.original)}>
           <span className="sr-only">原价 </span>
           <s>{original.sign}{symbol}{original.integer}{original.decimal !== undefined && `.${original.decimal}`}</s>
         </span>

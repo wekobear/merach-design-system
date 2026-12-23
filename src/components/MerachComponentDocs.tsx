@@ -566,25 +566,45 @@ const SwitchDoc: React.FC = () => {
 
 /* -------------------------------- Radio ----------------------------------- */
 
+const kits = ['S26 Aura Bike', 'NovaRow 950', 'T12 Treadmill'];
+
+function BundleOptions({ value, onChange, showCount }: { value: string; onChange: (kit: string) => void; showCount?: boolean }) {
+  return (
+    <RadioGroup variant="bundle" bundleLayout="list" ariaLabel="Choose a bundle"
+      selectedCount={showCount ? (value ? '1 selected' : '0 selected') : undefined} value={value} onChange={onChange}>
+      {kits.map(kit => <Radio key={kit} value={kit} amount="$399">{kit}</Radio>)}
+    </RadioGroup>
+  );
+}
+
 const RadioDoc: React.FC = () => {
   const [tier, setTier] = useState('2');
+  const [kit, setKit] = useState(kits[0]);
   const phone = useExamplePhone();
   const [goal, setGoal] = useState('fat');
   const [plan, setPlan] = useState('8w');
 
   return (
     <DocShell
-      intro="套餐选项使用 bundle 变体，选中后显示白底、深色描边和勾选标记。可用方向键更换选项。"
+      intro="套餐单选支持档位网格和列表。点击整行或使用方向键切换，方形勾选标记表示当前选择。"
       evolution="对齐 NutUI RadioGroup 的 direction / value / onChange API，新增 pill 分段选择变体以承接 HeroUI 分段控件质感。"
       api={[
         { name: 'value / defaultValue / onChange', type: 'unknown · (v: unknown) => void', def: '—', desc: 'RadioGroup 受控 / 非受控值' },
         { name: 'direction', type: `'horizontal' | 'vertical'`, def: `'horizontal'`, desc: '排布方向' },
         { name: 'variant', type: `'dot' | 'pill' | 'bundle'`, def: `'dot'`, desc: '圆点、胶囊或套餐选项' },
+        { name: 'bundleLayout', type: "'tiers' | 'list'", def: "'tiers'", desc: 'bundle 可选档位网格或单选列表。' },
+        { name: 'selectedCount', type: 'ReactNode', def: '—', desc: '套餐列表标题右侧的本地化计数，由调用方提供。' },
         { name: 'tierLabel / amount', type: 'ReactNode', def: '—', desc: '传给 Radio 的档位名称和价格。' },
         { name: 'disabled', type: 'boolean', def: 'false', desc: '整组禁用（Radio 级也可单独禁用）' },
         { name: 'ariaLabel', type: 'string', def: '—', desc: 'radiogroup 无障碍标签' },
       ]}
       code={`import { Radio, RadioGroup } from '@/components/merach-ui';
+
+<RadioGroup variant="bundle" bundleLayout="list" ariaLabel="Choose a bundle"
+  defaultValue="s26" selectedCount="1 selected">
+  <Radio value="s26" amount="$399">S26 Aura Bike</Radio>
+  <Radio value="nova" amount="$399">NovaRow 950</Radio>
+</RadioGroup>
 
 <RadioGroup variant="bundle" defaultValue="2" ariaLabel="套餐">
   <Radio value="1" tierLabel="Standard" amount="$399">Corner Gym</Radio>
@@ -603,6 +623,12 @@ const RadioDoc: React.FC = () => {
   <Radio value="12w">12 周</Radio>
 </RadioGroup>`}
     >
+      <Section className="mv3-doc-control" title="套餐单选列表 · list"
+        note={`当前选择 ${kit}。方形标记 20px，整行可点，方向键切换。高对比度模式使用原生单选按钮。`}>
+        <div className={phone ? 'mx-auto max-w-[326px]' : 'mx-auto max-w-[528px]'}>
+          <BundleOptions value={kit} onChange={setKit} showCount />
+        </div>
+      </Section>
       <Section className="mv3-doc-control" title="套餐档位 · bundle" note={`已选择第 ${tier} 档，圆角 4px，档位间距 ${phone ? 4 : 8}px。`}>
         <RadioGroup className={phone ? 'mx-auto max-w-[326px]' : 'mx-auto max-w-[528px]'} variant="bundle" value={tier} onChange={setTier} ariaLabel="套餐档位">
           {['Standard', 'Essential', 'Standard'].map((label, i) =>
@@ -839,6 +865,7 @@ const PriceDoc: React.FC = () => (
       { name: 'thousands', type: 'boolean', def: 'true', desc: '千分位分组' },
       { name: 'size', type: `'sm' | 'md' | 'lg' | 'xl'`, def: `'md'`, desc: '15 / 19 / 25 / 32px 整数主字号' },
       { name: 'tone', type: `'default' | 'brand' | 'promo'`, def: `'default'`, desc: 'brand 星河蓝（AA 深化），promo 燃脂暖橙' },
+      { name: 'aria-live', type: "'polite' | 'assertive' | 'off'", def: '—', desc: '动态合计建议设为 polite，静态价格默认不播报。' },
       { name: 'tag', type: 'ReactNode', def: '—', desc: '促销标签插槽（建议 Merach Tag）' },
     ]}
     code={`import { Price, Tag } from '@/components/merach-ui';
@@ -1265,6 +1292,10 @@ const PaginationDoc: React.FC = () => {
 /* --------------------------------- Dialog ---------------------------------- */
 
 const DialogDoc: React.FC = () => {
+  const phone = useExamplePhone();
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [kit, setKit] = useState(kits[0]);
+  const [draft, setDraft] = useState(kit);
   const [storeOpen, setStoreOpen] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [dangerOpen, setDangerOpen] = useState(false);
@@ -1282,10 +1313,11 @@ const DialogDoc: React.FC = () => {
 
   return (
     <DocShell
-      intro="Dialog 使用 16px 面板圆角。商城弹窗宽度上限为 440px，通用确认框为 520px。两者均支持 Esc 与关闭后恢复焦点。"
+      intro="商城弹窗支持手机底部抽屉和居中弹窗。居中时商城面板最大宽 440px，通用确认框最大宽 520px。关闭后焦点回到触发按钮。"
       evolution="商城弹窗保留右上角关闭按钮。搜索与菜单只显示内容区，套餐详情可加底部操作。"
       api={[
         { name: 'preset', type: 'store', def: '—', desc: '商城弹窗最大宽度 440px，右上角关闭按钮 44px。' },
+        { name: 'position', type: "'center' | 'bottom'", def: "'center'", desc: 'store 的 bottom 在手机贴底，桌面保持居中。' },
         { name: 'showActions', type: 'boolean', def: 'true', desc: '菜单和搜索可关闭底部操作区' },
         { name: 'closeLabel', type: 'string', def: '关闭', desc: '右上角关闭按钮的无障碍名称' },
         { name: 'open / onClose', type: 'boolean · () => void', def: '—', desc: '受控开关；ESC 与遮罩点击触发 onClose' },
@@ -1297,6 +1329,10 @@ const DialogDoc: React.FC = () => {
         { name: 'children', type: 'ReactNode', def: '—', desc: '自定义内容区' },
       ]}
       code={`import { Dialog } from '@/components/merach-ui';
+
+<Dialog preset="store" position="bottom" open={open} onClose={() => setOpen(false)}
+  title="Choose a bundle" showCancel={false} confirmText="Confirm selection"
+  onConfirm={handleConfirm}>{options}</Dialog>
 
 <Dialog preset="store" open={open} onClose={() => setOpen(false)}
   title="Corner Gym" showCancel={false} confirmText="Add to Cart" />
@@ -1310,6 +1346,18 @@ const DialogDoc: React.FC = () => {
 />
 <Dialog danger title="删除训练记录" description="删除后无法恢复，确认继续？" ... />`}
     >
+      <Section title="套餐选择 · 底部抽屉"
+        note={phone ? '手机贴底，上角 16px，底部预留安全区。按 Esc、点遮罩或关闭键可放弃更改。' : '桌面居中，最大宽 440px。切换到手机基准可预览底部抽屉。'}>
+        <div className="flex flex-wrap items-center gap-4">
+          <Button aria-haspopup="dialog" onClick={() => { setDraft(kit); setSheetOpen(true); }}>选择套餐</Button>
+          <span role="status" className="text-sm">已选 {kit}</span>
+        </div>
+        <Dialog preset="store" position="bottom" open={sheetOpen} onClose={() => setSheetOpen(false)}
+          title="选择套餐" description="确认后更新当前套餐。" showCancel={false} confirmText="确认选择"
+          onConfirm={() => { setKit(draft); setSheetOpen(false); }}>
+          <BundleOptions value={draft} onChange={setDraft} />
+        </Dialog>
+      </Section>
       <Section title="商城弹窗" note="面板圆角 16px，主操作高 46px、圆角 6px。仅演示关闭流程。">
         <Button onClick={() => setStoreOpen(true)}>打开商城弹窗</Button>
         <Dialog preset="store" open={storeOpen} onClose={() => setStoreOpen(false)}

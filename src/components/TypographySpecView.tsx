@@ -174,8 +174,8 @@ html {
           <code className="mt-3 text-xs text-[var(--muted)]">H2 · {phone ? '32 / 32px' : '48 / 58px'} · 500</code>
           <p data-spec="h2" className="mv3-heading min-w-0 [overflow-wrap:anywhere]" style={{ color: 'var(--foreground)' }}>Smart Connectivity</p>
           <code className="text-xs text-[var(--muted)]">--merach-v3-title / --merach-v3-title-line</code>
-          <code className="mt-3 text-xs text-[var(--muted)]">首屏按钮 · {phone ? '14' : '16'} / 14px · 600</code>
-          <Button className="justify-self-start" variant="brand" preset="hero">{phone ? 'Shop Now' : 'Learn More'}</Button>
+          <code className="mt-3 text-xs text-[var(--muted)]">首屏按钮 · {phone ? '14 / 18' : '16 / 20'}px · 600</code>
+          <Button className="justify-self-start" preset="hero">Shop Now</Button>
           <code className="text-xs text-[var(--muted)]">--merach-v3-body / 14px</code>
         </div>
         <p className="text-sm leading-5 text-[var(--muted)]">数值依次为字号、行高与字重。手机端分类、场景、权益标题行高分别为 33、38、35px。下方保留文档界面字阶。</p>

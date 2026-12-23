@@ -1,16 +1,17 @@
 import { createContext, useContext, useId } from 'react';
 import type { ReactNode } from 'react';
-import { Check } from 'lucide-react';
 import { cn, useControllableState, type MerachCommonProps } from './utils';
 
 /* Grouped native radio controls with dot, pill and bundle variants. */
 
 export type MerachRadioVariant = 'dot' | 'pill' | 'bundle';
+export type MerachBundleLayout = 'tiers' | 'list';
 
 interface RadioGroupContextValue {
   value: unknown;
   disabled: boolean;
   variant: MerachRadioVariant;
+  bundleLayout: MerachBundleLayout;
   onSelect: (value: unknown) => void;
   name: string;
 }
@@ -27,6 +28,10 @@ export interface MerachRadioGroupProps<T = unknown> extends MerachCommonProps {
   direction?: MerachRadioGroupDirection;
   /** @default "dot" */
   variant?: MerachRadioVariant;
+  /** Choose a tier grid (default) or a single-select list for variant="bundle". */
+  bundleLayout?: MerachBundleLayout;
+  /** Optional localized summary beside the list label, e.g. "1 selected". */
+  selectedCount?: ReactNode;
   /** @default false */
   disabled?: boolean;
   children: ReactNode;
@@ -40,6 +45,8 @@ export function RadioGroup<T = unknown>(props: MerachRadioGroupProps<T>) {
     onChange,
     direction = 'horizontal',
     variant = 'dot',
+    bundleLayout = 'tiers',
+    selectedCount,
     disabled = false,
     children,
     className,
@@ -48,6 +55,7 @@ export function RadioGroup<T = unknown>(props: MerachRadioGroupProps<T>) {
   } = props;
 
   const name = useId();
+  const list = variant === 'bundle' && bundleLayout === 'list';
   const [value, setValue] = useControllableState<unknown>({
     value: valueProp,
     defaultValue,
@@ -61,18 +69,24 @@ export function RadioGroup<T = unknown>(props: MerachRadioGroupProps<T>) {
       aria-label={ariaLabel}
       aria-disabled={disabled || undefined}
       className={cn(
-        variant === 'bundle' ? 'mv3-bundle-tiers' : direction === 'horizontal'
+        list ? 'mv3-bundle-options' : variant === 'bundle' ? 'mv3-bundle-tiers' : direction === 'horizontal'
           ? 'flex flex-wrap items-center gap-x-5 gap-y-2.5'
           : 'flex flex-col gap-3',
         className,
       )}
       style={style}
     >
+      {list && selectedCount != null && (
+        <div className="mv3-bundle-summary">
+          {ariaLabel}<span aria-live="polite">{selectedCount}</span>
+        </div>
+      )}
       <RadioGroupContext.Provider
         value={{
           value,
           disabled,
           variant,
+          bundleLayout,
           onSelect: (option) => setValue(() => option),
           name,
         }}
@@ -102,31 +116,33 @@ export const Radio: React.FC<MerachRadioProps> = ({ value, children, tierLabel, 
   const isDisabled = disabled || group.disabled || value === undefined;
   const checked = value !== undefined && Object.is(group.value, value);
   const focus = 'peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--foreground)]';
+  const bundle = group.variant === 'bundle';
+  const tier = bundle && group.bundleLayout === 'tiers';
+  const input = (
+    <input
+      type="radio"
+      name={group.name}
+      className={bundle ? 'mv3-bundle-check' : 'peer sr-only'}
+      aria-label={ariaLabel ?? (children == null && (typeof value === 'number' || typeof value === 'string') ? String(value) : undefined)}
+      checked={checked}
+      disabled={isDisabled}
+      onChange={() => group.onSelect(value)}
+    />
+  );
 
   return (
     <label
       className={cn(
-        group.variant === 'bundle' ? 'mv3-bundle-tier' : 'inline-flex min-h-6 items-center gap-2',
+        tier ? 'mv3-bundle-tier' : bundle ? 'mv3-bundle-option' : 'inline-flex min-h-6 items-center gap-2',
         isDisabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer',
         className,
       )}
       style={style}
     >
-      <input
-        type="radio"
-        name={group.name}
-        className="peer sr-only"
-        aria-label={ariaLabel ?? (children == null && (typeof value === 'number' || typeof value === 'string') ? String(value) : undefined)}
-        checked={checked}
-        disabled={isDisabled}
-        onChange={() => group.onSelect(value)}
-      />
-      {group.variant === 'bundle' ? (
+      {!tier && input}
+      {bundle ? (
         <>
-          <span className="mv3-bundle-label">
-            <Check aria-hidden strokeWidth={3} />
-            {tierLabel}
-          </span>
+          {tier && <span className="mv3-bundle-label">{input}{tierLabel}</span>}
           <span>{children}</span>
           {amount != null && <strong>{amount}</strong>}
         </>

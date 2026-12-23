@@ -50,8 +50,9 @@ async function layout(p, width) {
   await p.waitForFunction(mobile => document.querySelectorAll('.mv3-hotspot-pin').length === (mobile ? 1 : 3), phone);
   assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), width);
   assert.equal(await p.locator('h1').count(), 1);
-  assert.deepEqual(await p.locator('.mv3-hero .mv3-cta').allTextContents(), phone ? ['Shop Now', 'Learn More'] : ['Learn More', 'Shop Now']);
-  assert.equal(await css(at('.mv3-hero .mv3-cta'), 'backgroundColor'), 'rgb(20, 195, 255)');
+  assert.deepEqual(await p.locator('.mv3-hero .mv3-cta').allTextContents(), ['Shop Now', 'Learn More']);
+  assert.equal(await css(at('.mv3-hero .mv3-cta'), 'backgroundColor'), 'rgb(0, 0, 0)');
+  assert.equal(await css(at('.mv3-hero .mv3-cta'), 'color'), 'rgb(255, 255, 255)');
   assert.equal(await at('.mv3-bundle-list').evaluate(el => el.open), !phone);
   assert.equal(await p.locator('.mv3-segment').count(), 7);
   assert.equal(await p.locator('.mv3-segment[aria-pressed=true]').count(), 3);
@@ -59,9 +60,9 @@ async function layout(p, width) {
   assert.equal(await p.locator('.mv3-arrow').count(), phone ? 0 : 4);
   if (![390,1920].includes(width)) return;
   for (const [selector, mobile, desktop] of [
-    ['.mv3-hero', [390,620], [1920,900]], ['.mv3-hero .mv3-cta', [108,38], [138,46]],
+    ['.mv3-hero', [390,620], [1920,900]], ['.mv3-hero .mv3-cta', [120,38], [140,44]],
     ['#categories .mv3-segments', [225,49], [246,60]], ['.mv3-feature-category', [183,172], [272,252]],
-    ['.mv3-hotspot-detail', [358,140], [612,281]], ['.mv3-bundle', [358,933], [1440,679]],
+    ['.mv3-hotspot-detail', [358,140], [612,281]], ['.mv3-bundle', [358,932], [1440,679]],
     ['.mv3-bundle-actions .mv3-cta[data-v3-tone=primary]', [326,38], [528,56]],
     ['.mv3-tag-savings',[71,22],[97,27]], ['.mv3-cta-scene',[158,48],[156,47]],
     ['.mv3-feature-scene',[320,415],[467,604]], ['.mv3-benefit',[358,154],[278,154]],

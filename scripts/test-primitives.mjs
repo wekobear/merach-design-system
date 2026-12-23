@@ -23,8 +23,8 @@ const source = `
     return <>
       <div id="direct">
         <Button>Buy now</Button>
-        <Button preset="hero" variant="brand">{phone ? "Shop Now" : "Learn More"}</Button>
-        <Button preset="hero" variant="white">{phone ? "Learn More" : "Shop Now"}</Button>
+        <Button preset="hero">Shop Now</Button>
+        <Button preset="hero" variant="outline">Learn More</Button>
         <div style={{width: phone ? 326 : 528}}>
           <Button preset="bundle" block>Add to Cart</Button>
           <Button preset="bundle" variant="white" block>Learn More</Button>
@@ -41,6 +41,8 @@ const source = `
       </div>
       <Button preset="nav" aria-label="Search"><ChevronRight /></Button>
       <Button id="busy" preset="subscribe" loading>Submit</Button>
+      <Button id="brand" preset="hero" variant="brand">Shop Now</Button>
+      <Dialog preset="store" open onClose={() => {}} title="Corner Gym" showActions={false} />
       ${checks.map(sample => '<section id="sample-' + sample.name + '"><Sample' + sample.name + ' /></section>').join('\n')}
     </>;
   }
@@ -90,7 +92,7 @@ try {
     const actual = await metrics(page.locator('#direct button, #direct a'));
     const names = ['defaultMd','hero','hero','bundle','bundleWhite','brand','scene','app','app','subscribe','dialog'];
     assert.equal(actual.length, names.length);
-    const selectors = ['Button', phone ? '.hero-shop' : '.hero-learn', phone ? '.hero-learn' : '.hero-shop',
+    const selectors = ['Button', '.hero-shop', '.hero-learn',
       '.bundle-actions .btn-dark', '.bundle-actions .btn-white', phone ? '.brand-message .v3l-learn' : '.brand-message [data-add]',
       '.space-story button', '.scene-copy a', '.v3l-app-link', '.vf-footer form button', '.v3-dialog .btn-pill'];
     report[width] = Object.fromEntries(selectors.map((selector, i) => [selector, actual[i]]));
@@ -103,6 +105,7 @@ try {
       ['#categories .v3-switch','.mv3-segments', ['width','height','borderRadius','padding','backgroundColor']],
       ['.bundle-total span','.mv3-tag-savings', properties.filter(k => k !== 'gap')],
       ['.bundle-total strong','.mv3-bundle-price strong', ['height','fontSize','lineHeight','fontWeight','color']],
+      ['.bundle-total s','.mv3-bundle-price s', ['fontSize','lineHeight','color']],
       ['.vf-footer form input','.mv3-input-subscribe', ['height','padding','borderRadius','fontSize','lineHeight']],
       ['.v3-dialog','.mv3-dialog', ['width','borderRadius','padding']],
       ['.v3-dialog > button','.mv3-dialog-close', ['width','height','borderRadius','fontSize']],
@@ -151,7 +154,17 @@ try {
     for (const [i,name] of names.entries()) {
       const target = manifest.constraints.homepageV3.buttonMetricsPx[name][phone ? 'phone' : 'desktop'];
       assert.deepEqual([actual[i].height,actual[i].borderRadius],[target.height+'px',target.radius+'px'],width+' '+name);
+      if (target.width) assert.equal(actual[i].width,target.width+'px',width+' '+name);
     }
+    assert.deepEqual([actual[1].backgroundColor,actual[1].color],['rgb(0, 0, 0)','rgb(255, 255, 255)']);
+    const [brand] = await metrics(page.locator('#brand'));
+    assert.deepEqual([brand.backgroundColor,brand.color],['rgb(20, 195, 255)','rgb(0, 0, 0)']);
+    const sheet = page.locator('.mv3-dialog-sheet .mv3-dialog');
+    const [sheetStyle] = await metrics(sheet);
+    assert.equal(sheetStyle.width,phone ? '390px' : '440px');
+    assert.equal(sheetStyle.borderRadius,phone ? '16px 16px 0px 0px' : '16px');
+    assert.equal(await sheet.evaluate(el => getComputedStyle(el).animationName),'none');
+    report[width]['.v3-dialog[data-kind=bundles]'] = selectProps(sheetStyle,['width','borderRadius','padding']);
     const shape = selector => page.locator(selector).first().evaluate(el => [el.getBoundingClientRect().width, el.getBoundingClientRect().height, getComputedStyle(el).borderRadius]);
     const row = await metrics(page.locator('#stretch button'));
     assert.deepEqual(row.map(x => x.height),phone ? ['38px','38px','40px'] : ['44px','56px','56px']);
@@ -175,6 +188,8 @@ try {
       for (const width of [375, 767, 768, 1024]) {
         await page.setViewportSize({width,height:844});
         assert.deepEqual((await shape('#direct button')).slice(1),[width < 768 ? 38 : 44,'6px']);
+        assert.deepEqual(await shape('#direct .mv3-cta-hero'),width < 768 ? [120,38,'6px'] : [140,44,'6px']);
+        assert.equal((await shape('.mv3-dialog-sheet .mv3-dialog'))[0], width < 768 ? width : 440);
       }
     }
     await page.close();

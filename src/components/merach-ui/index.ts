@@ -36,7 +36,7 @@ export type {
 export { Checkbox, CheckboxGroup } from './Checkbox';
 export type { MerachCheckboxProps, MerachCheckboxGroupProps, MerachCheckboxGroupDirection } from './Checkbox';
 export { Radio, RadioGroup } from './Radio';
-export type { MerachRadioProps, MerachRadioGroupProps, MerachRadioGroupDirection, MerachRadioVariant } from './Radio';
+export type { MerachRadioProps, MerachRadioGroupProps, MerachRadioGroupDirection, MerachRadioVariant, MerachBundleLayout } from './Radio';
 export { Dropdown } from './Dropdown';
 export type {
   MerachDropdownProps,
@@ -73,7 +73,7 @@ export type { MerachTagProps, MerachTagShape, MerachTagSize, MerachTagVariant } 
 export { Progress } from './Progress';
 export type { MerachProgressProps } from './Progress';
 export { Price } from './Price';
-export type { MerachPriceProps, MerachPriceSize, MerachPriceTone } from './Price';
+export type { MerachPriceProps, MerachPriceSize, MerachPriceTone, MerachPricePreset } from './Price';
 
 // Molecules — navigation
 export { Tabs } from './Tabs';
@@ -89,7 +89,7 @@ export type { MerachPaginationProps } from './Pagination';
 
 // Molecules — feedback and overlays
 export { Dialog } from './Dialog';
-export type { MerachDialogProps } from './Dialog';
+export type { MerachDialogProps, MerachDialogPosition } from './Dialog';
 export { Drawer } from './Drawer';
 export type { MerachDrawerProps, MerachDrawerSide, MerachDrawerTone } from './Drawer';
 export { Alert, Toast } from './Alert';
@@ -187,7 +187,7 @@ export type {
 
 // Homepage V3 — composable navigation and responsive tracks
 export { CarouselControls } from './CarouselControls';
-export type { MerachCarouselControlsProps } from './CarouselControls';
+export type { MerachCarouselControlsProps, MerachCarouselControlsVariant } from './CarouselControls';
 export { CardRail } from './CardRail';
 export type { MerachCardRailProps, MerachRailLayout } from './CardRail';
 export { MediaBanner } from './MediaBanner';

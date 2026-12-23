@@ -2,6 +2,8 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { KeyboardEvent } from 'react';
 import { clamp, cn, type MerachCommonProps } from './utils';
 
+export type MerachCarouselControlsVariant = 'standard' | 'hero';
+
 export interface MerachCarouselControlsProps extends MerachCommonProps {
   /** No controls for a single slide or an empty gallery. */
   count: number;
@@ -10,7 +12,7 @@ export interface MerachCarouselControlsProps extends MerachCommonProps {
   onChange: (index: number) => void;
   ariaLabel: string;
   /** @default "standard" */
-  variant?: 'standard' | 'hero';
+  variant?: MerachCarouselControlsVariant;
   /** Defaults to desktop arrows on the standard pager. Explicit settings take precedence. */
   showArrows?: boolean;
   /** @default true */
@@ -53,7 +55,9 @@ export function CarouselControls({
             aria-label={labels?.[i] ?? (i + 1) + ' / ' + count}
             aria-pressed={i === current}
             onKeyDown={event => navigate(event, i)}
-            onClick={() => onChange(i)} />
+            onClick={() => onChange(i)}>
+            <span className="mv3-page-mark" aria-hidden />
+          </button>
         ))}
       </div>
       {(showArrows ?? variant !== 'hero') && [-1, 1].map(delta => {

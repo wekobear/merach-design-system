@@ -117,11 +117,14 @@
           "color": "rgb(255, 255, 255)",
           "backgroundColor": "rgba(0, 0, 0, 0)",
           "boxShadow": "none"
+        },
+        "changes": {
+          "width": "248px"
         }
       },
       {
         "source": ".hero-shop",
-        "component": ".mv3-hero [data-v3-tone=brand]",
+        "component": ".mv3-hero [data-v3-tone=primary]",
         "reference": {
           "width": "108px",
           "height": "38px",
@@ -134,11 +137,18 @@
           "color": "rgb(0, 0, 0)",
           "backgroundColor": "rgb(20, 195, 255)",
           "boxShadow": "none"
+        },
+        "changes": {
+          "width": "120px",
+          "lineHeight": "18px",
+          "padding": "0px 12px",
+          "color": "rgb(255, 255, 255)",
+          "backgroundColor": "rgb(0, 0, 0)"
         }
       },
       {
         "source": ".hero-learn",
-        "component": ".mv3-hero [data-v3-tone=white]",
+        "component": ".mv3-hero [data-v3-tone=outline]",
         "reference": {
           "width": "115px",
           "height": "38px",
@@ -151,6 +161,12 @@
           "color": "rgb(0, 0, 0)",
           "backgroundColor": "rgb(255, 255, 255)",
           "boxShadow": "none"
+        },
+        "changes": {
+          "width": "120px",
+          "lineHeight": "18px",
+          "padding": "0px 12px",
+          "backgroundColor": "rgba(0, 0, 0, 0)"
         }
       },
       {
@@ -168,6 +184,9 @@
           "color": "rgb(255, 255, 255)",
           "backgroundColor": "rgba(0, 0, 0, 0)",
           "boxShadow": "none"
+        },
+        "changes": {
+          "width": "120px"
         }
       },
       {
@@ -377,6 +396,9 @@
           "color": "rgb(0, 0, 0)",
           "backgroundColor": "rgb(255, 255, 255)",
           "boxShadow": "none"
+        },
+        "changes": {
+          "height": "932px"
         }
       },
       {
@@ -394,6 +416,9 @@
           "color": "rgb(0, 0, 0)",
           "backgroundColor": "rgba(0, 0, 0, 0)",
           "boxShadow": "none"
+        },
+        "changes": {
+          "height": "612px"
         }
       },
       {
@@ -547,6 +572,9 @@
           "color": "rgb(0, 0, 0)",
           "backgroundColor": "rgba(0, 0, 0, 0)",
           "boxShadow": "none"
+        },
+        "changes": {
+          "height": "44px"
         }
       },
       {
@@ -564,6 +592,9 @@
           "color": "rgb(249, 58, 1)",
           "backgroundColor": "rgb(255, 244, 240)",
           "boxShadow": "none"
+        },
+        "changes": {
+          "color": "rgb(185, 56, 18)"
         }
       },
       {
@@ -1121,11 +1152,14 @@
           "color": "rgb(255, 255, 255)",
           "backgroundColor": "rgba(0, 0, 0, 0)",
           "boxShadow": "none"
+        },
+        "changes": {
+          "height": "44px"
         }
       },
       {
         "source": ".hero-shop",
-        "component": ".mv3-hero [data-v3-tone=white]",
+        "component": ".mv3-hero [data-v3-tone=primary]",
         "reference": {
           "width": "126px",
           "height": "46px",
@@ -1138,11 +1172,19 @@
           "color": "rgb(0, 0, 0)",
           "backgroundColor": "rgb(255, 255, 255)",
           "boxShadow": "none"
+        },
+        "changes": {
+          "width": "140px",
+          "height": "44px",
+          "lineHeight": "20px",
+          "padding": "0px 20px",
+          "color": "rgb(255, 255, 255)",
+          "backgroundColor": "rgb(0, 0, 0)"
         }
       },
       {
         "source": ".hero-learn",
-        "component": ".mv3-hero [data-v3-tone=brand]",
+        "component": ".mv3-hero [data-v3-tone=outline]",
         "reference": {
           "width": "138px",
           "height": "46px",
@@ -1155,6 +1197,13 @@
           "color": "rgb(0, 0, 0)",
           "backgroundColor": "rgb(20, 195, 255)",
           "boxShadow": "none"
+        },
+        "changes": {
+          "width": "140px",
+          "height": "44px",
+          "lineHeight": "20px",
+          "padding": "0px 20px",
+          "backgroundColor": "rgba(0, 0, 0, 0)"
         }
       },
       {
@@ -1172,6 +1221,9 @@
           "color": "rgb(255, 255, 255)",
           "backgroundColor": "rgba(0, 0, 0, 0)",
           "boxShadow": "none"
+        },
+        "changes": {
+          "width": "48px"
         }
       },
       {
@@ -1567,6 +1619,9 @@
           "color": "rgb(249, 58, 1)",
           "backgroundColor": "rgb(255, 244, 240)",
           "boxShadow": "none"
+        },
+        "changes": {
+          "color": "rgb(185, 56, 18)"
         }
       },
       {

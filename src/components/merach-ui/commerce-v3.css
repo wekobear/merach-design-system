@@ -1,10 +1,6 @@
 /* V3 product storytelling. Prices are on light surfaces in this preset. */
 :root {
   --merach-v3-training-bg: #89796a;
-  --merach-v3-promo-bg: #fff4f0;
-  --merach-v3-promo-text: #f93a01;
-  --merach-v3-original-price: #999;
-  --merach-v3-original-price-phone: #737373;
   --merach-v3-hotspot-glass: rgb(255 255 255 / 84%);
   --merach-v3-hotspot-copy: rgb(0 0 0 / 78%);
   --merach-v3-hotspot-period: 2s;
@@ -13,7 +9,7 @@
   --merach-v3-bundle-option: #353535;
   --merach-v3-bundle-list: var(--merach-v3-heading);
   --merach-v3-bundle-border: #777;
-  --merach-v3-bundle-checked: #65666a;
+  --merach-v3-bundle-checked: #5f646a;
   --merach-v3-bundle-tick: #00befa;
   --merach-v3-bundle-surface: var(--merach-v3-track);
 }
@@ -77,6 +73,7 @@
 .mv3-hotspot-pin:is(:hover, :focus-visible) { --dot: 52px; }
 .mv3-hotspot-pin:focus-visible,
 .mv3-bundle-tier:has(input:focus-visible),
+.mv3-bundle-option:has(input:focus-visible),
 .mv3-bundle-list summary:focus-visible {
   outline: 2px solid var(--merach-v3-focus);
   outline-offset: 4px;
@@ -165,6 +162,7 @@
 .mv3-tag-discount,
 .mv3-tag-savings {
   gap: normal;
+  font-variant-numeric: tabular-nums;
   width: calc-size(fit-content, round(up, size, 1px));
   background: var(--merach-v3-promo-bg);
   color: var(--merach-v3-promo-text);
@@ -179,7 +177,6 @@
   font-weight: 600;
 }
 .mv3-tag-savings {
-  font-variant-numeric: tabular-nums;
   padding: 4px 12px;
   border-radius: var(--merach-radius-card);
   font-size: var(--merach-v3-body);
@@ -202,6 +199,8 @@
   line-height: round(1.2em, 1px);
   font-weight: 600;
 }
+.mv3-bundle-price strong[data-tone="promo"] { color: var(--merach-v3-promo-text); }
+.mv3-bundle-price strong[data-tone="brand"] { color: #0369a1; }
 .mv3-bundle-price s {
   font-size: var(--merach-v3-strike-size);
   line-height: round(1.2em, 1px);
@@ -298,17 +297,58 @@
 .mv3-bundle-tier:has(input:disabled) { opacity: .45; }
 .mv3-bundle-tier > span, .mv3-bundle-tier strong { overflow-wrap: anywhere; }
 .mv3-bundle-label { grid-column: 1 / -1; font-size: 12px; line-height: 20px; }
-.mv3-bundle-label svg {
-  float: right;
+.mv3-bundle-label .mv3-bundle-check { float: right; }
+.mv3-bundle-check {
+  flex: none;
   width: 20px;
   height: 20px;
-  border: 1px solid var(--merach-black);
-  color: transparent;
+  margin: 0;
+  accent-color: var(--merach-v3-focus);
+  cursor: inherit;
 }
-.mv3-bundle-tier:has(input:checked) .mv3-bundle-label svg {
-  background: var(--merach-v3-bundle-tick);
-  border-color: transparent;
-  color: var(--merach-black);
+/* Use the native control in forced-colors mode, including its selected state. */
+@media (forced-colors: none) {
+  .mv3-bundle-check {
+    appearance: none;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--merach-black);
+    border-radius: 0;
+    outline: none;
+  }
+  .mv3-bundle-check:checked { background: var(--merach-v3-bundle-tick); border-color: transparent; }
+  .mv3-bundle-check:checked::before {
+    content: "";
+    width: 36%;
+    height: 68%;
+    border: solid #1e1e1e;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-8%) rotate(45deg);
+  }
+}
+.mv3-bundle-options {
+  padding-inline: 16px;
+  background: var(--merach-v3-bundle-surface);
+  color: var(--merach-v3-heading);
+  border-radius: var(--merach-radius-control);
+  font: 400 var(--merach-v3-body)/1.4 var(--merach-v3-font);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.mv3-bundle-option, .mv3-bundle-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--merach-v3-hit);
+  padding-block: 8px;
+}
+.mv3-bundle-summary { min-height: 48px; font-weight: 600; }
+.mv3-bundle-summary span { margin-inline-start: auto; color: #5f646a; font-size: 13px; font-weight: 500; }
+.mv3-bundle-option:not(:first-child) { border-top: 1px solid #d9d9d6; }
+.mv3-bundle-option strong { margin-inline-start: auto; font-weight: 600; }
+@media (hover: hover) {
+  .mv3-bundle-option:has(:enabled):hover { color: #006b99; }
+  .mv3-bundle-tier:has(:enabled):hover { box-shadow: inset 0 0 0 2px var(--merach-v3-focus); }
 }
 .mv3-bundle-tier strong {
   width: calc-size(fit-content, round(up, size, 1px));
@@ -416,7 +456,7 @@
     padding: 0;
     min-height: 42px;
   }
-  .mv3-bundle-facts div + div { border: 0; border-top: 1px solid var(--merach-v3-original-price); }
+  .mv3-bundle-facts div + div { border: 0; border-top: 1px solid #999; }
   .mv3-bundle-facts dt { font-size: 12px; line-height: 15px; }
   .mv3-bundle-list { margin-top: 12px; font-size: 14px; }
   .mv3-bundle-list summary { min-height: 62px; padding: 12px 16px; gap: 16px; line-height: 18px; }
@@ -427,9 +467,18 @@
   .mv3-bundle-tiers { --tier-gap: 4px; }
   .mv3-bundle-tier { padding: 12px 8px; display: flex; flex-direction: column; align-items: stretch; gap: 4px; min-height: 124px; font-size: 14px; }
   .mv3-bundle-label { line-height: 14px; }
-  .mv3-bundle-label svg { float: none; width: 16px; height: 16px; margin-bottom: 24px; }
+  .mv3-bundle-check { border-radius: 2px; }
+  .mv3-bundle-label .mv3-bundle-check { float: none; width: 16px; height: 16px; margin-bottom: 24px; }
+  .mv3-bundle-options { display: grid; gap: 8px; padding: 0; background: var(--merach-white); }
+  .mv3-bundle-options .mv3-bundle-option {
+    border: 1px solid #d9d9d6;
+    border-radius: var(--merach-radius-card);
+    padding: 16px 12px;
+    font-size: 15px;
+  }
+  .mv3-bundle-option:has(input:checked) { background: var(--merach-v3-ice); border-color: var(--merach-v3-focus); }
   .mv3-bundle-tier strong { font-size: 14px; }
-  .mv3-bundle-price { gap: 8px; min-height: 45px; }
+  .mv3-bundle-price { gap: 8px; min-height: 44px; }
   .mv3-bundle-price s { color: var(--merach-v3-original-price-phone); }
   .mv3-tag-savings { padding-inline: 8px; font-size: 12px; }
 }

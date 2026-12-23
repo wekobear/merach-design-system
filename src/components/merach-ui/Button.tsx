@@ -21,9 +21,9 @@ export type MerachButtonType = NonNullable<ButtonHTMLAttributes<HTMLButtonElemen
 
 export interface MerachButtonProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'className'> {
-  /** V3 layout preset. Overrides size and shape only when specified. */
+  /** V3 layout preset. Hero is 140px wide (120px on phones) unless block is set. */
   preset?: MerachButtonPreset;
-  /** Defaults to primary, or ghost for navigation tools. */
+  /** Storefront primary is black on both themes. Use brand for the blue alternative. */
   variant?: MerachButtonVariant;
   /** @default "md" */
   size?: MerachSize;
@@ -70,13 +70,13 @@ const ICON_SIZE: Record<MerachSize, string> = {
 const VARIANT_CLASSES: Record<MerachButtonVariant, string> = {
   // 官网标准实心黑 (.btn-dark) — 暗色模式反白
   primary:
-    'border-transparent bg-black text-white hover:opacity-[0.88] dark:bg-white dark:text-black',
+    'border-transparent bg-black text-white hover:bg-[#333] dark:bg-white dark:text-black dark:hover:bg-[var(--merach-button-hover-white)]',
   // 星河蓝品牌转化 — WCAG AAA 10.3:1（纯黑文字），严格遵守 ≤6% 占比
   brand:
     'border-transparent bg-[var(--merach-primary)] text-black hover:opacity-[0.88]',
   // 深色 Hero/Banner 实心白 (.btn-white)
   white:
-    'border-transparent bg-white text-black hover:opacity-[0.88]',
+    'border-transparent bg-white text-black hover:bg-[var(--merach-button-hover-white)]',
   // 深色 Hero/Banner 透明白描边 (.btn-outline-white)
   'outline-white':
     'border-white bg-transparent text-white backdrop-blur-[2px] hover:bg-white/12',
@@ -120,7 +120,8 @@ export const Button: React.FC<MerachButtonProps> = ({
       className={cn(
         'relative select-none items-center justify-center border',
         !preset && size !== 'md' && 'whitespace-nowrap font-medium tracking-[-0.02em]',
-        'transition-[opacity,background-color,border-color,transform] duration-200 ease-out active:scale-[0.98]',
+        'transition-[opacity,background-color,border-color,transform] duration-200 ease-out',
+        (!preset || (variant !== 'primary' && variant !== 'white')) && 'active:scale-[0.98]',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14C3FF]',
         preset === 'nav' ? 'mv3-store-tool' : preset ? 'mv3-cta mv3-cta-' + preset : SIZE_CLASSES[size],
         !preset && (shape === 'pill' ? 'rounded-[var(--merach-radius-pill)]'

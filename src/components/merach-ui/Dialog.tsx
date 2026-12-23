@@ -3,11 +3,13 @@ import { Modal } from './Modal';
 import { cn, type MerachCommonProps } from './utils';
 import { Button } from './Button';
 
-/* Homepage modal panel with a 16px radius, 520px max width and 24px padding. */
+export type MerachDialogPosition = 'center' | 'bottom';
 
 export interface MerachDialogProps extends MerachCommonProps {
   /** Storefront detail, menu and search panel. */
   preset?: 'store';
+  /** With preset="store", bottom becomes a full-width sheet on phones. Desktop stays centered. */
+  position?: MerachDialogPosition;
   /** Accessible name of the corner close button. */
   closeLabel?: string;
   /** Hide the footer for informational dialogs and menus. */
@@ -39,6 +41,7 @@ export interface MerachDialogProps extends MerachCommonProps {
 export const Dialog: React.FC<MerachDialogProps> = ({
   open,
   preset,
+  position = 'center',
   closeLabel = '关闭',
   showActions = true,
   onClose,
@@ -68,7 +71,8 @@ export const Dialog: React.FC<MerachDialogProps> = ({
       aria-label={hasTitle ? undefined : '弹窗'}
       aria-describedby={hasDescription ? descriptionId : undefined}
       className={cn('fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none items-center justify-center bg-transparent open:flex backdrop:bg-black/50',
-        store ? 'mv3-dialog-root' : 'p-4 backdrop:backdrop-blur-[4px]')}
+        store ? 'mv3-dialog-root' : 'p-4 backdrop:backdrop-blur-[4px]',
+        store && position === 'bottom' && 'mv3-dialog-sheet')}
     >
       <div
         className={cn(

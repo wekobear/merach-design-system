@@ -48,6 +48,6 @@
     gap: 4px;
     padding: 12px 8px;
   }
-  .mv3-commerce-example .mv3-bundle-label svg { float: none; margin-bottom: 12px; }
+  .mv3-commerce-example .mv3-bundle-label .mv3-bundle-check { float: none; margin-bottom: 12px; }
   .mv3-commerce-example .mv3-bundle-config { padding-inline: 12px; }
 }

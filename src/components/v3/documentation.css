@@ -1,3 +1,6 @@
+/* Constrain the simulated phone sheet without changing the native modal backdrop. */
+:root[data-merach-viewport="phone"] .mv3-dialog-sheet .mv3-dialog { max-width: 390px; }
+
 /* Leave 340px inside a 390px catalog viewport without scaling the controls. */
 @media (max-width: 520px) {
   .hero-surface.mv3-doc-control { margin-inline: -8px; padding-inline: 12px; }

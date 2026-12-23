@@ -27,7 +27,7 @@ export function ButtonDoc() {
   const preset = choice === 'default' ? undefined : choice;
   const options: Record<Choice, [MerachButtonVariant, string]> = {
     default: ['primary', '立即购买'],
-    hero: ['brand', phone ? 'Shop Now' : 'Learn More'],
+    hero: ['primary', 'Shop Now'],
     bundle: ['primary', 'Add to Cart'],
     brand: phone ? ['white', 'Learn More'] : ['primary', 'Add to Cart'],
     scene: ['white', 'Learn More'],
@@ -39,7 +39,7 @@ export function ButtonDoc() {
   const variant = tone ?? options[choice][0];
   const arrow = choice === 'scene' || choice === 'app';
   const text = choice === 'bundle' && variant === 'white' ? 'Learn More'
-    : choice === 'hero' && variant === 'white' ? (phone ? 'Learn More' : 'Shop Now') : options[choice][1];
+    : choice === 'hero' && ['outline', 'outline-white', 'white'].includes(variant) ? 'Learn More' : options[choice][1];
   const dark = variant === 'white' || variant === 'outline-white';
 
   // Measure the rendered button, including wrapping and icon states.
@@ -47,7 +47,7 @@ export function ButtonDoc() {
     const el = tray.current!.querySelector('button')!;
     const observer = new ResizeObserver(() => {
       const css = getComputedStyle(el);
-      setMetrics([css.height, css.borderRadius, css.fontSize, css.lineHeight]);
+      setMetrics([css.width, css.height, css.borderRadius, css.fontSize, css.lineHeight]);
     });
     observer.observe(el);
     return () => observer.disconnect();
@@ -73,15 +73,15 @@ export function ButtonDoc() {
       <Section title="按钮实时预览" note="切换使用场景可查看对应控件。下方尺寸由浏览器读取，单位为 CSS px。">
         <div ref={tray} data-button-sample={choice}
           className={'grid min-h-24 justify-items-center items-center rounded-[6px] p-4 ' +
-            (dark ? 'bg-[var(--merach-v3-ink)]' : 'bg-[var(--background)]')}>
+            (dark ? 'bg-[var(--merach-v3-ink)]' : preset ? 'bg-[var(--merach-v3-ice)]' : 'bg-[var(--background)]')}>
           <Button preset={preset} size={size} shape={shape} variant={variant}
             block={block} loading={loading} disabled={disabled} iconRight={arrow && <ChevronRight aria-hidden />}
             aria-label={choice === 'nav' ? text : undefined} onClick={() => setClicks(n => n + 1)}>
             {choice === 'nav' ? <Search aria-hidden /> : text}
           </Button>
         </div>
-        <dl className="my-4 grid grid-cols-4 gap-2" aria-live="polite">
-          {['实际高度', '圆角', '字号', '行高'].map((name, i) =>
+        <dl className="my-4 grid grid-cols-3 gap-2 sm:grid-cols-5" aria-live="polite">
+          {['实际宽度', '实际高度', '圆角', '字号', '行高'].map((name, i) =>
             <div key={name}>
               <dt className="text-xs text-[var(--muted)]">{name}</dt>
               <dd className="mt-1 font-mono text-base font-semibold tabular-nums">{metrics[i] ?? '—'}</dd>
@@ -113,7 +113,8 @@ export function ButtonDoc() {
             <Switch size="sm" label="撑满" checked={block} onChange={setBlock} />
           </Field>
           <p role="status" className="text-xs leading-5 text-[var(--muted)]">
-            {phone ? '手机 md 默认高 38px、圆角 6px，点击区至少 44px。' : '网页通用 md 高 44px、圆角 6px，首屏按钮高 46px、圆角 6px。'}
+            {phone ? '手机首屏 120 × 38px，点击区至少 44px。' : '桌面首屏 140 × 44px。'}
+            首屏与套餐圆角 6px。黑底主操作悬停变为 #333，白底次操作悬停变为 #E3E9ED。
             {clicks > 0 && ` 已点击 ${clicks} 次，仅作演示。`}
           </p>
         </div>
@@ -121,10 +122,10 @@ export function ButtonDoc() {
       <CodeBlock code={code} />
       <Section title="首页方案 3 · 各场景按钮" note="按原型区分按钮高度与圆角。选用 preset 后，切换端会自动切换布局。">
         <div className="grid gap-4">
-          <div className="flex flex-wrap items-center gap-2 rounded-[6px] bg-[var(--merach-v3-ink)] p-3">
-            <Button preset="hero" variant="brand">{phone ? 'Shop Now' : 'Learn More'}</Button>
-            <Button preset="hero" variant="white">{phone ? 'Learn More' : 'Shop Now'}</Button>
-            <span className="ml-auto text-xs text-white">首屏 · {phone ? 38 : 46}px 高 · 6px 圆角</span>
+          <div className={'flex flex-wrap items-center rounded-[6px] bg-[var(--merach-v3-ice)] p-3 text-black ' + (phone ? 'gap-2' : 'gap-4')}>
+            <Button preset="hero">Shop Now</Button>
+            <Button preset="hero" variant="outline">Learn More</Button>
+            <span className="ml-auto text-xs">首屏 · {phone ? '120 × 38' : '140 × 44'}px · 6px 圆角</span>
           </div>
           <div className="grid gap-3 rounded-[6px] bg-white p-3 text-black">
             <span className="text-xs">套餐 · {phone ? '白色次按钮 40px，黑色主按钮 38px' : '两个按钮均高 56px'} · 6px 圆角</span>
@@ -140,7 +141,7 @@ export function ButtonDoc() {
       </Section>
       <PropsTable rows={[
         { name: 'preset', type: 'hero | bundle | brand | scene | app | subscribe | dialog | nav', def: '—', desc: '首屏、套餐、品牌和弹窗为 6px 圆角，场景与 App 为 4px，订阅为 8px，导航为 0px。优先于 size 和 shape。' },
-        { name: 'variant', type: variants.join(' | '), def: 'primary', desc: '选择按钮表面和文字颜色。首屏主操作使用 brand。' },
+        { name: 'variant', type: variants.join(' | '), def: 'primary', desc: '首屏和套餐主操作使用 primary 黑底白字。brand 保留星河蓝底黑字。' },
         { name: 'size', type: 'sm | md | lg', def: 'md', desc: '手机高度 32 / 38 / 48px。网页高度 32 / 44 / 48px。' },
         { name: 'shape', type: 'default | rounded | pill', def: 'default', desc: 'md 默认圆角 6px，sm 和 lg 为 4px。rounded 固定 4px，pill 为 200px。' },
         { name: 'loading / disabled', type: 'boolean', def: 'false', desc: '加载或禁用时阻止点击。' },

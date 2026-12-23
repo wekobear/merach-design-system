@@ -4,9 +4,25 @@
 
 启动 `npm run dev` 后，进入[页面层 → Home page 首页方案 3](http://localhost:5178/?doc=page-homepage)。整页预览集中在此处，可选择 21 个组件定位区块。原子、分子及组织层的文档无需加载整页。示例、参数和可复制的 TSX 保留在对应组件下。链接使用仓库默认端口。可查看[侧栏中的唯一整页入口](homepage-v3/pages-navigation.jpg)。
 
+## 2026-12-23 第一批基础组件
+
+本批对照本地首页定稿 `home/homepage/v3.html`、`v3.css`、`v3-states.css` 和 `v3.js`。以下 5 项以本批验收值为准，其余组件沿用原交接基线。使用文档页的「手机 390 / 桌面 1920」切换尺寸。
+
+| 交互文档 | 验收操作和预期 | 手机 | 桌面 |
+| --- | --- | --- | --- |
+| [Button](http://localhost:5178/?doc=mol-button) | 选「首屏」查看 Shop Now，切换到「套餐」和 white。黑底悬停为 `#333333`，白底悬停为 `#E3E9ED`。brand 仍是星河蓝底黑字 | [120 × 38](homepage-v3/button-hero-390.jpg) | [140 × 44](homepage-v3/button-hero-1920.jpg) |
+| [CarouselControls](http://localhost:5178/?doc=mol-carousel-controls) | 点按、方向键、Home 或 End 切页。圆点 8px，选中为 32 × 8px，首屏白色填充长 28.625px | [触控](homepage-v3/mol-carousel-controls-390.jpg) | [键盘](homepage-v3/mol-carousel-controls-1920.jpg) |
+| [RadioGroup](http://localhost:5178/?doc=mol-radio) | `variant="bundle"` 默认档位网格，`bundleLayout="list"` 切换单选列表。勾选框 20px，手机档位标记 16px，整行至少 44px。强制颜色下回退原生单选 | [列表](homepage-v3/mol-radio-390.jpg) | [悬停与焦点](homepage-v3/mol-radio-1920.jpg) |
+| [Price](http://localhost:5178/?doc=mol-price-label) | 切换促销现价、划线价、节省标签和小数。现价、原价和节省金额均用等宽数字，动态合计用 `aria-live="polite"` | [手机](homepage-v3/mol-price-label-390.jpg) | [桌面](homepage-v3/mol-price-label-1920.jpg) |
+| [Dialog](http://localhost:5178/?doc=mol-dialog) | 打开「选择套餐」后改选，确认才更新。关闭键、Esc 或遮罩可放弃更改。Tab 在弹窗内循环，关闭后焦点归还 | [底部抽屉](homepage-v3/sheet-390.jpg) | [居中弹窗](homepage-v3/sheet-1920.jpg) |
+
+分页按钮间隔 8px，间隙按中点分给两侧。双页标记向内对齐，保持 8px 视觉间隔。多页在桌面保持紧排，手机和粗指针下每个按钮保留至少 44 × 44px 的独立热区，圆点间的可见空白随之增加。连续三个 8px 圆点若按 8px 紧排，中间目标只能分到 16px 宽度。
+
+`Dialog preset="store" position="bottom"` 在手机使用 16px 上角、直角下缘和底部安全区，标题 22/28px、正文 16/24px、确认键 48px。桌面居中，标题 24px。关闭键保留 44 × 44px，减弱动态效果时取消滑入。默认居中弹窗与 Drawer 原有调用方式不变。
+
 | 组件库实际渲染 | 390px 手机布局 | 1920px 桌面布局 |
 | --- | --- | --- |
-| 整页 | [390 × 8877](homepage-v3/homepage-390.jpg) | [1920 × 9368](homepage-v3/homepage-1920.jpg) |
+| 整页 | [390 × 8888](homepage-v3/homepage-390.jpg) | [1920 × 9376](homepage-v3/homepage-1920.jpg) |
 | 首屏 | [390 × 844](homepage-v3/hero-390.jpg) | [1920 × 1080](homepage-v3/hero-1920.jpg) |
 | 页面层整页预览 | [手机模式](homepage-v3/library-390.jpg) | [桌面模式](homepage-v3/library-1920.jpg) |
 
@@ -19,7 +35,7 @@
 | 独立示例 | 手机 390px | 桌面 1920px |
 | --- | --- | --- |
 | 默认 md | [38px 高、6px 圆角](homepage-v3/button-390.jpg) | [44px 高、6px 圆角](homepage-v3/button-1920.jpg) |
-| 首屏主操作 | [Shop Now](homepage-v3/button-hero-390.jpg) | [Learn More](homepage-v3/button-hero-1920.jpg) |
+| 首屏主操作 | [Shop Now](homepage-v3/button-hero-390.jpg) | [Shop Now](homepage-v3/button-hero-1920.jpg) |
 
 文档站宽屏下的手机基准示例包括[圆角与点击反馈](homepage-v3/atom-radius.jpg)、[分段栏](homepage-v3/mol-tabs.jpg)、[套餐单选](homepage-v3/mol-radio.jpg)和[输入框](homepage-v3/mol-input-field.jpg)。[订阅表单](homepage-v3/mol-subscribe-form-390.jpg)和[独立套餐选配](homepage-v3/bundle-component-390.jpg)为 390px 视口。
 
@@ -30,7 +46,7 @@
 | 用法 | 手机高度 | 桌面高度 | 圆角 |
 | --- | ---: | ---: | ---: |
 | `<Button>` 默认 md | 38 | 44 | 6 |
-| `preset="hero"` 首屏两种操作 | 38 | 46 | 6 |
+| `preset="hero"` 首屏两种操作 | 38 | 44 | 6 |
 | `preset="bundle"` 加购 | 38 | 56 | 6 |
 | `preset="bundle" variant="white"` 查看详情 | 40 | 56 | 6 |
 | `preset="brand"` 品牌区 | 38 | 48 | 6 |
@@ -57,7 +73,7 @@
 | `#hero`、`#brand` | 复用 `Carousel`，补充双端裁切、标题和联动操作 | **新增组织** `MediaBanner` | `slides` 传图片、替代文本与文案。`actions(slide, phone)` 返回操作组，DOM 顺序跟随视觉。整页仅一个 H1 |
 | `.v3-item`、`.space-story`、`.v3l-group`、`.v3l-guide` | 按图文结构扩展 `Card` 的组合方式 | **新增组织** `FeatureCard` | 传 `src`、`title`、`description`、`onClick`。分类放大器械图，场景只操作内嵌按钮，优惠箭头出现方底，指南仅箭头变蓝。卡片静止无阴影 |
 | `#system`、`.feature-pin` | 图片上需按坐标放置热点与常驻说明 | **新增组织** `ImageHotspots` | `points` 提供百分比位置与内容。示例桌面三个点，手机用 `mobileKey` 显示第三个。默认展开第三个，重复点击或 Esc 收起，脉冲 2 秒 |
-| `.bundle-tiers` | 单选项需承载档位、说明与金额 | **扩展** `RadioGroup` 和 `Radio` | `variant="bundle"` 下传入 `tierLabel`、`children`、`amount`。手机 4px 间隔，桌面 8px。键盘和点击共用原生单选 |
+| `.bundle-tiers`、`.bundle-options` | 单选项需承载档位、说明与金额 | **扩展** `RadioGroup` 和 `Radio` | `variant="bundle"` 下传入 `tierLabel`、`children`、`amount`。手机 4px 间隔，桌面 8px。键盘和点击共用原生单选 |
 | `.bundle-panel` | 组合 `RadioGroup`、`Radio`、`Image`、`Price`、`Tag`、`Button` 及原生 `details` | **新增组织** `BundlePicker` | `options` 提供各档参数、图片、价格与清单。通用默认选择首个可用项，示例显式选第二档。清单桌面展开、手机收起。`onDetail` 与 `onAdd` 接收当前档数据 |
 | `.bundle-total`、图片折扣 | 保留价格格式化逻辑，增加紧凑的现价、划线价、节省金额排版 | **扩展** `Price`、`Tag` | `Price preset="bundle"` 接收 `tag`。`Tag preset="savings"` 圆角 6px，`preset="discount"` 角标 4px。折扣文案由业务传入 |
 | `#awards` | 补充连续滚动、暂停与静态模式 | **新增组织** `AwardStrip` | 传 `items` 与 `duration`，默认每组 28 秒。悬停或聚焦暂停，减弱动态效果时静止。复制组不重复朗读 |
@@ -68,7 +84,7 @@
 | `#footer` | 分组链接、地区、社交、下载和订阅槽位 | **新增组织** `StoreFooter` | 链接可传 `href` 或 `onSelect`，`newsletter`、`payments`、`legal` 可替换。手机预留底部安全区 |
 | `#v3Subscribe input` | 常规输入框和胶囊均与原型不同 | **扩展** `Input preset="subscribe"` | 保留 `type`、`value`、`onChange` 和错误状态，圆角 8px，双端高度 53 / 60px |
 | `#v3Subscribe` | 组合 `Input`、`Button` 和邮箱校验 | **新增分子** `SubscribeForm` | 输入框与按钮间隔 8px，按钮水平内边距 20px。`onSubscribe` 支持异步，等待时防重复，失败可重试 |
-| `.v3-dialog`、`.toast` | 复用焦点管理、关闭与计时 | **扩展** `Dialog`、`Toast` 的 `store` 预设 | 最大宽 440px，圆角 16px，菜单和搜索隐藏底部操作，轻提示距底部 24px |
+| `.v3-dialog`、`.toast` | 复用焦点管理、关闭与计时 | **扩展** `Dialog`、`Toast` 的 `store` 预设 | 默认居中最大宽 440px，圆角 16px，手机可设 position="bottom" 贴底，菜单和搜索隐藏底部操作，轻提示距底部 24px |
 | `.v3-dialog input`、`.v3-count`、`.cart-quantity` | 从导航和购物袋提取控件 | **扩展** `Search`、`Badge`、`InputNumber` | 搜索框 45px 高，徽标 16px 高，加减按钮 44px。支持受控查询与数量 |
 | `.v3l-face`、`.v3l-stars` | 从评价卡提取头像、星级 | **扩展** `Avatar`、`Rate` 的 `review` 预设 | 随视口缩放，头像支持替换图和回退，星级默认只读 |
 
@@ -82,11 +98,11 @@
 | 首屏宽高 | 390 × 620 | 1920 × 900 |
 | H1 字号 / 行高 | 32 / 36 | 56 / 68 |
 | 常规 H2 字号 / 行高 | 32 / 32 | 48 / 58 |
-| 蓝色首按钮，6px 圆角 | Shop Now 108 × 38 | Learn More 138 × 46 |
+| 黑底白字首按钮，6px 圆角 | Shop Now 120 × 38 | Shop Now 140 × 44 |
 | 分类 / 场景 / 评价切换栏宽，4px 圆角 | 225 / 315 / 234 | 246 / 342 / 246 |
 | 分类卡宽高 / 间距 | 183 × 172 / 12 | 272 × 252 / 20 |
 | 热点说明 | 358 × 140 | 612 × 281 |
-| 套餐区域 / 加购按钮 | 358 × 933 / 326 × 38 | 1440 × 679 / 528 × 56 |
+| 套餐区域 / 加购按钮 | 358 × 932 / 326 × 38 | 1440 × 679 / 528 × 56 |
 | 场景卡宽高 / 圆角 | 320 × 415 / 4 | 467 × 604 / 6 |
 | 权益卡宽高 / 圆角 | 358 × 154 / 6 | 278 × 154 / 6 |
 | 评价卡宽高 / 圆角 | 285 × 507 / 8 | 350 × 463 / 6 |
@@ -106,10 +122,10 @@
 | 分类卡和权益卡 | 复用 `Card` 后，分类的 16 / 24px 内边距和间隔、权益的 8px 间隔设在内层。外框尺寸相同 |
 | 评价卡和优惠卡 | 根节点直接使用白字，原型在后代元素指定白色。优惠卡另设 `#14161A` 图片加载底色 |
 | 手机热点 | 原型隐藏前两个点，组件只渲染指定点。首个匹配项因此不同，实际展开点两端均为 46 × 46 |
-| 手机页脚 | 链接行从 38px 增至 44px，便于触摸。页脚从 1026px 增至 1092px，整页增加 66px。桌面整页与原型同高 |
+| 手机页脚 | 链接行从 38px 增至 44px，便于触摸。页脚从 1026px 增至 1092px |
 | 其他视觉差异 | 手机多卡分页点扩大触控区，部分间隔随之增加。部分原图转为 WebP，部分图标由 Lucide 绘制。未做逐像素相等断言 |
 
-保留了原型促销文字 `#F93A01` 在 `#FFF4F0` 上的约 3.45∶1 对比度，以及桌面划线价 `#999999` 在白底上的约 2.85∶1 对比度。两者均低于库中普通文字的 4.5∶1 目标。正式使用若要求普通文字 AA，可在业务作用域将 `--merach-v3-promo-text` 调为 `#B93812`，将 `--merach-v3-original-price` 调为 `#5F646A`。本次未改动全局默认配色。
+双端均按浏览器计算色值测量。促销文字 `--merach-v3-promo-text`（`#B93812`）与 `#FFF4F0` 对比度为 5.35∶1。划线价 `--merach-v3-original-price`（`#5F646A`）与白底对比度为 5.97∶1。两组均达到普通文字 AA 的 4.5∶1 要求。
 
 ## 修改清单
 

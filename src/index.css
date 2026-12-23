@@ -356,7 +356,9 @@ body {
   --merach-button-radius-cta: var(--merach-button-radius);
   --merach-button-radius-subscribe: var(--merach-v3-radius-lg);
   --merach-button-height-phone: 38px;
-  --merach-button-height-hero: 46px;
+  --merach-button-height-hero: var(--merach-button-height);
+  --merach-button-width-hero: 140px;
+  --merach-button-hover-white: #e3e9ed;
   --merach-button-height-bundle: 56px;
   --merach-button-height-bundle-secondary: var(--merach-button-height-bundle);
   --merach-button-height-brand: 48px;
@@ -367,6 +369,10 @@ body {
   --merach-button-height-dialog: 46px;
   --merach-button-nav-icon: round(clamp(19px, 1.25vw, 24px), 1px);
   --merach-v3-dialog-copy: #5f646a;
+  --merach-v3-promo-bg: #fff4f0;
+  --merach-v3-promo-text: #b93812;
+  --merach-v3-original-price: #5f646a;
+  --merach-v3-original-price-phone: var(--merach-v3-original-price);
   --merach-v3-dialog-border: #d9d9d6;
   --merach-v3-toast-shadow: 0 12px 30px rgb(0 0 0 / 25%);
   --merach-input-height-subscribe: 60px;
@@ -434,6 +440,7 @@ body {
     --merach-button-line: 18px;
     --merach-button-nav-icon: 21px;
     --merach-button-height-hero: var(--merach-button-height-phone);
+    --merach-button-width-hero: 120px;
     --merach-button-height-bundle: var(--merach-button-height-phone);
     --merach-button-height-bundle-secondary: 40px;
     --merach-button-height-brand: var(--merach-button-height-phone);

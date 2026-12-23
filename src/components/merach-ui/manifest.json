@@ -65,6 +65,12 @@
           "background": "#FFFFFF",
           "ratio": 5.97,
           "level": "AA"
+        },
+        {
+          "foreground": "#B93812",
+          "background": "#FFF4F0",
+          "ratio": 5.35,
+          "level": "AA"
         }
       ]
     },
@@ -179,7 +185,13 @@
         "--merach-badge-bag-radius",
         "--merach-search-placeholder",
         "--merach-search-border",
-        "--merach-button-nav-icon"
+        "--merach-button-nav-icon",
+        "--merach-button-width-hero",
+        "--merach-button-hover-white",
+        "--merach-v3-promo-bg",
+        "--merach-v3-promo-text",
+        "--merach-v3-original-price",
+        "--merach-v3-original-price-phone"
       ],
       "interaction": "A default md Button responds to the viewport without a preset. Use preset for the specific CTA role. Keep a 44px touch area around the 38px mobile button. Segmented controls only change the cursor on hover. Use square feedback for paging arrows. Keep cards flat at rest and respect reduced motion.",
       "buttonMetricsPx": {
@@ -195,11 +207,13 @@
         },
         "hero": {
           "phone": {
+            "width": 120,
             "height": 38,
             "radius": 6
           },
           "desktop": {
-            "height": 46,
+            "width": 140,
+            "height": 44,
             "radius": 6
           }
         },
@@ -282,6 +296,16 @@
             "height": 44,
             "radius": 0
           }
+        },
+        "sheetConfirm": {
+          "phone": {
+            "height": 48,
+            "radius": 6
+          },
+          "desktop": {
+            "height": 46,
+            "radius": 6
+          }
         }
       },
       "rhythmPx": {
@@ -320,7 +344,21 @@
           ]
         }
       },
-      "controlsReport": "docs/homepage-v3/primitives.json"
+      "controlsReport": "docs/homepage-v3/primitives.json",
+      "batch1Reference": "2026-12-23 local home/homepage/v3.html with v3.css and v3.js (Button, CarouselControls, RadioGroup, Price, Dialog)",
+      "carouselMetricsPx": {
+        "dot": 8,
+        "gap": 8,
+        "activeWidth": 32,
+        "heroFill": 28.625,
+        "touchTarget": 44
+      },
+      "buttonColors": {
+        "primary": "#000000",
+        "primaryText": "#FFFFFF",
+        "primaryHover": "#333333",
+        "whiteHover": "#E3E9ED"
+      }
     }
   },
   "types": {
@@ -1993,6 +2031,29 @@
           "description": "可选的第二列或第二组下载项。"
         }
       }
+    },
+    "MerachBundleLayout": {
+      "values": [
+        "tiers",
+        "list"
+      ]
+    },
+    "MerachCarouselControlsVariant": {
+      "values": [
+        "standard",
+        "hero"
+      ]
+    },
+    "MerachPricePreset": {
+      "values": [
+        "bundle"
+      ]
+    },
+    "MerachDialogPosition": {
+      "values": [
+        "center",
+        "bottom"
+      ]
     }
   },
   "components": [
@@ -2204,7 +2265,7 @@
           "type": "MerachButtonVariant",
           "required": false,
           "default": null,
-          "description": "Visual action hierarchy and surface pairing.",
+          "description": "Primary is black with white text on the storefront. Brand retains Star River Blue with black text.",
           "defaultExpression": "preset === 'nav' ? 'ghost' : 'primary'"
         },
         "size": {
@@ -2284,7 +2345,7 @@
         "Default md up to 767px: 38px high, 6px radius. Desktop: 44px high, 6px radius. Presets override size and shape. See constraints.homepageV3.buttonMetricsPx. The secondary white bundle button is 40px high on phones.",
         "Brand fill #14C3FF with black text; danger fill #D32F2F with white text",
         "Use white and outline-white on dark hero media",
-        "V3 hero: first action variant=\"brand\", second \"white\". Order in the DOM follows the breakpoint. Bundle: \"white\" for outlined secondary, \"primary\" for add."
+        "V3 hero: Shop Now (primary) first on both platforms, then Learn More (outline or outline-white on dark media). Bundle: white for the secondary action, primary for add. Hover changes background, not opacity."
       ],
       "example": {
         "imports": [
@@ -2296,7 +2357,7 @@
         "imports": [
           "Button"
         ],
-        "tsx": "<Button preset=\"hero\" variant=\"brand\" onClick={() => {}}>Learn More</Button>"
+        "tsx": "<Button preset=\"hero\" variant=\"primary\">Shop Now</Button>"
       }
     },
     {
@@ -3260,7 +3321,7 @@
           "type": "ReactNode",
           "required": false,
           "default": null,
-          "description": "Optional amount displayed below the bundle description."
+          "description": "Optional price in a bundle tier or at the end of a list row."
         }
       },
       "constraints": [
@@ -3348,10 +3409,23 @@
           "required": false,
           "default": null,
           "description": "Inline styles for the same element."
+        },
+        "bundleLayout": {
+          "type": "MerachBundleLayout",
+          "required": false,
+          "default": "tiers",
+          "description": "For bundle, use tiers for the existing grid or list for 44px minimum rows with square checks."
+        },
+        "selectedCount": {
+          "type": "ReactNode",
+          "required": false,
+          "default": null,
+          "description": "Localized count beside the accessible label in the bundle list. Supply it from selection state."
         }
       },
       "constraints": [
-        "Use matching option values, with stable references for object values"
+        "Use matching option values, with stable references for object values",
+        "Bundle check: 20px square, 16px for mobile tiers. Native radio in forced colors. Arrow keys select one option."
       ],
       "example": {
         "imports": [
@@ -3365,7 +3439,7 @@
           "Radio",
           "RadioGroup"
         ],
-        "tsx": "<RadioGroup variant=\"bundle\" defaultValue=\"2\" ariaLabel=\"Packages\">\n      <Radio value=\"1\" tierLabel=\"Standard\" amount=\"$399\">Corner Gym</Radio>\n      <Radio value=\"2\" tierLabel=\"Essential\" amount=\"$399\">Corner Gym</Radio>\n    </RadioGroup>"
+        "tsx": "<RadioGroup variant=\"bundle\" bundleLayout=\"list\" defaultValue=\"s26\" ariaLabel=\"Choose a bundle\" selectedCount=\"1 selected\">\n      <Radio value=\"s26\" amount=\"$399\">S26 Aura Bike</Radio>\n      <Radio value=\"nova\" amount=\"$399\">NovaRow 950</Radio>\n    </RadioGroup>"
       }
     },
     {
@@ -4657,14 +4731,21 @@
           "description": "Inline styles for the same element."
         },
         "preset": {
-          "type": "'bundle'",
+          "type": "MerachPricePreset",
           "required": false,
           "default": null,
           "description": "V3 full-size current and struck-through amounts with the optional tag. Overrides size only."
+        },
+        "aria-live": {
+          "type": "'off' | 'polite' | 'assertive'",
+          "required": false,
+          "default": null,
+          "description": "Use polite for a changing total. Leave unset for static prices."
         }
       },
       "constraints": [
-        "Uses JavaScript number precision for numeric values"
+        "Uses JavaScript number precision for numeric values",
+        "Tabular numerals. Bundle savings #B93812 on #FFF4F0 (5.35:1) and compare-at price #5F646A on white (5.97:1) meet AA for normal text."
       ],
       "example": {
         "imports": [
@@ -4677,7 +4758,7 @@
           "Price",
           "Tag"
         ],
-        "tsx": "<Price preset=\"bundle\" price={399} originalPrice={498} symbol=\"$\" tag={<Tag preset=\"savings\">Save $99</Tag>} />"
+        "tsx": "<Price preset=\"bundle\" aria-live=\"polite\" price={399} originalPrice={498} symbol=\"$\" tag={<Tag preset=\"savings\">Save $99</Tag>} />"
       }
     },
     {
@@ -5098,11 +5179,18 @@
           "required": false,
           "default": true,
           "description": "Show footer actions. Disable for search, menu and information-only panels."
+        },
+        "position": {
+          "type": "MerachDialogPosition",
+          "required": false,
+          "default": "center",
+          "description": "With preset=\"store\", bottom docks the sheet at the lower edge on phones. Desktop remains centered."
         }
       },
       "constraints": [
         "Default panel: 16px radius, 520px maximum, 24px padding, 4px backdrop blur. Store: 16px radius, 440px maximum, 32px padding (24px below 375px), no blur.",
-        "Native modal focus and scroll management"
+        "Native modal focus and scroll management",
+        "Store sheet: full width, 16px top corners, safe-area bottom inset, 44px close target. Escape or backdrop dismisses. Tab cycles inside and focus returns on close. No slide with reduced motion."
       ],
       "example": {
         "imports": [
@@ -5118,7 +5206,7 @@
         "imports": [
           "Dialog"
         ],
-        "tsx": "<Dialog preset=\"store\" open={open} onClose={() => setOpen(false)} title=\"Corner Gym\" showCancel={false} confirmText=\"Add to Cart\" />",
+        "tsx": "<Dialog preset=\"store\" position=\"bottom\" open={open} onClose={() => setOpen(false)} title=\"Choose a bundle\" showCancel={false} confirmText=\"Confirm selection\" />",
         "reactImports": [
           "useState"
         ],
@@ -7368,10 +7456,10 @@
           "description": "Accessible name for the region or group."
         },
         "variant": {
-          "type": "'standard' | 'hero'",
+          "type": "MerachCarouselControlsVariant",
           "required": false,
           "default": "standard",
-          "description": "Dot style."
+          "description": "8px dots and 32px active pill. Hero uses a 28.625px white fill on a half-white track."
         },
         "showArrows": {
           "type": "boolean",
@@ -7420,7 +7508,8 @@
       "constraints": [
         "40px square feedback, 44px hit area, 24px icon. Hover #E9EDF0, active #14C3FF, focus #0077A8 inset.",
         "Page buttons support ArrowLeft, ArrowRight, Home and End. Set showArrows={false} for dots only.",
-        "Standard pagers automatically hide arrows on phones. Hero pagers use dots. Override with showArrows."
+        "Standard pagers automatically hide arrows on phones. Hero pagers use dots. Override with showArrows.",
+        "8px gap split at the midpoint. Touch controls reserve at least 44px per button. With three or more targets the visible markers spread to keep adjacent touches separate."
       ],
       "example": {
         "imports": [
@@ -7558,7 +7647,7 @@
           "MediaBanner",
           "Button"
         ],
-        "tsx": "<MediaBanner ariaLabel=\"Featured\" slides={[{ key: \"gym\", title: \"Home Gym\", src: \"gym.jpg\", alt: \"Gym\" }]} actions={(_, phone) => <Button preset=\"hero\" variant=\"brand\">{phone ? \"Shop Now\" : \"Learn More\"}</Button>} />"
+        "tsx": "<MediaBanner ariaLabel=\"Featured\" slides={[{ key: \"gym\", title: \"Home Gym\", src: \"gym.jpg\", alt: \"Gym\" }]} actions={() => <Button preset=\"hero\">Shop Now</Button>} />"
       }
     },
     {

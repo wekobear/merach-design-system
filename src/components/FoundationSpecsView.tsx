@@ -62,10 +62,10 @@ export const RadiusSpecView: React.FC = () => {
           {phone ? '手机 md 按钮高 38px，默认圆角 6px。' : '桌面通用 md 按钮高 44px，默认圆角 6px。'}
           首页按钮按使用场景选择 preset。固定圆角以 2px 为步长。
         </p>
-        <div className="flex flex-wrap items-center gap-3 rounded-[6px] bg-[var(--merach-v3-ink)] p-4">
-          <Button preset="hero" variant="brand">{phone ? 'Shop Now' : 'Learn More'}</Button>
-          <Button preset="hero" variant="white">{phone ? 'Learn More' : 'Shop Now'}</Button>
-          <span className="text-xs text-white">首屏 · 6px</span>
+        <div className="flex flex-wrap items-center gap-2 rounded-[6px] bg-[var(--merach-v3-ice)] p-4">
+          <Button preset="hero">Shop Now</Button>
+          <Button preset="hero" variant="outline">Learn More</Button>
+          <span className="text-xs text-black">首屏 · 6px</span>
         </div>
         <div className="flex flex-wrap items-center gap-3 rounded-[6px] bg-[var(--merach-v3-ice)] p-4 text-black">
           <Button preset="scene" variant="white" iconRight={<ChevronRight aria-hidden size={24} strokeWidth={2.5} />}>Learn More</Button>
@@ -507,17 +507,17 @@ export const EffectsSpecView: React.FC = () => {
           <div>
             <h3 className="text-[14.5px] font-semibold text-[var(--foreground)]">键盘焦点环 Focus-Visible</h3>
             <p className="mt-0.5 text-[12px] text-[var(--muted)]">
-              通用控件保留可见的键盘焦点。首页按钮与翻页箭头采用 2px 内描边。
+              通用控件保留可见的键盘焦点。首页按钮采用 3px 外描边与 2px 白色间隔，翻页箭头采用 2px 内描边。
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-4 rounded-[6px] bg-[var(--background)] p-5">
-            <Button preset="hero" variant="brand">Shop Now</Button>
+            <Button preset="hero">Shop Now</Button>
             <span className="inline-flex h-10 items-center rounded-[200px] border border-[#14C3FF] bg-[var(--merach-gray-1)] px-4 text-[13px] text-[var(--muted)] ring-2 ring-[#14C3FF]/20">
               Focused Search Input
             </span>
           </div>
           <div className="font-mono text-[11.5px] text-[#0077A8] dark:text-[#14C3FF]">
-            {`.mv3-cta:focus-visible { outline: 2px solid var(--merach-v3-focus); outline-offset: -2px; }`}
+            {`.mv3-cta:focus-visible { outline: 3px solid #006b99; outline-offset: 2px; }`}
           </div>
         </div>
       </section>
