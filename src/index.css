@@ -7,12 +7,63 @@
 @source not "../README.md";
 @source not "../llms.txt";
 @source not "./components/merach-ui/manifest.json";
-/* The docs can select a reference viewport. Outside the docs only the real media query applies. */
+/* Reference sizes are 390 and 1920. Keep overlapping breakpoints in the
+   same cascade order as the media queries on a page without an override.
+   :where() keeps their specificity identical to the original selectors. */
+@custom-variant merach-below-1680 {
+  @media (max-width: 1679px) {
+    :where(:root:not([data-merach-viewport])) { @slot; }
+  }
+  :where(:root[data-merach-viewport="phone"]) { @slot; }
+}
+@custom-variant merach-below-1280 {
+  @media (max-width: 1279px) {
+    :where(:root:not([data-merach-viewport])) { @slot; }
+  }
+  :where(:root[data-merach-viewport="phone"]) { @slot; }
+}
+@custom-variant merach-below-1200 {
+  @media (max-width: 1199px) {
+    :where(:root:not([data-merach-viewport])) { @slot; }
+  }
+  :where(:root[data-merach-viewport="phone"]) { @slot; }
+}
+@custom-variant merach-up-to-1000 {
+  @media (max-width: 1000px) {
+    :where(:root:not([data-merach-viewport])) { @slot; }
+  }
+  :where(:root[data-merach-viewport="phone"]) { @slot; }
+}
 @custom-variant merach-phone {
   @media (max-width: 767px) {
     :where(:root:not([data-merach-viewport])) { @slot; }
   }
-  :where([data-merach-viewport="phone"]) { @slot; }
+  :where(:root[data-merach-viewport="phone"]) { @slot; }
+}
+@custom-variant merach-desktop {
+  @media (min-width: 768px) {
+    :where(:root:not([data-merach-viewport])) { @slot; }
+  }
+  :where(:root[data-merach-viewport="desktop"]) { @slot; }
+}
+@custom-variant merach-from-640 {
+  @media (min-width: 640px) {
+    :where(:root:not([data-merach-viewport])) { @slot; }
+  }
+  :where(:root[data-merach-viewport="desktop"]) { @slot; }
+}
+/* Responsive utilities inside a component, independent of the docs shell. */
+@custom-variant merach-sm {
+  @media (min-width: 40rem) {
+    :where(:root:not([data-merach-viewport])) & { @slot; }
+  }
+  :where(:root[data-merach-viewport="desktop"]) & { @slot; }
+}
+@custom-variant merach-md {
+  @media (min-width: 48rem) {
+    :where(:root:not([data-merach-viewport])) & { @slot; }
+  }
+  :where(:root[data-merach-viewport="desktop"]) & { @slot; }
 }
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -367,7 +418,7 @@ body {
   --merach-button-height-subscribe: 60px;
   --merach-button-width-subscribe: 91px;
   --merach-button-height-dialog: 46px;
-  --merach-button-nav-icon: round(clamp(19px, 1.25vw, 24px), 1px);
+  --merach-button-nav-icon: round(clamp(19px, var(--merach-v3-viewport) / 80, 24px), 1px);
   --merach-v3-dialog-copy: #5f646a;
   --merach-v3-promo-bg: #fff4f0;
   --merach-v3-promo-text: #b93812;
@@ -385,56 +436,40 @@ body {
   --merach-v3-h1-line: round(1.21em, 1px);
   --merach-v3-h1-weight: 600;
   --merach-v3-title-line: round(1.2em, 1px);
-  --merach-v3-price-size: round(clamp(21px, 100vw * 28 / 1920, 28px), 1px);
-  --merach-v3-strike-size: round(clamp(18px, 100vw / 80, 24px), 1px);
-  --merach-v3-discount-size: round(clamp(16px, 100vw / 96, 20px), 1px);
+  --merach-v3-price-size: round(clamp(21px, var(--merach-v3-viewport) * 28 / 1920, 28px), 1px);
+  --merach-v3-strike-size: round(clamp(18px, var(--merach-v3-viewport) / 80, 24px), 1px);
+  --merach-v3-discount-size: round(clamp(16px, var(--merach-v3-viewport) / 96, 20px), 1px);
   --merach-v3-step: 4px;
   --merach-v3-hit: 44px;
-  --merach-v3-unit: min(100vw / 1920, 1px);
+  --merach-v3-viewport: 100vw;
+  --merach-v3-unit: min(var(--merach-v3-viewport) / 1920, 1px);
   --merach-v3-gutter: max(24px, round(min(12.5vw, 30vw - 252px), var(--merach-v3-step)), round(up, 50vw - 720px, var(--merach-v3-step)));
   --merach-v3-section: 160px;
   --merach-v3-block: 96px;
   --merach-v3-gap: 20px;
-  --merach-v3-title: round(clamp(32px, 2.5vw, 48px), 1px);
-  --merach-v3-lead: round(clamp(18px, 1.25vw, 24px), 1px);
-  --merach-v3-body: round(clamp(14px, 100vw / 120, 16px), 1px);
+  --merach-v3-title: round(clamp(32px, var(--merach-v3-viewport) / 40, 48px), 1px);
+  --merach-v3-lead: round(clamp(18px, var(--merach-v3-viewport) / 80, 24px), 1px);
+  --merach-v3-body: round(clamp(14px, var(--merach-v3-viewport) / 120, 16px), 1px);
 }
-@media (max-width: 1679px) {
-  :root { --merach-v3-section: 120px; --merach-v3-block: 72px; --merach-v3-gap: 16px; }
+@variant merach-below-1680 {
+  &:root { --merach-v3-section: 120px; --merach-v3-block: 72px; --merach-v3-gap: 16px; }
 }
-@media (max-width: 1279px) {
-  :root { --merach-v3-section: 96px; --merach-v3-block: 56px; --merach-v3-gap: 12px; }
-}
-@media (max-width: 767px) {
-  :root { --merach-v3-gutter: 16px; --merach-v3-section: 100px; --merach-v3-block: 32px; }
+@variant merach-below-1280 {
+  &:root { --merach-v3-section: 96px; --merach-v3-block: 56px; --merach-v3-gap: 12px; }
 }
 @media (max-width: 374px) {
-  :root { --merach-v3-title: 28px; }
+  :root:not([data-merach-viewport]) { --merach-v3-title: 28px; }
 }
-/* Resolve the same tokens for the page and the unscaled component examples. */
 :root[data-merach-viewport="desktop"] {
-  --merach-button-nav-icon: 24px;
-  --merach-v3-unit: 1px;
+  --merach-v3-viewport: 1920px;
   --merach-v3-gutter: 240px;
-  --merach-v3-gap: 20px;
-  --merach-v3-section: 160px;
-  --merach-v3-block: 96px;
-  --merach-v3-body: 16px;
-  --merach-v3-title: 48px;
-  --merach-v3-price-size: 28px;
-  --merach-v3-strike-size: 24px;
-  --merach-v3-discount-size: 20px;
 }
-:root[data-merach-viewport="phone"] {
-  --merach-v3-gutter: 16px;
-  --merach-v3-gap: 12px;
-  --merach-v3-section: 100px;
-  --merach-v3-block: 32px;
-  --merach-v3-title: 32px;
-  --merach-v3-body: 14px;
-}
+:root[data-merach-viewport="phone"] { --merach-v3-viewport: 390px; }
 @variant merach-phone {
   &:root {
+    --merach-v3-gutter: 16px;
+    --merach-v3-section: 100px;
+    --merach-v3-block: 32px;
     --merach-button-height: var(--merach-button-height-phone);
     --merach-button-padding: 12px;
     --merach-button-line: 18px;

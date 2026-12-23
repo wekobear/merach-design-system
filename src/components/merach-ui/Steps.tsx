@@ -122,7 +122,7 @@ export const Steps: React.FC<MerachStepsProps> = ({
                   {item.title}
                 </div>
                 {item.description && (
-                  <div className="mt-0.5 hidden text-[11.5px] leading-tight text-[var(--muted)] sm:block">
+                  <div className="mt-0.5 hidden text-[11.5px] leading-tight text-[var(--muted)] merach-sm:block">
                     {item.description}
                   </div>
                 )}

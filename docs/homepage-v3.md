@@ -30,7 +30,9 @@
 
 [原子层与分子层逐项复核](homepage-v3/primitives.md)覆盖 10 项原子文档和 44 项分子文档。[独立组件计算样式](homepage-v3/primitives.json)来自仅导入组件公开入口和 `src/index.css` 的测试，不载入文档站和首页布局。
 
-从 [Button](http://localhost:5178/?doc=mol-button) 的「通用」开始，不传 `preset` 即可验证默认按钮。文档站左侧「移动端 / 网页」与页面「手机 390 / 桌面 1920」使用同一状态。独立示例直接渲染组件，数值取自浏览器的计算样式。整页示例及业务代码按实际视口切换。
+从 [Button](http://localhost:5178/?doc=mol-button) 的「通用」开始，不传 `preset` 即可验证默认按钮。文档站左侧「移动端 / 网页」与页面「MO · 手机 390 / PC · 桌面 1920」共用同一状态。手机示例区最大宽度为 390px，桌面示例按 1920px 设计基准在文档列内排版。组件尺寸不缩放，Button 两处读数均取自浏览器的计算样式。套餐档位的手机深色背景仅用于 Radio 文档，商城原有配色保持不变。
+
+新增响应式示例时，组件逻辑使用 `usePhone()`，组件样式使用 `@variant merach-phone` 和 `--merach-v3-viewport`。文档的 `ExampleViewport` 同时提供 React 上下文和 `data-merach-viewport`，整页 iframe 及业务代码按实际视口切换。`npm run test:v3` 在固定 1440 × 900 窗口中验证 PC → MO → PC，再单独验证真实窗口断点。
 
 | 独立示例 | 手机 390px | 桌面 1920px |
 | --- | --- | --- |

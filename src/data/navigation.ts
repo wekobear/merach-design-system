@@ -161,7 +161,7 @@ export const MERACH_SIDEBAR: SidebarGroup[] = [
         title: '通用按钮',
         defaultOpen: true,
         items: [
-          { id: 'mol-button', label: 'Button 按钮', enName: 'Button', cnName: '按钮', layer: 'molecules', subGroup: '通用按钮', status: 'review', figmaNodeId: '2-186726', interactiveDemo: 'button', description: '手机默认按钮高 38px、圆角 6px。切换场景查看首屏、套餐、品牌、场景、App、订阅、弹窗和导航按钮。' },
+          { id: 'mol-button', label: 'Button 按钮', enName: 'Button', cnName: '按钮', layer: 'molecules', subGroup: '通用按钮', status: 'review', figmaNodeId: '2-186726', interactiveDemo: 'button', description: '默认 md 按钮在手机端高 38px，桌面端高 44px，两端圆角均为 6px。下方可试用八种场景预设。' },
           { id: 'mol-link', label: 'Link 超链接', enName: 'Link', cnName: '超链接', layer: 'molecules', subGroup: '通用按钮', status: 'review', figmaNodeId: '4-395013', interactiveDemo: 'link', description: 'App 下载入口、正文链接与新窗口外链。' },
           { id: 'mol-empty', label: 'Empty 空状态', enName: 'Empty', cnName: '空状态', layer: 'molecules', subGroup: '通用按钮', status: 'review', figmaNodeId: '7-583112', interactiveDemo: 'empty', description: '无数据、搜索为空或初始引导场景的占位展示。' },
         ],

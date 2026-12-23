@@ -49,3 +49,23 @@
 .v3-commerce-spec th { font-weight: 500; }
 .v3-commerce-spec th:first-child { text-align: left; white-space: nowrap; }
 .v3-commerce-spec [aria-current="true"] { color: var(--foreground); background: var(--surface-secondary); }
+
+/* The dark presentation belongs to the mobile tier example only. The
+   independent list and the actual storefront keep their light surfaces. */
+:root[data-merach-viewport="phone"] .mv3-tier-preview {
+  padding-block: 16px;
+  border-radius: var(--merach-radius-card);
+  background: var(--merach-v3-ink);
+}
+@media (forced-colors: none) {
+  :root[data-merach-viewport="phone"] .mv3-tier-preview .mv3-bundle-tier {
+    color: var(--merach-white);
+    background: var(--merach-drawer-dark);
+    border-color: var(--merach-v3-bundle-border);
+  }
+  :root[data-merach-viewport="phone"] .mv3-tier-preview .mv3-bundle-tier:has(input:checked) {
+    background: var(--merach-v3-ink);
+    border-color: var(--merach-v3-bundle-tick);
+  }
+  :root[data-merach-viewport="phone"] .mv3-tier-preview .mv3-bundle-check:not(:checked) { border-color: currentColor; color: inherit; }
+}

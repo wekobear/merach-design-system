@@ -1,5 +1,12 @@
-/* Constrain the simulated phone sheet without changing the native modal backdrop. */
-:root[data-merach-viewport="phone"] .mv3-dialog-sheet .mv3-dialog { max-width: 390px; }
+/* Constrain only the examples. Code, controls and the modal backdrop keep
+   the available space. Never scale layout pixels or hit targets. */
+:root[data-merach-viewport="phone"] [data-device-preview] :is(
+  .mv3-preview, .mv3-subscription-preview, .mv3-nav-doc-pager, .mv3-nav-doc-segment, .v3-commerce-tray
+) {
+  width: min(100%, var(--merach-v3-viewport));
+  margin-inline: auto;
+}
+:root[data-merach-viewport="phone"] .mv3-dialog-sheet .mv3-dialog { max-width: var(--merach-v3-viewport); }
 
 /* Leave 340px inside a 390px catalog viewport without scaling the controls. */
 @media (max-width: 520px) {
@@ -39,11 +46,13 @@
 .mv3-doc > * { min-width: 0; }
 .mv3-banner-example, .mv3-award-example { container-type: inline-size; }
 .mv3-banner-example .mv3-brand {
-  --merach-v3-gutter: 24px;
-  min-height: 360px;
   border-radius: var(--merach-radius-card);
 }
-.mv3-banner-example .mv3-message { padding-block: 64px 96px; }
+:root[data-merach-viewport="desktop"] .mv3-banner-example .mv3-brand {
+  --merach-v3-gutter: 24px;
+  min-height: 360px;
+}
+:root[data-merach-viewport="desktop"] .mv3-banner-example .mv3-message { padding-block: 64px 96px; }
 .mv3-banner-example .mv3-brand .mv3-actions { margin-top: 24px; }
 .mv3-award-example {
   background: var(--merach-white);

@@ -67,7 +67,9 @@ export default function ComponentDocs({ entry: name }: { entry: HomepageEntry })
   }));
   return (
     <div className="mv3-doc" data-component={name}>
-      <Example entry={name} key={name} />
+      {name !== 'CarouselControls' && name !== 'SubscribeForm' && (
+        <div className="mv3-preview"><Example entry={name} key={name} /></div>
+      )}
       <CodeBlock code={snippet(example)} />
       <p className="mv3-doc-note">* 为必填参数。请替换示例资源和回调。</p>
       <PropsTable rows={rows} label={name === 'ProductCard' ? '紧凑商品条 · ' : undefined} />

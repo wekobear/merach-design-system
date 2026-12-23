@@ -267,8 +267,15 @@ export const CatalogItemDetail: React.FC<CatalogItemDetailProps> = ({
   const prevItem = idx > 0 ? CATALOG_ITEMS[idx - 1] : null;
   const nextItem = idx >= 0 && idx < CATALOG_ITEMS.length - 1 ? CATALOG_ITEMS[idx + 1] : null;
 
+  const hasPreview = [
+    'button', 'link', 'rate', 'avatar', 'badge', 'input-number', 'dialog', 'search', 'alert', 'tabs', 'radio', 'input', 'price', 'tag', 'CarouselControls', 'SubscribeForm',
+    'ImageHotspots', 'BundlePicker', 'FeatureCard', 'BenefitCard', 'ReviewCard', 'CardRail', 'product-card',
+    'StoreHeader', 'StoreFooter', 'AwardStrip', 'MediaBanner', 'steps', 'timeline', 'upload', 'transfer',
+    'radius', 'typography', 'layout', 'effects', 'image', 'icon', 'material',
+  ].includes(item.interactiveDemo ?? '');
+
   return (
-    <div className="space-y-8">
+    <div className="space-y-8" data-device-preview={hasPreview || undefined}>
       {/* Top Breadcrumb + Prev/Next */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-[12.5px] text-[var(--muted)]">
@@ -340,10 +347,7 @@ export const CatalogItemDetail: React.FC<CatalogItemDetailProps> = ({
           {item.description ||
             `Merach Design System ${LAYER_LABELS[item.layer]}${item.subGroup ? ` · ${item.subGroup}` : ''} 规范组件，对应 Figma 节点 ${item.figmaNodeId || '-'}。`}
         </p>
-        {['button', 'link', 'rate', 'avatar', 'badge', 'input-number', 'dialog', 'search', 'alert', 'tabs', 'radio', 'input', 'price', 'tag', 'CarouselControls', 'SubscribeForm',
-          'ImageHotspots', 'BundlePicker', 'FeatureCard', 'BenefitCard', 'ReviewCard', 'CardRail', 'product-card',
-          'radius', 'typography', 'layout', 'effects', 'image', 'icon', 'material'].includes(item.interactiveDemo ?? '') &&
-          <ViewportToolbar onChange={onPlatformChange} />}
+        {hasPreview && <ViewportToolbar onChange={onPlatformChange} />}
       </div>
 
       {/* Interactive Live Section when available */}

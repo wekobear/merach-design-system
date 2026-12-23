@@ -74,8 +74,8 @@
 }
 :is(a.mv3-cta-app, .mv3-cta-app[data-v3-tone="secondary"]) { line-height: round(1.2em, 1px); }
 .mv3-cta-app[data-v3-tone="white"] { display: flex; background-color: var(--merach-white); }
-@media (max-width: 1679px) {
-  :where(:root:not([data-merach-viewport])) .mv3-cta-app[data-v3-tone="white"] { min-height: 48px; }
+@variant merach-below-1680 {
+  .mv3-cta-app[data-v3-tone="white"] { min-height: 48px; }
 }
 .mv3-cta-subscribe {
   min-height: var(--merach-button-height-subscribe);
@@ -143,8 +143,8 @@
 .mv3-segments-scene .mv3-segment:last-child:nth-child(3) { flex: 0 1 round(38.92%, 1px); }
 .mv3-segment:is([aria-selected=true], [aria-pressed=true]) { background: var(--merach-white); }
 .mv3-segment:disabled, .mv3-arrow:disabled { opacity: .4; cursor: not-allowed; }
-@media (max-width: 1279px) {
-  :where(:root:not([data-merach-viewport])) .mv3-segments { min-height: 52px; }
+@variant merach-below-1280 {
+  .mv3-segments { min-height: 52px; }
 }
 @variant merach-phone {
   .mv3-cta-hero, .mv3-cta-bundle, .mv3-cta-brand { padding-inline: 12px; line-height: 18px; }
@@ -167,7 +167,9 @@
   }
 }
 @media (max-width: 374px) {
-  .mv3-segments-scene .mv3-segment { font-size: 13px; }
+  :where(:root:not([data-merach-viewport])) {
+    .mv3-segments-scene .mv3-segment { font-size: 13px; }
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .mv3-cta, .mv3-cta:active { transition: none; scale: none; }
@@ -265,19 +267,19 @@
   gap: 20px;
 }
 .mv3-rail-review .mv3-track > * { flex: 0 0 round(max(276px, 350 * var(--merach-v3-unit)), 1px); scroll-snap-align: start; }
-@media (min-width: 768px) {
+@variant merach-desktop {
   .mv3-rail .mv3-pager { padding-top: 24px; }
   .mv3-rail-discount .mv3-track:has(> :first-child :focus-visible) { justify-content: flex-start; }
   .mv3-rail-discount .mv3-track:has(> :last-child :focus-visible) { justify-content: flex-end; padding-right: var(--merach-v3-gutter); }
 }
-@media (max-width: 1199px) {
+@variant merach-below-1200 {
   .mv3-rail-benefit .mv3-track { --col: round((100% - 24px) / 3, 1px); grid-template-columns: var(--col) minmax(0, 1fr) var(--col); }
-  .mv3-rail-discount .mv3-track > * { flex-basis: round(max(42vw, 440px), 1px); }
+  .mv3-rail-discount .mv3-track > * { flex-basis: round(max(var(--merach-v3-viewport) * .42, 440px), 1px); }
 }
-@media (max-width: 1000px) {
+@variant merach-up-to-1000 {
   .mv3-rail-guide .mv3-track { grid-template-columns: round((100% - 20px) / 2, 1px) minmax(0, 1fr); }
 }
-@media (max-width: 767px) {
+@variant merach-phone {
   .mv3-rail:not(.mv3-rail-discount, .mv3-rail-benefit) .mv3-track {
     display: flex;
     overflow-x: auto;
@@ -304,8 +306,6 @@
   }
   .mv3-rail-discount .mv3-track { flex-direction: column; gap: 12px; margin-inline: 20px; padding: 0; }
   .mv3-rail-discount .mv3-track > * { flex-basis: auto; width: 100%; }
-}
-@variant merach-phone {
   .mv3-marks { justify-content: center; }
   .mv3-pager:not(.mv3-pager-hero) { min-height: 56px; }
   .mv3-pager-auto .mv3-arrow { display: none; }
@@ -314,7 +314,7 @@
   @media (pointer: coarse), (max-width: 767px) {
     :where(:root:not([data-merach-viewport])) { @slot; }
   }
-  :where([data-merach-viewport="phone"]) { @slot; }
+  :where(:root[data-merach-viewport="phone"]) { @slot; }
 }
 @variant merach-touch {
   .mv3-page { min-width: var(--merach-v3-hit); }
@@ -326,7 +326,7 @@
 /* Storefront overlays and bag controls also work outside a header or page. */
 .mv3-dialog-root { padding: 0 16px; }
 .mv3-dialog {
-  max-width: min(440px, 100vw - 38px);
+  max-width: min(440px, var(--merach-v3-viewport) - 38px);
   max-height: round(down, 85dvh, 1px);
   padding: 32px;
   overflow-wrap: anywhere;

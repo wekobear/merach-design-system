@@ -285,7 +285,7 @@ export const Upload: React.FC<MerachUploadProps> = ({
           : 'border-[var(--merach-gray-3)] bg-[var(--surface)] hover:border-black/35 dark:hover:border-white/40',
         disabled && 'cursor-not-allowed opacity-40',
         isCard
-          ? 'h-24 w-24 shrink-0 sm:h-28 sm:w-28'
+          ? 'h-24 w-24 shrink-0 merach-sm:h-28 merach-sm:w-28'
           : 'cursor-pointer px-6 py-8',
       )}
     >
@@ -370,7 +370,7 @@ export const Upload: React.FC<MerachUploadProps> = ({
             <div
               key={file.uid}
               role="listitem"
-              className="group relative h-24 w-28 overflow-hidden rounded-[6px] border border-[var(--merach-gray-3)] bg-[var(--surface)] sm:h-28 sm:w-32"
+              className="group relative h-24 w-28 overflow-hidden rounded-[6px] border border-[var(--merach-gray-3)] bg-[var(--surface)] merach-sm:h-28 merach-sm:w-32"
             >
               {thumbnail(file, 'h-full w-full')}
               {!file.url && (

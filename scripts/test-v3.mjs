@@ -1,3 +1,4 @@
+import { testPreviewSwitch } from './test-preview-switch.mjs';
 import { testComponents } from './test-components.mjs';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
@@ -15,8 +16,8 @@ const measure = el => el.evaluate(node => [node.offsetWidth, node.offsetHeight])
 const capture = async (p, name, fullPage = false) => {
   if (shots) await p.screenshot({path: shots + '/' + name + '.jpg', fullPage, quality: 92});
 };
-async function open(width, route = '?doc=page-homepage&view=full') {
-  const p = await browser.newPage({ viewport: { width, height: width <= 767 ? 844 : 1080 },
+async function open(width, route = '?doc=page-homepage&view=full', height = width <= 767 ? 844 : 1080) {
+  const p = await browser.newPage({ viewport: { width, height },
     hasTouch: width <= 767, reducedMotion: 'reduce' });
   p.setDefaultTimeout(7500);
   p.on('pageerror', error => errors.push(error.message));
@@ -244,6 +245,9 @@ async function flows(width) {
 
 try {
   browser = await chromium.launch({channel: process.env.BROWSER_CHANNEL || 'chrome'});
+  const fixed = await open(1440, '?doc=mol-button', 900);
+  await testPreviewSwitch(fixed, base, shots);
+  await fixed.close();
   await testComponents({ open, css, capture, measure });
   const p = await open(320);
   for (const width of [320,375,430,767,768,1024,1280,1440,1679]) {

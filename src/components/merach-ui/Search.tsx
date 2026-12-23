@@ -182,7 +182,7 @@ export const Search: React.FC<MerachSearchProps> = ({
         {shortcut && !canClear && (
           <kbd
             aria-hidden
-            className="hidden h-5 shrink-0 items-center rounded-[4px] border border-[var(--merach-gray-3)] bg-[var(--surface)] px-1.5 font-sans text-[11px] text-[var(--muted)] tabular-nums sm:inline-flex"
+            className="hidden h-5 shrink-0 items-center rounded-[4px] border border-[var(--merach-gray-3)] bg-[var(--surface)] px-1.5 font-sans text-[11px] text-[var(--muted)] tabular-nums merach-sm:inline-flex"
           >
             {shortcut}
           </kbd>

@@ -58,6 +58,11 @@
 @container (width < 304px) {
   [data-merach-viewport="desktop"] .button-state-column { grid-template-columns: 1fr; }
 }
+@container (min-width: 288px) and (width < 400px) {
+  [data-merach-viewport="phone"] .button-state-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-merach-viewport="phone"] .button-state-column { grid-template-columns: 1fr; grid-auto-rows: 80px; }
+  [data-merach-viewport="phone"] .button-state-cell { gap: 8px; }
+}
 @container (width < 268px) {
   .button-state-column { grid-template-columns: 1fr; }
 }

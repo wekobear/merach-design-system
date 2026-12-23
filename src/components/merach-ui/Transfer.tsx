@@ -104,7 +104,7 @@ export const Transfer: React.FC<MerachTransferProps> = ({
   return (
     <div
       className={cn(
-        'grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]',
+        'grid gap-3 merach-sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]',
         disabled && 'opacity-60',
         className,
       )}
@@ -121,7 +121,7 @@ export const Transfer: React.FC<MerachTransferProps> = ({
         searchable={searchable}
         disabled={disabled}
       />
-      <div role="group" aria-label="移动选项" className="flex items-center justify-center gap-2 sm:flex-col">
+      <div role="group" aria-label="移动选项" className="flex items-center justify-center gap-2 merach-sm:flex-col">
         <button
           type="button"
           aria-label="移入已选列表"

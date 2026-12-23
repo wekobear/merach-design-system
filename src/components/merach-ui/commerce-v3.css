@@ -18,7 +18,7 @@
   font: 400 16px/19px var(--merach-v3-font);
 }
 .mv3-hotspots {
-  --stage-height: round(max(440px, 100vw * 800 / 1920), 1px);
+  --stage-height: round(max(440px, var(--merach-v3-viewport) * 800 / 1920), 1px);
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -212,7 +212,7 @@
   display: grid;
   grid-template-columns: round(50%, 1px) minmax(0, 1fr);
   overflow: clip;
-  min-height: round(clamp(500px, 100vw * 676 / 1920, 676px), 1px);
+  min-height: round(clamp(500px, var(--merach-v3-viewport) * 676 / 1920, 676px), 1px);
   border-radius: var(--merach-radius-card);
   background: var(--merach-white);
   color: var(--merach-black);
@@ -225,11 +225,11 @@
 .mv3-bundle-config {
   display: flex;
   flex-direction: column;
-  padding: 40px max(16px, min(round(clamp(48px, 20vw - 288px, 96px), 4px), round(down, 50% - 264px, 4px)));
+  padding: 40px max(16px, min(round(clamp(48px, var(--merach-v3-viewport) / 5 - 288px, 96px), 4px), round(down, 50% - 264px, 4px)));
   font-variant-numeric: tabular-nums;
 }
 .mv3-bundle-config h2 {
-  font-size: round(clamp(20px, 1.5625vw, 30px), 1px);
+  font-size: round(clamp(20px, var(--merach-v3-viewport) / 64, 30px), 1px);
   line-height: 48px;
   font-weight: 600;
   color: var(--merach-v3-bundle-title);
@@ -362,7 +362,7 @@
   border-radius: var(--merach-radius-control);
   margin-top: 16px;
   color: var(--merach-v3-bundle-list);
-  font-size: round(clamp(13px, 100vw / 112, 16px), 1px);
+  font-size: round(clamp(13px, var(--merach-v3-viewport) / 112, 16px), 1px);
   line-height: round(1.2em, 1px);
 }
 .mv3-bundle-list summary {
@@ -395,9 +395,9 @@
   padding-top: 12px;
 }
 
-@media (max-width: 1679px) {
+@variant merach-below-1680 {
   .mv3-hotspot-detail {
-    --detail-width: min(100% - 32px, round(clamp(336px, 37vw, 612px), 1px));
+    --detail-width: min(100% - 32px, round(clamp(336px, var(--merach-v3-viewport) * .37, 612px), 1px));
     padding: 12px;
     gap: 12px;
   }
@@ -406,21 +406,23 @@
   .mv3-hotspot-caption { bottom: 48px; }
   .mv3-bundle-config { padding: 36px 48px; }
   .mv3-bundle-config h2 { line-height: round(1.25em, 1px); }
-  :where(:root:not([data-merach-viewport])) .mv3-bundle-tier { padding: 12px 8px; min-height: 72px; gap: 12px 4px; }
+  .mv3-bundle-tier { padding: 12px 8px; min-height: 72px; gap: 12px 4px; }
 }
-@media (max-width: 1279px) {
+@variant merach-below-1280 {
   .mv3-hotspot-caption { bottom: 32px; }
   .mv3-bundle { min-height: 465px; }
   .mv3-bundle-config { padding: 28px; }
-  :where(:root:not([data-merach-viewport])) .mv3-bundle-tier { display: flex; flex-direction: column; align-items: stretch; gap: 4px; }
+  .mv3-bundle-tier { display: flex; flex-direction: column; align-items: stretch; gap: 4px; }
 }
 @media (min-width: 768px) and (max-width: 1000px) {
-  .mv3-bundle { grid-template-columns: round(43%, 1px) minmax(0, 1fr); }
-  .mv3-bundle-config { padding: 20px; }
-  .mv3-bundle-facts dd { font-size: 11px; }
+  :where(:root:not([data-merach-viewport])) {
+    .mv3-bundle { grid-template-columns: round(43%, 1px) minmax(0, 1fr); }
+    .mv3-bundle-config { padding: 20px; }
+    .mv3-bundle-facts dd { font-size: 11px; }
+  }
 }
-@media (max-width: 767px) {
-  .mv3-hotspots { --stage-height: round(clamp(532px, 100vw * 629 / 390, 760px), 1px); }
+@variant merach-phone {
+  .mv3-hotspots { --stage-height: round(clamp(532px, var(--merach-v3-viewport) * 629 / 390, 760px), 1px); }
   .mv3-hotspots::before { top: 62%; background: linear-gradient(transparent, rgb(0 0 0 / 68%)); }
   .mv3-hotspot-pin { --dot: 24px; }
   .mv3-hotspot-pin:is(:hover, :focus-visible) { --dot: 28px; }
@@ -462,8 +464,6 @@
   .mv3-bundle-list summary { min-height: 62px; padding: 12px 16px; gap: 16px; line-height: 18px; }
   .mv3-bundle-list ul { padding: 8px 16px 16px; gap: 12px; min-height: 0; }
   .mv3-bundle-actions { gap: 12px; }
-}
-@variant merach-phone {
   .mv3-bundle-tiers { --tier-gap: 4px; }
   .mv3-bundle-tier { padding: 12px 8px; display: flex; flex-direction: column; align-items: stretch; gap: 4px; min-height: 124px; font-size: 14px; }
   .mv3-bundle-label { line-height: 14px; }

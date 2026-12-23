@@ -1,18 +1,19 @@
-import { createContext, useContext, useLayoutEffect, type ReactNode } from 'react';
+import { useInsertionEffect, type ReactNode } from 'react';
 import type { Platform } from '../../data/navigation';
+import { PhoneViewport, usePhone } from '../merach-ui/usePhone';
 
-const Viewport = createContext(true);
-export const useExamplePhone = () => useContext(Viewport);
+export const useExamplePhone = usePhone;
 
 /** Only the documentation can force a breakpoint. Embedded pages use their own viewport. */
 export function ExampleViewport({ platform, children }: { platform: Platform; children: ReactNode }) {
   const phone = platform === 'native';
-  useLayoutEffect(() => {
+  // Install the CSS breakpoint before children measure buttons and rail stops.
+  useInsertionEffect(() => {
     const root = document.documentElement;
     root.dataset.merachViewport = phone ? 'phone' : 'desktop';
     return () => { delete root.dataset.merachViewport; };
   }, [phone]);
-  return <Viewport.Provider value={phone}>{children}</Viewport.Provider>;
+  return <PhoneViewport value={phone}>{children}</PhoneViewport>;
 }
 
 export function ViewportToolbar({ onChange }: { onChange: (platform: Platform) => void }) {
@@ -24,7 +25,7 @@ export function ViewportToolbar({ onChange }: { onChange: (platform: Platform) =
         <button type="button" key={key} aria-pressed={phone === (key === 'native')}
           className="relative min-h-9 cursor-pointer rounded-[4px] px-4 after:absolute after:-inset-y-1 after:inset-x-0 aria-pressed:bg-[var(--surface)] aria-pressed:font-semibold"
           onClick={() => onChange(key)}>
-          {key === 'native' ? '手机 390' : '桌面 1920'}
+          {key === 'native' ? 'MO · 手机 390' : 'PC · 桌面 1920'}
         </button>
       ))}
     </div>

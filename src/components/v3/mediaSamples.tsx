@@ -15,7 +15,7 @@ export function AwardsDemo() {
   const items = [
     { key: 'idea', label: 'IDEA Award', icon: <span className="mv3-idea" /> },
     { key: 'red', label: 'Red Dot Design Award', icon: <span className="mv3-reddot" /> },
-    { key: 'good', label: 'Good Design Award', icon: <span className="mv3-good" /> },
+    { key: 'good', label: 'Good Design Award', icon: <span className={phone ? 'mv3-good mv3-good-phone' : 'mv3-good'} /> },
   ];
   return <AwardStrip className="mv3-sample-awards" ariaLabel="Design awards" items={phone ? items : [...items.slice(1), items[0]]} />;
 }

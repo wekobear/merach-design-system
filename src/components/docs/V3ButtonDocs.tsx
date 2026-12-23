@@ -25,19 +25,36 @@ const states = [
   ['focus-visible', '键盘聚焦', 'Focus-visible'], ['disabled', '禁用', 'Disabled'], ['loading', '加载中', 'Loading'],
 ] as const;
 
+// Read synchronously after the breakpoint changes. Continue tracking width
+// changes from text, web fonts and the available space in the tray.
+function trackButton(container: HTMLDivElement, publish: (values: string[]) => void) {
+  const button = container.querySelector('button')!;
+  const measure = () => {
+    const css = getComputedStyle(button);
+    publish([css.width, css.height, css.borderRadius, css.fontSize, css.lineHeight].map(measuredPx));
+  };
+  measure();
+  const observer = new ResizeObserver(measure);
+  observer.observe(button, { box: 'border-box' });
+  return () => observer.disconnect();
+}
+
 function ButtonStates({ phone }: { phone: boolean }) {
+  const grid = useRef<HTMLDivElement>(null);
+  const [[width, height, radius], setMetrics] = useState<string[]>([]);
+  useLayoutEffect(() => trackButton(grid.current!, setMetrics), [phone]);
   return (
-    <section className="hero-surface button-states rounded-[6px] border border-[var(--merach-gray-3)]/70 p-5">
+    <section className="hero-surface button-states mv3-preview rounded-[6px] border border-[var(--merach-gray-3)]/70 p-5">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
           <h3 className="text-sm font-semibold">按钮全部状态（All States）</h3>
-          <p className="mt-1 text-xs text-[var(--muted)]">首屏按钮 · {phone ? '手机 120 × 38px' : '桌面 140 × 44px'} · 圆角 6px</p>
+          <p className="mt-1 text-xs text-[var(--muted)]">{phone ? '手机' : '桌面'}首屏实测 · {width} × {height} · 圆角 {radius}</p>
         </div>
         <a href="#button-preview" className="inline-flex min-h-11 items-center gap-1 text-xs font-medium text-[var(--merach-primary-text)]">
           实时预览 <ArrowDown aria-hidden className="size-3.5" />
         </a>
       </div>
-      <div className="button-state-grid">
+      <div ref={grid} className="button-state-grid">
         <div className="button-state-key" aria-hidden>
           <strong>交互状态</strong>
           {states.map(([state, label, name]) => <div key={state}>{label}<small>{name}</small></div>)}
@@ -91,16 +108,7 @@ export function ButtonDoc() {
     : choice === 'hero' && ['outline', 'outline-white', 'white'].includes(variant) ? 'Learn More' : options[choice][1];
   const dark = variant === 'white' || variant === 'outline-white';
 
-  // Measure the rendered button, including wrapping and icon states.
-  useLayoutEffect(() => {
-    const el = tray.current!.querySelector('button')!;
-    const observer = new ResizeObserver(() => {
-      const css = getComputedStyle(el);
-      setMetrics([css.width, css.height, css.borderRadius, css.fontSize, css.lineHeight].map(measuredPx));
-    });
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [phone, choice, size, shape, variant, loading, block]);
+  useLayoutEffect(() => trackButton(tray.current!, setMetrics), [phone, choice, size, shape, variant, loading, block]);
 
   const props = [
     preset && `preset="${preset}"`, `variant="${variant}"`,
@@ -122,7 +130,7 @@ export function ButtonDoc() {
       <ButtonStates phone={phone} />
       <Section title="按钮实时预览" note="切换使用场景可查看对应控件。实测尺寸四舍五入到整数 px。">
         <div ref={tray} id="button-preview" data-button-sample={choice}
-          className={'grid min-h-24 scroll-mt-44 grid-cols-1 justify-items-center items-center rounded-[6px] p-4 ' +
+          className={'mv3-preview grid min-h-24 scroll-mt-44 grid-cols-1 justify-items-center items-center rounded-[6px] p-4 ' +
             (dark ? 'bg-[var(--merach-v3-ink)]' : preset ? 'bg-[var(--merach-v3-ice)]' : 'bg-[var(--background)]')}>
           <Button preset={preset} size={size} shape={shape} variant={variant}
             block={block} loading={loading} disabled={disabled} iconRight={arrow && <ChevronRight aria-hidden />}
@@ -171,7 +179,7 @@ export function ButtonDoc() {
       </Section>
       <CodeBlock code={code} />
       <Section title="首页方案 3 · 各场景按钮" note="按原型区分按钮高度与圆角。选用 preset 后，切换端会自动切换布局。">
-        <div className="grid grid-cols-1 gap-4">
+        <div className="mv3-preview grid grid-cols-1 gap-4">
           <div className={'flex flex-wrap items-center rounded-[6px] bg-[var(--merach-v3-ice)] p-3 text-black ' + (phone ? 'gap-2' : 'gap-4')}>
             <Button preset="hero">Shop Now</Button>
             <Button preset="hero" variant="outline">Learn More</Button>

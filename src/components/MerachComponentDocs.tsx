@@ -107,7 +107,7 @@ export const Preview: React.FC<{ children: ReactNode; column?: boolean; classNam
   className,
 }) => (
   <div
-    className={`flex min-h-[72px] flex-wrap items-center rounded-[6px] bg-[var(--background)] p-4 ${
+    className={`mv3-preview flex min-h-[72px] flex-wrap items-center rounded-[6px] bg-[var(--background)] p-4 ${
       column ? 'flex-col items-stretch' : 'gap-3'
     } ${className ?? ''}`}
   >
@@ -633,17 +633,20 @@ const RadioDoc: React.FC = () => {
   <Radio value="12w">12 周</Radio>
 </RadioGroup>`}
     >
+      <Section className="mv3-doc-control" title="套餐档位 · bundle"
+        note={`已选择第 ${tier} 档。${phone ? '手机深底示例，标记 16px，档位间距 4px。' : '桌面方形标记 20px，档位间距 8px。'}`}>
+        <div className="mv3-preview mv3-tier-preview">
+          <RadioGroup className={phone ? 'mx-auto max-w-[326px]' : 'mx-auto max-w-[528px]'} variant="bundle" value={tier} onChange={setTier} ariaLabel="套餐档位">
+            {['Standard', 'Essential', 'Standard'].map((label, i) =>
+              <Radio key={i} value={String(i+1)} tierLabel={label} amount="$399" ariaLabel={`${label} · ${i+1}`}>Corner Gym</Radio>)}
+          </RadioGroup>
+        </div>
+      </Section>
       <Section className="mv3-doc-control" title="套餐单选列表 · list"
         note={`当前选择 ${kit}。方形标记 20px，整行可点，方向键切换。高对比度模式使用原生单选按钮。`}>
         <div className={phone ? 'mx-auto max-w-[326px]' : 'mx-auto max-w-[528px]'}>
           <BundleOptions value={kit} onChange={setKit} showCount />
         </div>
-      </Section>
-      <Section className="mv3-doc-control" title="套餐档位 · bundle" note={`已选择第 ${tier} 档，圆角 4px，档位间距 ${phone ? 4 : 8}px。`}>
-        <RadioGroup className={phone ? 'mx-auto max-w-[326px]' : 'mx-auto max-w-[528px]'} variant="bundle" value={tier} onChange={setTier} ariaLabel="套餐档位">
-          {['Standard', 'Essential', 'Standard'].map((label, i) =>
-            <Radio key={i} value={String(i+1)} tierLabel={label} amount="$399" ariaLabel={`${label} · ${i+1}`}>Corner Gym</Radio>)}
-        </RadioGroup>
       </Section>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Section title="dot 变体 · 训练目标">
@@ -1356,7 +1359,7 @@ const DialogDoc: React.FC = () => {
 />
 <Dialog danger title="删除训练记录" description="删除后无法恢复，确认继续？" ... />`}
     >
-      <Section title="套餐选择 · 底部抽屉"
+      <Section title={phone ? '套餐选择 · 底部抽屉' : '套餐选择 · 居中弹窗'}
         note={phone ? '手机贴底，上角 16px，底部预留安全区。按 Esc、点遮罩或关闭键可放弃更改。' : '桌面居中，最大宽 440px。切换到手机基准可预览底部抽屉。'}>
         <div className="flex flex-wrap items-center gap-4">
           <Button aria-haspopup="dialog" onClick={() => { setDraft(kit); setSheetOpen(true); }}>选择套餐</Button>

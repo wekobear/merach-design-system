@@ -52,9 +52,8 @@ export function CommerceExample({ entry }: { entry: 'ImageHotspots' | 'BundlePic
       {entry === 'BundlePicker' ? <BundleExample /> : (
         <>
           <ImageHotspots
-            key={String(phone)}
             src={asset('v3/system.png')} alt="家庭训练空间中的哑铃、屏幕和训练凳"
-            points={phone ? points.slice(-1) : points} defaultValue="bench"
+            points={points} mobileKey="bench" defaultValue="bench"
           />
           <p>{phone ? '手机仅显示训练凳热点。' : '点击热点切换说明。'}再次点击或按 Esc 收起。</p>
         </>

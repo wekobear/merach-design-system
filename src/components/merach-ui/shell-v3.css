@@ -209,7 +209,7 @@
   line-height: 16px;
 }
 .mv3-search-input:has(+ [type="button"]) { padding-right: var(--merach-v3-hit); }
-@media (min-width: 640px) {
+@variant merach-from-640 {
   .mv3-search-input:has(+ kbd) { padding-right: 80px; }
 }
 .mv3-search-store button {
@@ -388,20 +388,22 @@
 .mv3-payment-marks .mv3-pay-apple img:nth-child(4) { inset: 30% 39%; width: 47%; height: 45%; }
 .mv3-payment-marks .mv3-pay-jcb img:nth-child(2) { inset: 21% 22%; width: 55%; height: 58%; }
 
-@media (max-width: 1679px) {
+@variant merach-below-1680 {
   .mv3-store-inner nav { column-gap: 48px; }
   .mv3-store-tools { gap: 8px; }
   .mv3-footer-social { gap: 4px; }
 }
-@media (max-width: 1279px) {
+@variant merach-below-1280 {
   .mv3-store-inner nav { column-gap: 28px; }
 }
 @media (min-width: 768px) and (max-width: 1000px) {
-  .mv3-store-inner nav { column-gap: 16px; font-size: 12px; line-height: 14px; }
-  .mv3-store-tools { gap: 0; }
-  .mv3-store-logo { width: 104px; }
+  :where(:root:not([data-merach-viewport])) {
+    .mv3-store-inner nav { column-gap: 16px; font-size: 12px; line-height: 14px; }
+    .mv3-store-tools { gap: 0; }
+    .mv3-store-logo { width: 104px; }
+  }
 }
-@media (max-width: 1000px) {
+@variant merach-up-to-1000 {
   .mv3-footer-main {
     grid-template-columns: round(25%, 1px) 1fr round(25%, 1px);
     grid-template-areas: "support policy company" "news news region" "news news downloads";
@@ -416,7 +418,7 @@
 @media (pointer: coarse) {
   .mv3-footer-main nav .mv3-store-action { min-height: 44px; }
 }
-@media (max-width: 767px) {
+@variant merach-phone {
   .mv3-announcement { padding-inline: 16px; font-size: 12px; line-height: 18px; }
   .mv3-announcement > span { max-width: 358px; line-height: 14px; }
   .mv3-announcement > span > span { display: inline-block; }
@@ -453,8 +455,10 @@
   .mv3-payment-marks { width: min(350px, 100%); height: 21px; }
 }
 @media (max-width: 382px) {
-  .mv3-footer-main nav { font-size: 14px; }
-  .mv3-footer-social { margin-inline: -16px; width: calc(100% + 32px); column-gap: 0; }
+  :where(:root:not([data-merach-viewport])) {
+    .mv3-footer-main nav { font-size: 14px; }
+    .mv3-footer-social { margin-inline: -16px; width: calc(100% + 32px); column-gap: 0; }
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .mv3-store-header *, .mv3-store-footer *, .mv3-input *, .mv3-subscribe *, .mv3-search-store * {

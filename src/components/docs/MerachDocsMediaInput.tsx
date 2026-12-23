@@ -211,7 +211,7 @@ const SearchDoc: React.FC = () => {
       code={SEARCH_CODE}
     >
       <Section title="商城搜索框" note="输入框高 45px，左右内边距 12px。仅在本地演示。">
-        <Search preset="store" ariaLabel="搜索器械" />
+        <Search className="mv3-preview" preset="store" ariaLabel="搜索器械" />
       </Section>
       <Section title="通用搜索框" note="按 Enter、点击按钮或建议词提交；清空按钮也会触发 onSearch('')。">
         <Preview column>

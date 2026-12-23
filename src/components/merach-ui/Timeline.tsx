@@ -87,9 +87,9 @@ export const Timeline: React.FC<MerachTimelineProps> = ({
             key={item.key ?? index}
             className={cn(
               'relative grid grid-cols-[24px_1fr] gap-x-3 pb-6 last:pb-0',
-              alternate && 'md:grid-cols-[1fr_24px_1fr]',
-              alternate && left && 'md:[&>header]:col-start-1 md:[&>header]:text-right',
-              alternate && !left && 'md:[&>header]:col-start-3',
+              alternate && 'merach-md:grid-cols-[1fr_24px_1fr]',
+              alternate && left && 'merach-md:[&>header]:col-start-1 merach-md:[&>header]:text-right',
+              alternate && !left && 'merach-md:[&>header]:col-start-3',
             )}
           >
             {/* Connector line through the node column. */}
@@ -97,12 +97,12 @@ export const Timeline: React.FC<MerachTimelineProps> = ({
               aria-hidden
               className={cn(
                 'absolute inset-y-0 left-[11px] w-px bg-[var(--merach-gray-3)]',
-                alternate && 'md:left-1/2 md:-translate-x-1/2',
+                alternate && 'merach-md:left-1/2 merach-md:-translate-x-1/2',
                 index === 0 && 'top-2',
                 isLast && 'bottom-2',
               )}
             />
-            <span className={cn('relative col-start-1 row-start-1 flex h-6 items-center justify-center', alternate && 'md:col-start-2')}>
+            <span className={cn('relative col-start-1 row-start-1 flex h-6 items-center justify-center', alternate && 'merach-md:col-start-2')}>
               {item.icon !== undefined ? (
                 <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[var(--merach-gray-3)] bg-[var(--surface)] text-[var(--foreground)] [&>svg]:h-3.5 [&>svg]:w-3.5">
                   {item.icon}
