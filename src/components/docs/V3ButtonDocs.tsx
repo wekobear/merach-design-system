@@ -2,20 +2,22 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { ArrowDown, ChevronRight, Search } from 'lucide-react';
 import { Button, Switch, type MerachButtonPreset, type MerachButtonVariant, type MerachSize } from '../merach-ui';
 import { CodeBlock, Field, PropsTable, Section, Segmented } from '../MerachComponentDocs';
-import { useExamplePhone } from './ExampleViewport';
+import { useExampleViewport } from './ExampleViewport';
 import { measuredPx } from './measurements';
 import './v3-button.css';
 
 type Choice = 'default' | MerachButtonPreset;
 const presets: { value: Choice; label: string }[] = [
   { value: 'default', label: '通用' }, { value: 'hero', label: '首屏' }, { value: 'bundle', label: '套餐' },
+  { value: 'pdp', label: '商详正文' }, { value: 'sticky', label: '吸底' },
   { value: 'brand', label: '品牌' }, { value: 'scene', label: '场景' }, { value: 'app', label: 'App' },
   { value: 'subscribe', label: '订阅' }, { value: 'dialog', label: '弹窗' }, { value: 'nav', label: '导航' },
 ];
 const variants: MerachButtonVariant[] = ['primary', 'brand', 'white', 'outline-white', 'secondary', 'soft', 'outline', 'ghost', 'danger'];
 
 const showcase = [
-  ['primary', '黑底主按钮', 'Shop Now'],
+  ['primary', '黑底主购', 'Buy now'],
+  ['outline', '线框加购', 'Add to cart'],
   ['brand', '星河蓝品牌按钮', 'Shop Now'],
   ['white', '白色次按钮', 'Learn More'],
   ['outline-white', '深底描边按钮', 'Learn More'],
@@ -39,16 +41,17 @@ function trackButton(container: HTMLDivElement, publish: (values: string[]) => v
   return () => observer.disconnect();
 }
 
-function ButtonStates({ phone }: { phone: boolean }) {
+function ButtonStates() {
+  const { width: basis } = useExampleViewport();
   const grid = useRef<HTMLDivElement>(null);
   const [[width, height, radius], setMetrics] = useState<string[]>([]);
-  useLayoutEffect(() => trackButton(grid.current!, setMetrics), [phone]);
+  useLayoutEffect(() => trackButton(grid.current!, setMetrics), [basis]);
   return (
-    <section className="hero-surface button-states mv3-preview rounded-[6px] border border-[var(--merach-gray-3)]/70 p-5">
+    <section className="hero-surface button-states mv3-preview rounded-[6px] border border-[var(--merach-gray-3)]/70 p-3">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
           <h3 className="text-sm font-semibold">按钮全部状态（All States）</h3>
-          <p className="mt-1 text-xs text-[var(--muted)]">{phone ? '手机' : '桌面'}首屏实测 · {width} × {height} · 圆角 {radius}</p>
+          <p className="mt-1 text-xs text-[var(--muted)]">{basis === 390 ? '手机' : '桌面'} {basis} 首屏实测 · {width} × {height} · 圆角 {radius}</p>
         </div>
         <a href="#button-preview" className="inline-flex min-h-11 items-center gap-1 text-xs font-medium text-[var(--merach-primary-text)]">
           实时预览 <ArrowDown aria-hidden className="size-3.5" />
@@ -79,7 +82,8 @@ function ButtonStates({ phone }: { phone: boolean }) {
 }
 
 export function ButtonDoc() {
-  const phone = useExamplePhone();
+  const { width } = useExampleViewport();
+  const phone = width === 390;
   const [choice, choose] = useState<Choice>('default');
   const [tone, setTone] = useState<MerachButtonVariant>();
   const [size, setSize] = useState<MerachSize>('md');
@@ -94,6 +98,8 @@ export function ButtonDoc() {
   const options: Record<Choice, [MerachButtonVariant, string]> = {
     default: ['primary', '立即购买'],
     hero: ['primary', 'Shop Now'],
+    pdp: ['primary', 'Buy now'],
+    sticky: ['primary', 'Buy now'],
     bundle: ['primary', 'Add to Cart'],
     brand: phone ? ['white', 'Learn More'] : ['primary', 'Add to Cart'],
     scene: ['white', 'Learn More'],
@@ -104,11 +110,12 @@ export function ButtonDoc() {
   };
   const variant = tone ?? options[choice][0];
   const arrow = choice === 'scene' || choice === 'app';
-  const text = choice === 'bundle' && variant === 'white' ? 'Learn More'
+  const text = variant === 'outline' && (choice === 'pdp' || choice === 'sticky') ? 'Add to cart'
+    : choice === 'bundle' && variant === 'white' ? 'Learn More'
     : choice === 'hero' && ['outline', 'outline-white', 'white'].includes(variant) ? 'Learn More' : options[choice][1];
   const dark = variant === 'white' || variant === 'outline-white';
 
-  useLayoutEffect(() => trackButton(tray.current!, setMetrics), [phone, choice, size, shape, variant, loading, block]);
+  useLayoutEffect(() => trackButton(tray.current!, setMetrics), [width, choice, size, shape, variant, loading, block]);
 
   const props = [
     preset && `preset="${preset}"`, `variant="${variant}"`,
@@ -127,7 +134,7 @@ export function ButtonDoc() {
 
   return (
     <div className="grid min-w-0 grid-cols-1 gap-4">
-      <ButtonStates phone={phone} />
+      <ButtonStates />
       <Section title="按钮实时预览" note="切换使用场景可查看对应控件。实测尺寸四舍五入到整数 px。">
         <div ref={tray} id="button-preview" data-button-sample={choice}
           className={'mv3-preview grid min-h-24 scroll-mt-44 grid-cols-1 justify-items-center items-center rounded-[6px] p-4 ' +
@@ -172,12 +179,25 @@ export function ButtonDoc() {
           </Field>
           <p role="status" className="text-xs leading-5 text-[var(--muted)]">
             {phone ? '手机首屏 120 × 38px，点击区至少 44px。' : '桌面首屏 140 × 44px。'}
-            首屏与套餐圆角 6px。黑底主操作悬停变为 #333，白底次操作悬停变为 #E3E9ED。
+            主购悬停为 #14C3FF 蓝底黑字，线框加购悬停为黑底白字黑边。按下保持尺寸。
             {clicks > 0 && ` 已点击 ${clicks} 次，仅作演示。`}
           </p>
         </div>
       </Section>
       <CodeBlock code={code} />
+      <Section title="商详购买按钮" note="正文与吸底共用主购和加购配色。长文案可换行，按钮保持最小高度。">
+        <div className="mv3-preview grid gap-4">
+          {(['pdp', 'sticky'] as const).map(role => (
+            <div key={role} className="grid gap-2">
+              <p className="text-xs">{role === 'sticky' ? '吸底' : '商详正文'} · 最低 {role === 'pdp' && !phone ? 56 : 48}px</p>
+              <div className="grid grid-cols-2 gap-2">
+                <Button preset={role} variant="outline" block>Add to cart</Button>
+                <Button preset={role} block>Buy now</Button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Section>
       <Section title="首页方案 3 · 各场景按钮" note="按原型区分按钮高度与圆角。选用 preset 后，切换端会自动切换布局。">
         <div className="mv3-preview grid grid-cols-1 gap-4">
           <div className={'flex flex-wrap items-center rounded-[6px] bg-[var(--merach-v3-ice)] p-3 text-black ' + (phone ? 'gap-2' : 'gap-4')}>
@@ -198,8 +218,8 @@ export function ButtonDoc() {
         </div>
       </Section>
       <PropsTable rows={[
-        { name: 'preset', type: 'hero | bundle | brand | scene | app | subscribe | dialog | nav', def: '—', desc: '首屏、套餐、品牌和弹窗为 6px 圆角，场景与 App 为 4px，订阅为 8px，导航为 0px。优先于 size 和 shape。' },
-        { name: 'variant', type: variants.join(' | '), def: 'primary', desc: '首屏和套餐主操作使用 primary 黑底白字。brand 保留星河蓝底黑字。' },
+        { name: 'preset', type: 'hero | pdp | sticky | bundle | brand | scene | app | subscribe | dialog | nav', def: '—', desc: '商详 pdp 高度至少 56 / 48px，吸底 sticky 均为 48px。两者与首屏、套餐、品牌和弹窗为 6px 圆角，场景与 App 为 4px，订阅为 8px，导航为 0px。优先于 size 和 shape。' },
+        { name: 'variant', type: variants.join(' | '), def: 'primary', desc: '主购 primary 黑底悬停变蓝，线框加购 outline 白底悬停变黑。brand 保留星河蓝底黑字。' },
         { name: 'size', type: 'sm | md | lg', def: 'md', desc: '手机高度 32 / 38 / 48px。网页高度 32 / 44 / 48px。' },
         { name: 'shape', type: 'default | rounded | pill', def: 'default', desc: 'md 默认圆角 6px，sm 和 lg 为 4px。rounded 固定 4px，pill 为 200px。' },
         { name: 'loading / disabled', type: 'boolean', def: 'false', desc: '加载或禁用时阻止点击。' },

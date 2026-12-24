@@ -265,23 +265,37 @@ export const DocShell: React.FC<{
 
 const LinkDoc: React.FC = () => (
   <DocShell
-    intro="文本内嵌与独立跳转链接：brand 变体在官网浅色表面使用达到 WCAG AA 的 #0077A8，暗色主题使用 #14C3FF，字距为 -0.02em。"
+    intro="浅底功能链接使用 #0077A8，悬停时改为 #006B99 并添加下划线。两态在白底上均达到普通文字 4.5∶1。"
     evolution="保留 NutUI Link 的内嵌语义，同步官网 --primary-text (#0077A8) 对比度约束与外链 ArrowUpRight 图标规范。"
     api={[
-      { name: 'preset', type: "'app'", def: '—', desc: '下载入口，手机 228 × 48px，桌面 258 × 56px，圆角 4px，自带右箭头。' },
+      { name: 'preset', type: "'app' | 'hero'", def: '—', desc: '首屏跳转宽随文案，内描边。桌面高 46px，间距 16px，手机高 38px，间距 8px。App 下载入口，手机 228 × 48px，桌面 258 × 56px，圆角 4px，自带右箭头。' },
       { name: 'variant', type: `'default' | 'brand' | 'quiet'`, def: `'default'`, desc: 'default 带下划线正文链接；brand 官网青蓝 #0077A8；quiet 辅助灰 #5F646A' },
-      { name: 'underline', type: 'boolean', def: 'false', desc: '强制常显下划线' },
+      { name: 'underline', type: 'boolean', def: '按变体', desc: '普通 default 文链默认常显下划线，brand 和 quiet 默认悬停或聚焦时显示' },
       { name: 'external', type: 'boolean', def: 'false', desc: '新窗口打开并追加外链图标与 noreferrer' },
       { name: 'href / onClick / …', type: 'AnchorHTMLAttributes', def: '—', desc: '透传原生锚点属性' },
     ]}
     code={`import { Link } from '@/components/merach-ui';
 
+<div className="mv3-hero-links">
+  <Link preset="hero" href="#shop">Shop Now</Link>
+  <Link preset="hero" href="#details">Learn More</Link>
+</div>
 <Link preset="app" href="#downloads">Explore Our App</Link>
 <Link href="#params">查看完整参数表</Link>
 <Link variant="brand" href="/courses/hiit">HIIT 燃脂课程包</Link>
 <Link variant="quiet" href="#policy">配送与安装政策</Link>
 <Link external href="https://www.merach.com">前往 MERACH 官网</Link>`}
   >
+    <Section title="首屏跳转 · Hero" note="宽度随文字变化，描边向内。桌面高 46px、净距 16px，手机高 38px、净距 8px，命中区至少 44px 高。">
+      <div className="mv3-preview mv3-hero-links items-center justify-center rounded-[6px] bg-[var(--merach-v3-ice)] p-4">
+        <Link preset="hero" href="#merach-link-downloads">Shop Now</Link>
+        <Link preset="hero" href="#merach-link-specs">Learn More</Link>
+      </div>
+      <div className="mt-3 flex min-h-11 items-center gap-4 text-sm">
+        <Link variant="brand" href="#merach-link-specs">View specifications</Link>
+        <span className="text-xs text-[var(--muted)]">#0077A8 → #006B99</span>
+      </div>
+    </Section>
     <Section title="App 下载入口" note="保留原生链接。点击后跳转到本页的下载说明。">
       <Link preset="app" href="#merach-link-downloads">Explore Our App</Link>
     </Section>
@@ -372,12 +386,12 @@ const InputDoc: React.FC = () => {
 
   return (
     <DocShell
-      intro="常规输入框为 4px 圆角，首页订阅为 8px。搜索和旧版订阅可显式使用 200px 胶囊。"
+      intro="独立输入控件为 4px 圆角，Form 内的输入框和首页订阅为 8px。搜索和旧版订阅可显式使用 200px 胶囊。"
       evolution="沿用 NutUI Input 的 clearable / maxLength / showCount / prefix / suffix / status API，新增 shape='default' | 'pill' 完整覆盖官网表单与搜索/订阅栏。"
       api={[
         { name: 'preset', type: "'subscribe'", def: '—', desc: '订阅输入框，手机高 53px，桌面高 60px，圆角 8px。优先于 size 和 shape。' },
         { name: 'value / defaultValue / onChange', type: 'string · (v: string) => void', def: `'—'`, desc: '受控 / 非受控值' },
-        { name: 'shape', type: `'default' | 'pill'`, def: `'default'`, desc: 'default 4px 表单输入框；pill 200px 官网搜索/订阅胶囊（#F9F8F5 底）' },
+        { name: 'shape', type: `'default' | 'pill'`, def: `'default'`, desc: '独立 4px，Form 内 8px，pill 为 200px 官网搜索/订阅胶囊（#F9F8F5 底）' },
         { name: 'size', type: `'sm' | 'md' | 'lg'`, def: `'md'`, desc: '高度 36 / 40 / 44px' },
         { name: 'clearable', type: 'boolean', def: 'false', desc: '有内容时展示清空按钮' },
         { name: 'maxLength / showCount', type: 'number · boolean', def: '—', desc: '字数上限与右下角计数（tabular-nums）' },
@@ -389,7 +403,7 @@ const InputDoc: React.FC = () => {
       ]}
       code={`import { Input } from '@/components/merach-ui';
 
-// 常规表单（4px 圆角）
+// 独立控件（4px 圆角）
 <Input label="收件人姓名" placeholder="请输入姓名" clearable />
 
 // 官网搜索弹窗 / 旧版订阅栏（200px 胶囊 + #F9F8F5 底）
@@ -602,7 +616,7 @@ const RadioDoc: React.FC = () => {
         { name: 'value / defaultValue / onChange', type: 'unknown · (v: unknown) => void', def: '—', desc: 'RadioGroup 受控 / 非受控值' },
         { name: 'direction', type: `'horizontal' | 'vertical'`, def: `'horizontal'`, desc: '排布方向' },
         { name: 'variant', type: `'dot' | 'pill' | 'bundle'`, def: `'dot'`, desc: '圆点、胶囊或套餐选项' },
-        { name: 'bundleLayout', type: "'tiers' | 'list'", def: "'tiers'", desc: 'bundle 可选档位网格或单选列表。' },
+        { name: 'bundleLayout', type: "'tiers' | 'list'", def: "'tiers'", desc: 'tiers 为档位网格，list 为机型与套餐整行单选。手机列表行最小高度 76px，间距 8px。' },
         { name: 'selectedCount', type: 'ReactNode', def: '—', desc: '套餐列表标题右侧的本地化计数，由调用方提供。' },
         { name: 'tierLabel / amount', type: 'ReactNode', def: '—', desc: '传给 Radio 的档位名称和价格。' },
         { name: 'disabled', type: 'boolean', def: 'false', desc: '整组禁用（Radio 级也可单独禁用）' },
@@ -633,6 +647,12 @@ const RadioDoc: React.FC = () => {
   <Radio value="12w">12 周</Radio>
 </RadioGroup>`}
     >
+      <Section className="mv3-doc-control" title="机型与套餐 · 整行单选"
+        note={`当前选择 ${kit}。${phone ? '手机套餐行 358 × 76px，净距 8px，圆角 6px。' : '桌面使用内联列表。'}点击整行或用方向键切换，选中底色 #F5FBFF。`}>
+        <div className={phone ? 'relative left-1/2 w-[min(358px,100vw-32px)] -translate-x-1/2' : 'mx-auto max-w-[528px]'}>
+          <BundleOptions value={kit} onChange={setKit} showCount />
+        </div>
+      </Section>
       <Section className="mv3-doc-control" title="套餐档位 · bundle"
         note={`已选择第 ${tier} 档。${phone ? '手机深底示例，标记 16px，档位间距 4px。' : '桌面方形标记 20px，档位间距 8px。'}`}>
         <div className="mv3-preview mv3-tier-preview">
@@ -640,12 +660,6 @@ const RadioDoc: React.FC = () => {
             {['Standard', 'Essential', 'Standard'].map((label, i) =>
               <Radio key={i} value={String(i+1)} tierLabel={label} amount="$399" ariaLabel={`${label} · ${i+1}`}>Corner Gym</Radio>)}
           </RadioGroup>
-        </div>
-      </Section>
-      <Section className="mv3-doc-control" title="套餐单选列表 · list"
-        note={`当前选择 ${kit}。方形标记 20px，整行可点，方向键切换。高对比度模式使用原生单选按钮。`}>
-        <div className={phone ? 'mx-auto max-w-[326px]' : 'mx-auto max-w-[528px]'}>
-          <BundleOptions value={kit} onChange={setKit} showCount />
         </div>
       </Section>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -868,10 +882,10 @@ const SliderDoc: React.FC = () => {
 
 const PriceDoc: React.FC = () => (
   <DocShell
-    intro="电商价格组合：整数/小数分级字号、千分位分组、划线原价与促销标签插槽；所有数字使用 Inter tabular-nums 保证表格对齐。"
+    intro="金额的整数和小数同字号，独立使用时也采用 tabular-nums。支持千分位、划线原价与促销标签插槽。"
     evolution="对齐 NutUI Price 的 price / digits / thousands / size / symbol API，新增 tone（brand/promo）与 tag 插槽以承接 Merach 促销版面。"
     api={[
-      { name: 'preset', type: "'bundle'", def: '—', desc: '套餐现价、划线价与节省标签，移动端间距 8px。' },
+      { name: 'preset', type: "'bundle' | 'pdp' | 'sticky'", def: '—', desc: '套餐 21 / 28 / 24px，商详正文 28 / 28 / 24px，吸底 22 / 22 / 20px（PC 1440 / PC 1920 / MO 390）。' },
       { name: 'price / originalPrice', type: 'number | string', def: '—', desc: '现价与划线原价' },
       { name: 'symbol', type: 'string', def: `'¥'`, desc: '货币符号' },
       { name: 'digits', type: 'number', def: '2', desc: '小数位数' },
@@ -883,6 +897,8 @@ const PriceDoc: React.FC = () => (
     ]}
     code={`import { Price, Tag } from '@/components/merach-ui';
 
+<Price preset="pdp" price={399.99} symbol="$" />
+<Price preset="sticky" price={399.99} symbol="$" />
 <Price price={2499} originalPrice={3299} size="xl" tone="promo"
   tag={<Tag intent="danger" variant="solid" size="sm">限时直降 800</Tag>} />
 
@@ -1307,6 +1323,8 @@ const PaginationDoc: React.FC = () => {
 const DialogDoc: React.FC = () => {
   const phone = useExamplePhone();
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [bundleOpen, setBundleOpen] = useState(false);
+  const [accessoryOpen, setAccessoryOpen] = useState(false);
   const [kit, setKit] = useState(kits[0]);
   const [draft, setDraft] = useState(kit);
   const [storeOpen, setStoreOpen] = useState(false);
@@ -1326,12 +1344,12 @@ const DialogDoc: React.FC = () => {
 
   return (
     <DocShell
-      intro="商城弹窗支持手机底部抽屉和居中弹窗。居中时商城面板最大宽 440px，通用确认框最大宽 520px。关闭后焦点回到触发按钮。"
+      intro="配件详情始终居中。套餐选择在桌面居中，在手机从底部弹出。按 Esc、点遮罩或关闭按钮后，焦点回到触发器。"
       evolution="商城弹窗保留右上角关闭按钮。搜索与菜单只显示内容区，套餐详情可加底部操作。"
       api={[
-        { name: 'preset', type: 'store', def: '—', desc: '商城弹窗最大宽度 440px，右上角关闭按钮 44px。' },
-        { name: 'position', type: "'center' | 'bottom'", def: "'center'", desc: 'store 的 bottom 在手机贴底，桌面保持居中。' },
-        { name: 'showActions', type: 'boolean', def: 'true', desc: '菜单和搜索可关闭底部操作区' },
+        { name: 'preset', type: "'store' | 'accessory' | 'bundle'", def: '—', desc: '商城默认宽 440px，配件详情宽 560 / 358px，套餐在手机为 390 × 332px。关闭按钮 44 × 44px。' },
+        { name: 'position', type: "'center' | 'bottom'", def: '按预设', desc: 'bundle 默认 bottom，store 默认 center。bottom 仅在手机贴底，配件始终居中。' },
+        { name: 'showActions', type: 'boolean', def: '按预设', desc: 'bundle 默认隐藏操作区，其他默认显示。菜单和搜索也可隐藏。' },
         { name: 'closeLabel', type: 'string', def: '关闭', desc: '右上角关闭按钮的无障碍名称' },
         { name: 'open / onClose', type: 'boolean · () => void', def: '—', desc: '受控开关；ESC 与遮罩点击触发 onClose' },
         { name: 'title / description', type: 'ReactNode', def: '—', desc: '分别关联 aria-labelledby 和 aria-describedby' },
@@ -1342,6 +1360,9 @@ const DialogDoc: React.FC = () => {
         { name: 'children', type: 'ReactNode', def: '—', desc: '自定义内容区' },
       ]}
       code={`import { Dialog } from '@/components/merach-ui';
+
+<Dialog preset="accessory" open={open} onClose={close} title="Accessory details" showActions={false} />
+<Dialog preset="bundle" open={open} onClose={close} title="Choose a bundle">{options}</Dialog>
 
 <Dialog preset="store" position="bottom" open={open} onClose={() => setOpen(false)}
   title="Choose a bundle" showCancel={false} confirmText="Confirm selection"
@@ -1359,11 +1380,23 @@ const DialogDoc: React.FC = () => {
 />
 <Dialog danger title="删除训练记录" description="删除后无法恢复，确认继续？" ... />`}
     >
-      <Section title={phone ? '套餐选择 · 底部抽屉' : '套餐选择 · 居中弹窗'}
+      <Section title="配件详情与套餐选择"
+        note={phone ? '配件宽 358px，套餐底部抽屉 390 × 332px，顶部圆角 16px。' : '配件宽 560px，套餐宽 440px。关闭按钮 44 × 44px。'}>
+        <div className="flex flex-wrap items-center gap-4">
+          <Button variant="outline" aria-haspopup="dialog" onClick={() => setAccessoryOpen(true)}>查看配件</Button>
+          <Button aria-haspopup="dialog" onClick={() => setBundleOpen(true)}>选择套餐</Button>
+          <span role="status" className="text-sm">已选 {kit}</span>
+        </div>
+        <Dialog preset="accessory" open={accessoryOpen} onClose={() => setAccessoryOpen(false)}
+          title="配件详情" description="Floor Mat · 保护地板，减轻器械移动时的摩擦。" showActions={false} />
+        <Dialog preset="bundle" open={bundleOpen} onClose={() => setBundleOpen(false)} title="选择套餐">
+          <BundleOptions value={kit} onChange={next => { setKit(next); setBundleOpen(false); }} />
+        </Dialog>
+      </Section>
+      <Section title="商城弹窗 · 确认后更新"
         note={phone ? '手机贴底，上角 16px，底部预留安全区。按 Esc、点遮罩或关闭键可放弃更改。' : '桌面居中，最大宽 440px。切换到手机基准可预览底部抽屉。'}>
         <div className="flex flex-wrap items-center gap-4">
-          <Button aria-haspopup="dialog" onClick={() => { setDraft(kit); setSheetOpen(true); }}>选择套餐</Button>
-          <span role="status" className="text-sm">已选 {kit}</span>
+          <Button aria-haspopup="dialog" onClick={() => { setDraft(kit); setSheetOpen(true); }}>确认套餐</Button>
         </div>
         <Dialog preset="store" position="bottom" open={sheetOpen} onClose={() => setSheetOpen(false)}
           title="选择套餐" description="确认后更新当前套餐。" showCancel={false} confirmText="确认选择"

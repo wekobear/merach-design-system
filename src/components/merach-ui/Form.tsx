@@ -215,7 +215,7 @@ export const Form: React.FC<MerachFormProps> = ({
 
   return (
     <FormContext.Provider value={context}>
-      <form noValidate onSubmit={handleSubmit} className={cn('m-0 min-w-0', className)} style={style}>
+      <form noValidate onSubmit={handleSubmit} className={cn('m-0 min-w-0 [--field-radius:var(--merach-radius-form)]', className)} style={style}>
         <fieldset disabled={disabled} className="m-0 flex min-w-0 flex-col gap-5 border-0 p-0">
           {children}
         </fieldset>

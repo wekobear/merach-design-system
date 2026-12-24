@@ -165,8 +165,7 @@
         "changes": {
           "width": "120px",
           "lineHeight": "18px",
-          "padding": "0px 12px",
-          "backgroundColor": "rgba(0, 0, 0, 0)"
+          "padding": "0px 12px"
         }
       },
       {
@@ -186,7 +185,7 @@
           "boxShadow": "none"
         },
         "changes": {
-          "width": "120px"
+          "width": "48px"
         }
       },
       {
@@ -1203,7 +1202,7 @@
           "height": "44px",
           "lineHeight": "20px",
           "padding": "0px 20px",
-          "backgroundColor": "rgba(0, 0, 0, 0)"
+          "backgroundColor": "rgb(255, 255, 255)"
         }
       },
       {

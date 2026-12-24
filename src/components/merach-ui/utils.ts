@@ -29,10 +29,12 @@ export const MERACH = {
   starRiver: '#14C3FF',
   /** Brand link text on light surfaces (--merach-primary-text). AA, 5.00:1 on white. */
   starRiverText: '#0077A8',
+  linkHover: '#006B99',
   /** 燃脂暖橙 Warm / promo / fat-burn */
   warm: '#FF7049',
   /** 深一号暖橙 — AA text shade of warm */
   warmText: '#B93812',
+  savingsBackground: '#FFF4F0',
   /** 错误红 Error / destructive (WCAG AA 4.98:1 with white text) */
   error: '#D32F2F',
   /** 功率绿 Power / success */
@@ -70,6 +72,7 @@ export const MERACH = {
     button: 6,
     control: 4,
     action: 6,
+    form: 8,
     subscribe: 8,
     card: 6,
     modal: 16,

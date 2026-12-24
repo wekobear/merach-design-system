@@ -10,7 +10,7 @@ const manifest = JSON.parse(readFileSync('src/components/merach-ui/manifest.json
 const entries = manifest.components.filter(item => ['atoms', 'molecules'].includes(item.layer));
 const checks = entries.flatMap(({ name, example, homepageExample }) =>
   [example, homepageExample].filter(Boolean).map((sample, i) => ({ name: name + (i ? 'V3' : ''), ...sample })));
-const imports = [...new Set(checks.flatMap(sample => sample.imports))];
+const imports = [...new Set(['Form', ...checks.flatMap(sample => sample.imports)])];
 const source = `
   import { createRoot } from 'react-dom/client';
   import { useState } from 'react';
@@ -35,6 +35,19 @@ const source = `
         <Link preset="app" href="#download">Explore Our App</Link>
         <Button preset="subscribe">Submit</Button>
         <Button preset="dialog">Add to Cart</Button>
+      </div>
+      <div id="foundation">
+        <Input label="Standalone" />
+        <Form><Input label="Form field" /></Form>
+        <Price price={123.45} />
+      </div>
+      <div id="purchases">
+        <Button preset="pdp">Buy now</Button><Button preset="sticky" variant="outline">Add to cart</Button>
+        <Link preset="hero" href="#direct">Learn More</Link>
+        <Price price={149.99} preset="pdp" />
+        <Price price={149.99} preset="sticky" />
+        <Price price={149.99} preset="bundle" />
+        <span role="timer">00:10:00</span>
       </div>
       <div id="stretch" style={{ display: 'flex' }}>
         <Button>Buy</Button><Button preset="bundle">Add</Button><Button preset="bundle" variant="white">Details</Button>
@@ -180,13 +193,33 @@ try {
     assert.deepEqual((await shape('.mv3-input-subscribe')).slice(1),[phone ? 53 : 60,'8px']);
     assert.deepEqual((await shape('.mv3-bundle-tier')).slice(-1),['4px']);
     assert.deepEqual(await shape('.mv3-tag-savings'),phone ? [71,22,'6px'] : [97,27,'6px']);
+    assert.deepEqual(await page.locator('#foundation input').evaluateAll(nodes=>nodes.map(el=>
+      getComputedStyle(el.parentElement).borderRadius)), ['4px','8px']);
+    const number = page.locator('#foundation .tabular-nums > .tabular-nums');
+    assert.deepEqual(await number.locator('span').evaluateAll(els=>els.slice(-2).map(el=>
+      [el.textContent,getComputedStyle(el).fontSize])), [['123','19px'],['.45','19px']]);
+    assert.deepEqual(await page.locator('#purchases > :is(button,a)').evaluateAll(els=>els.map(e=>e.offsetHeight)),
+      phone ? [48,48,38] : [56,48,46]);
+    for (const target of ['#purchases strong', '#purchases [role=timer]', '.mv3-quantity output', '.mv3-badge-bag']) {
+      const numeric = await page.locator(target).evaluateAll(els => els.map(e => getComputedStyle(e).fontVariantNumeric));
+      assert.ok(numeric.length > 0 && numeric.every(value => value === 'tabular-nums'),target);
+    }
     assert.equal(await page.locator('.mv3-arrow:visible').count(),phone ? 0 : 2);
     if (!phone) assert.deepEqual(await shape('.mv3-arrow'),[40,40,'0px']);
     assert.deepEqual(errors, []);
     console.log(width + 'px: ' + entries.length + ' public atoms/molecules, ' + checks.length + ' examples, independent sizes and paired buttons passed');
     if (phone) {
-      for (const width of [375, 767, 768, 1024]) {
+      for (const width of [375, 767, 768, 1024, 1440, 1679, 1680, 1920]) {
         await page.setViewportSize({width,height:844});
+        const sizes = await page.evaluate(() => {
+          const root = getComputedStyle(document.documentElement);
+          return {
+            spacing: ['none','small','medium','large','default'].map(key=>parseInt(root.getPropertyValue('--merach-space-'+key))),
+            fonts: [...document.querySelectorAll('#purchases strong')].map(el=>parseInt(getComputedStyle(el).fontSize)),
+          };
+        });
+        assert.deepEqual(sizes.spacing, width < 768 ? [0,24,32,64,32] : [0,48,64,width < 1680 ? 72 : 96,64], 'spacing ' + width);
+        assert.deepEqual(sizes.fonts, width < 768 ? [24,20,24] : [28,22,width < 1680 ? 21 : 28], 'prices ' + width);
         assert.deepEqual((await shape('#direct button')).slice(1),[width < 768 ? 38 : 44,'6px']);
         assert.deepEqual(await shape('#direct .mv3-cta-hero'),width < 768 ? [120,38,'6px'] : [140,44,'6px']);
         assert.equal((await shape('.mv3-dialog-sheet .mv3-dialog'))[0], width < 768 ? width : 440);

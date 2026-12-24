@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useExamplePhone } from './docs/ExampleViewport';
+import { useExamplePhone, useExampleViewport } from './docs/ExampleViewport';
 import { Check, ChevronRight, Copy, Layers, Maximize2, Monitor, Smartphone, Sparkles, Tablet } from 'lucide-react';
 import { Button, CarouselControls, SubscribeForm, Tabs, Tag } from '@/components/merach-ui';
 
@@ -36,11 +36,11 @@ const CopyChip: React.FC<{ value: string; label?: string }> = ({ value, label })
  * -------------------------------------------------------------------------- */
 const RADIUS_TIERS = [
   { token: '--merach-button-radius-cta', value: '6px', name: '首屏、套餐与品牌',
-    usage: '通用 md 按钮、首屏双按钮、套餐、品牌及弹窗按钮。权益卡、优惠卡和节省标签同为 6px。', frequency: '主要操作', previewClass: 'rounded-[var(--merach-button-radius-cta)]' },
+    usage: '按钮与卡片默认 6px，含首屏、商详、吸底和套餐单选行。权益卡、优惠卡和节省标签同为 6px。', frequency: '主要操作', previewClass: 'rounded-[var(--merach-button-radius-cta)]' },
   { token: '--merach-radius-control', value: '4px', name: '切换与次级控件',
     usage: '场景和 App 按钮、分段切换、套餐档位、分类卡、商品条及图片折扣标签。场景卡手机为 4px，桌面为 6px。', frequency: '紧凑控件', previewClass: 'rounded-[var(--merach-radius-control)]' },
-  { token: '--merach-button-radius-subscribe', value: '8px', name: '邮箱订阅',
-    usage: '订阅输入框和提交按钮均为 8px。手机评价卡同为 8px，桌面评价卡为 6px。', frequency: '表单与评价', previewClass: 'rounded-[var(--merach-button-radius-subscribe)]' },
+  { token: '--merach-radius-form', value: '8px', name: '表单与订阅',
+    usage: 'Form 内的输入框、订阅输入框和订阅提交按钮均为 8px。手机评价卡同为 8px，桌面评价卡为 6px。', frequency: '表单与评价', previewClass: 'rounded-[var(--merach-button-radius-subscribe)]' },
   { token: '--merach-radius-modal', value: '16px', name: '弹窗与抽屉',
     usage: '弹窗面板、移动端底部抽屉的外露顶角和手机套餐面板底角。', frequency: '浮层与面板', previewClass: 'rounded-[var(--merach-radius-modal)]' },
   { token: '--merach-radius-pill', value: '200px / 50%', name: '胶囊与正圆',
@@ -145,36 +145,70 @@ const BREAKPOINTS = [
   { tier: '手机', range: '≤ 767px', cols: '单列与横滑', pad: '16px', note: '390px 下分类分三页' },
 ] as const;
 
-const RHYTHM_TOKENS = [
-  { token: '--merach-v3-gutter', phone: 16, desktop: 240, desc: '常规内容单侧页边距' },
-  { token: '--merach-v3-section', phone: 100, desktop: 160, desc: '章节间距' },
-  { token: '--merach-v3-block', phone: 32, desktop: 96, desc: '模块留白' },
-  { token: '--merach-v3-gap', phone: 12, desktop: 20, desc: '常规卡间距' },
-  { token: '--merach-v3-step', phone: 4, desktop: 4, desc: '间距步长' },
-  { token: '--merach-v3-hit', phone: 44, desktop: 44, desc: '最小点击范围' },
+const SPACING = [
+  { name: 'None', phone: 0, compact: 0, desktop: 0, desc: '公告、导航、首屏' },
+  { name: 'Small', phone: 24, compact: 48, desktop: 48, desc: '热点到套餐' },
+  { name: 'Medium', phone: 32, compact: 64, desktop: 64, desc: '默认 · 分类、规格、评价' },
+  { name: 'Large', phone: 64, compact: 72, desktop: 96, desc: '场景、商详概览' },
 ] as const;
 
+const RHYTHM_TOKENS = [
+  ...SPACING.map(item => ({ ...item, token: '--merach-space-' + item.name.toLowerCase() })),
+  { token: '--merach-v3-gutter', phone: 16, compact: 180, desktop: 240, desc: '常规内容单侧页边距' },
+  { token: '--merach-v3-gap', phone: 12, compact: 16, desktop: 20, desc: '常规卡间距' },
+  { token: '--merach-v3-step', phone: 4, compact: 4, desktop: 4, desc: '微调步长' },
+  { token: '--merach-grid', phone: 8, compact: 8, desktop: 8, desc: '排布网格' },
+  { token: '--merach-v3-hit', phone: 44, compact: 44, desktop: 44, desc: '常规最小点击范围' },
+];
+
+const basisFor = (w: number) => w <= 767 ? 390 : w < 1680 ? 1440 : 1920;
+
 export const LayoutSpecView: React.FC = () => {
-  const phone = useExamplePhone();
-  const [viewport, setViewport] = useState(phone ? 390 : 1920);
-  React.useEffect(() => setViewport(phone ? 390 : 1920), [phone]);
+  const { width, select } = useExampleViewport();
+  const [simulation, setSimulation] = useState<number>(width);
+  const viewport = basisFor(simulation) === width ? simulation : width;
+  React.useLayoutEffect(() => setSimulation(viewport), [viewport]);
+  const setViewport = (value: number) => {
+    setSimulation(value);
+    select(basisFor(value));
+  };
+  const column = width === 390 ? 'phone' : width === 1440 ? 'compact' : 'desktop';
   const computedPad = viewport <= 767 ? 16 : Math.max(24,
     Math.round(Math.min(viewport / 8, viewport * .3 - 252) / 4) * 4,
     Math.ceil((viewport / 2 - 720) / 4) * 4);
-  const computedSectionPt = viewport <= 767 ? 100 : viewport < 1280 ? 96 : viewport < 1680 ? 120 : 160;
   const computedGap = viewport < 1280 ? 12 : viewport < 1680 ? 16 : 20;
   const cols = viewport < 768 ? 1 : 5;
   const tierName = BREAKPOINTS[viewport < 768 ? 4 : viewport < 1280 ? 3 : viewport < 1680 ? 2 : viewport < 1920 ? 1 : 0].tier;
 
   return (
     <div className="space-y-6">
+      <section className="hero-surface space-y-4 rounded-[6px] border border-[var(--separator)] p-5">
+        <h2 className="text-[17px] font-semibold">模块净距 · {width === 390 ? 'MO' : 'PC'} {width}</h2>
+        <p className="text-sm leading-6">相邻模块只留一次间距，默认 Medium。≤767 用 MO 390，768–1679 用 PC 1440，≥1680 用 PC 1920。</p>
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+          {SPACING.map(item => (
+            <div key={item.name}>
+              <div className="mb-2 flex flex-wrap justify-between gap-1 text-sm font-semibold tabular-nums">
+                <span>{item.name}</span><span>{item[column]}px</span>
+              </div>
+              <div data-space={item.name} className="grid rounded-[4px] bg-[var(--default)]"
+                style={{ rowGap: 'var(--merach-space-' + item.name.toLowerCase() + ')' }}>
+                <div className="h-4 rounded-[4px] bg-[#0077A8]" />
+                <div className="h-4 rounded-[4px] bg-[#0077A8]" />
+              </div>
+              <p className="mt-2 text-xs text-[var(--muted)]">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+        <p className="text-xs leading-5 text-[var(--muted)]">按 8px 排布、4px 微调，尺寸取整。常规热区至少 44 × 44px。分页点热区高 44px，平分间隙，首尾向外扩。</p>
+      </section>
       {/* Interactive Fluid Viewport Simulator */}
       <section className="hero-surface rounded-[6px] border border-[var(--merach-gray-3)]/70 p-5 space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#14C3FF]/12 px-2 py-0.5 text-[11.5px] font-medium text-[#0077A8] dark:text-[#14C3FF]">
               <Maximize2 className="h-3 w-3" />
-              <span>首页方案 3 · 4px 间距网格</span>
+              <span>网格 · 8px 排布 / 4px 微调</span>
             </div>
             <h2 className="mt-2 text-[17px] font-semibold tracking-[-0.02em] text-[var(--foreground)]">
               页面留白与内容宽度
@@ -230,7 +264,7 @@ export const LayoutSpecView: React.FC = () => {
           {[
             { label: '内容宽度', value: `${viewport - 2 * computedPad}px` },
             { label: '左右安全边距', value: `${computedPad}px` },
-            { label: '区块顶距', value: `${computedSectionPt}px` },
+            { label: '默认模块净距', value: `${SPACING[2][column]}px` },
             { label: '列间距 Gap', value: `${computedGap}px` },
           ].map((m) => (
             <div key={m.label} className="rounded-[6px] bg-[var(--background)] p-3.5">
@@ -272,7 +306,7 @@ export const LayoutSpecView: React.FC = () => {
       {/* 5 Breakpoints Table */}
       <section className="hero-surface overflow-hidden rounded-[6px] border border-[var(--merach-gray-3)]/70">
         <div className="border-b border-[var(--separator)] px-5 py-4">
-          <h3 className="text-[14.5px] font-semibold text-[var(--foreground)]">五档响应式断点规范</h3>
+          <h3 className="text-[14.5px] font-semibold text-[var(--foreground)]">三端基准下的列宽与页边距细分</h3>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[600px] text-left text-[12.5px]">
@@ -305,15 +339,16 @@ export const LayoutSpecView: React.FC = () => {
       {/* Fluid Rhythm Tokens */}
       <section className="hero-surface overflow-hidden rounded-[6px] border border-[var(--merach-gray-3)]/70">
         <div className="border-b border-[var(--separator)] px-5 py-4">
-          <h3 className="text-[14.5px] font-semibold text-[var(--foreground)]">流式间距与节奏 CSS Tokens</h3>
+          <h3 className="text-[14.5px] font-semibold text-[var(--foreground)]">三端间距与布局 CSS Tokens</h3>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[560px] text-left text-[12.5px]">
             <thead>
               <tr className="border-b border-[var(--separator)] text-[var(--muted)]">
                 <th className="px-5 py-2.5 font-medium">Token</th>
-                <th className="px-5 py-2.5 font-medium">390px</th>
-                <th className="px-5 py-2.5 font-medium">1920px</th>
+                <th className="px-5 py-2.5 font-medium">MO 390</th>
+                <th className="px-5 py-2.5 font-medium">PC 1440</th>
+                <th className="px-5 py-2.5 font-medium">PC 1920</th>
                 <th className="px-5 py-2.5 font-medium">用途</th>
               </tr>
             </thead>
@@ -324,6 +359,7 @@ export const LayoutSpecView: React.FC = () => {
                     <CopyChip value={`var(${t.token})`} label={t.token} />
                   </td>
                   <td className="px-5 py-2.5 font-mono text-[11.5px] text-[#0077A8] dark:text-[#14C3FF]">{t.phone}px</td>
+                  <td className="px-5 py-2.5 font-mono text-[12px] tabular-nums text-[var(--foreground)]">{t.compact}px</td>
                   <td className="px-5 py-2.5 font-mono text-[12px] tabular-nums text-[var(--foreground)]">{t.desktop}px</td>
                   <td className="px-5 py-2.5 text-[var(--muted)]">{t.desc}</td>
                 </tr>
@@ -351,7 +387,12 @@ function HomepageEffects() {
   const [page, setPage] = useState(0);
   return (
     <section className="hero-surface space-y-4 rounded-[6px] border border-[var(--separator)] p-5">
-      <h2 className="font-semibold">首页交互反馈</h2>
+      <h2 className="font-semibold">首页与商详交互反馈</h2>
+      <div className="flex flex-wrap gap-4">
+        <Button preset="pdp">Buy now</Button>
+        <Button preset="pdp" variant="outline">Add to cart</Button>
+      </div>
+      <p className="text-sm">主购悬停为 #14C3FF 蓝底黑字，加购悬停为黑底白字黑边。按下时保持原尺寸。</p>
       <div className="grid gap-3 rounded-[6px] bg-[var(--merach-v3-ice)] p-4">
         <Tabs variant="segmented" ariaLabel="分段悬停示例" items={[
           { key: 'equipment', label: 'By Equipment' }, { key: 'goal', label: 'By Goal' },

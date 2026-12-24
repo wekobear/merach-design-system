@@ -1,5 +1,5 @@
 export const homepageCatalog = {
-  CarouselControls: { section: 'moments', label: '轮播控制', desc: '8px 分页点，选中后拉长至 32px。支持循环或边界禁用。方形反馈仅用于翻页箭头。' },
+  CarouselControls: { section: 'moments', label: '轮播控制', desc: '常规黑点选中变蓝，首屏保持白色。支持循环或边界禁用。' },
   CardRail: { section: 'moments', label: '多卡轨道', desc: '分类、场景、权益、评价、优惠与指南共用响应式轨道，切换数据组时重置到首项。' },
   MediaBanner: { section: 'hero', label: '首屏与品牌横幅', desc: '一组主标题和操作对应当前图片。两端都以黑底白字的 Shop Now 为主操作。' },
   AwardStrip: { section: 'awards', label: '奖项滚动带', desc: '每组默认 28 秒，悬停、聚焦或按住时暂停，减弱动态效果时静止。' },
@@ -17,7 +17,7 @@ export const homepageCatalog = {
   RadioGroup: { section: 'bundle', label: '套餐单选组', desc: 'variant="bundle" 支持档位网格和单选列表。用 value 和 onChange 管理选择，方向键可切换。' },
   Radio: { section: 'bundle', label: '套餐选项', desc: '在套餐单选组内用 tierLabel、children 和 amount 传入档位、说明与金额。' },
   Tabs: { section: 'categories', label: '分段切换', desc: '无面板时使用按压按钮组。有面板时使用 tablist。选中项与未选项悬停均仅变指针。' },
-  Price: { section: 'bundle', label: '套餐金额', desc: 'preset="bundle" 使用等宽数字和高对比度划线价，节省标签通过 tag 传入。' },
+  Price: { section: 'bundle', label: '套餐金额', desc: 'pdp、sticky 和 bundle 使用等宽数字和高对比度划线价，节省标签通过 tag 传入。' },
   Tag: { section: 'bundle', label: '促销标签', desc: '用 savings 显示节省金额，用 discount 标记折扣。标签内容由调用方提供。' },
   ProductCard: { section: 'reviews', label: '商品条', desc: 'variant="compact" 使用 MerachProductStripProps，标题和 onDetail 必填，省略价格和购物车。默认商品卡保持原有接口。' },
 } as const;

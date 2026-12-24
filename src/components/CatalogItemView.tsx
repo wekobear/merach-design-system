@@ -20,7 +20,7 @@ import { DOCS_PICKERS } from './docs/MerachDocsPickers';
 import { DOCS_FEEDBACK_NAV } from './docs/MerachDocsFeedbackNav';
 import { DOCS_ORGANISMS_A } from './docs/MerachDocsOrganismsA';
 import { DOCS_ORGANISMS_B } from './docs/MerachDocsOrganismsB';
-import type { AccentKey, Platform } from '../data/navigation';
+import type { AccentKey } from '../data/navigation';
 import { ViewportToolbar } from './docs/ExampleViewport';
 import { IconSpecView, MaterialSpecView } from './docs/V3VisualAssets';
 
@@ -245,7 +245,6 @@ export const CatalogOverview: React.FC<CatalogOverviewProps> = ({ onSelectItem }
 };
 
 interface CatalogItemDetailProps {
-  onPlatformChange: (platform: Platform) => void;
   item: SidebarItem;
   onNavigate: (id: string) => void;
   accent: AccentKey;
@@ -257,7 +256,6 @@ interface CatalogItemDetailProps {
 export const CatalogItemDetail: React.FC<CatalogItemDetailProps> = ({
   item,
   onNavigate,
-  onPlatformChange,
   accent,
   onSelectAccent,
   dark,
@@ -347,13 +345,13 @@ export const CatalogItemDetail: React.FC<CatalogItemDetailProps> = ({
           {item.description ||
             `Merach Design System ${LAYER_LABELS[item.layer]}${item.subGroup ? ` · ${item.subGroup}` : ''} 规范组件，对应 Figma 节点 ${item.figmaNodeId || '-'}。`}
         </p>
-        {hasPreview && <ViewportToolbar onChange={onPlatformChange} />}
+        {hasPreview && <ViewportToolbar />}
       </div>
 
       {/* Interactive Live Section when available */}
       {item.layer === 'pages' && item.interactiveDemo === 'homepage-v3' ? (
         <React.Suspense fallback={<p>正在载入首页…</p>}>
-          <HomepageDocs onPlatformChange={onPlatformChange} />
+          <HomepageDocs />
         </React.Suspense>
       ) : item.interactiveDemo === 'logo' ? (
         <LogoSpecView />

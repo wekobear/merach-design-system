@@ -134,10 +134,10 @@ export function CarouselControlsPreview({ phone }: PreviewProps) {
             />
           </div>
           <p>
-            分页点直径 8px，选中后为 32 × 8px。相邻按钮间距 8px，间隙两侧各响应 4px。
+            黑点 6 × 6px，选中为 #14C3FF 蓝条 18 × 6px，净距 6px。热区高 44px，间隙各分 3px，首尾向外扩。
             {phone
-              ? '手机每个按钮至少 44 × 44px，多页时圆点随热区拉开。'
-              : '箭头图标 24 px，方形反馈区 40 × 40 px，点击区 44 × 44 px。悬停显示浅灰底，按下显示品牌蓝。'}
+              ? '手机仅显示分页点，点组宽度保持不变。'
+              : '箭头图标 24 px，方形反馈区 40 × 40 px，点击区 44 × 44 px。循环模式两侧等亮，禁用时变淡。'}
           </p>
           {!phone && (
             <Switch
@@ -163,7 +163,7 @@ export function CarouselControlsPreview({ phone }: PreviewProps) {
               ariaLabel="首屏分页"
             />
           </div>
-          <p>深色背景用半透明白点，选中后白色填充长约 29px。两点间距 8px。可用方向键、Home 或 End 切换。</p>
+          <p>白点 8 × 8px，选中为白条 32 × 8px。净距 8px，热区各分 4px。可用方向键、Home 或 End 切换。</p>
         </div>
       </div>
     </Section>

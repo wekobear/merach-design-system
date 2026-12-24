@@ -18,7 +18,11 @@
       "mobileDefaultButton": 6,
       "subscribe": 8,
       "defaultButton": 6,
-      "compactControl": 4
+      "compactControl": 4,
+      "control": 4,
+      "button": 6,
+      "card": 6,
+      "form": 8
     },
     "shadows": {
       "cardDefault": "none",
@@ -34,7 +38,9 @@
       "lightSecondaryText": "#5F646A",
       "promoText": "#B93812",
       "successText": "#066A50",
-      "dangerFill": "#D32F2F"
+      "dangerFill": "#D32F2F",
+      "lightLinkHover": "#006B99",
+      "promoBackground": "#FFF4F0"
     },
     "textContrast": {
       "normalAA": 4.5,
@@ -71,6 +77,12 @@
           "background": "#FFF4F0",
           "ratio": 5.35,
           "level": "AA"
+        },
+        {
+          "foreground": "#006B99",
+          "background": "#FFFFFF",
+          "ratio": 5.89,
+          "level": "AA"
         }
       ]
     },
@@ -81,11 +93,15 @@
       "viewportPx": {
         "phone": 390,
         "desktop": 1920,
-        "phoneMax": 767
+        "phoneMax": 767,
+        "compact": 1440,
+        "compactMin": 768,
+        "desktopMin": 1680
       },
       "contentPx": {
         "phone": 358,
-        "desktop": 1440
+        "desktop": 1440,
+        "compact": 1080
       },
       "spacingStepPx": 4,
       "radiusStepPx": 2,
@@ -191,7 +207,23 @@
         "--merach-v3-promo-bg",
         "--merach-v3-promo-text",
         "--merach-v3-original-price",
-        "--merach-v3-original-price-phone"
+        "--merach-v3-original-price-phone",
+        "--merach-grid",
+        "--merach-space-none",
+        "--merach-space-small",
+        "--merach-space-medium",
+        "--merach-space-large",
+        "--merach-space-default",
+        "--merach-radius-form",
+        "--merach-button-height-pdp",
+        "--merach-button-height-sticky",
+        "--merach-button-hover-primary",
+        "--merach-button-hover-outline",
+        "--merach-price-pdp",
+        "--merach-price-sticky",
+        "--merach-link-hover",
+        "--merach-link-height-hero",
+        "--merach-link-gap-hero"
       ],
       "interaction": "A default md Button responds to the viewport without a preset. Use preset for the specific CTA role. Keep a 44px touch area around the 38px mobile button. Segmented controls only change the cursor on hover. Use square feedback for paging arrows. Keep cards flat at rest and respect reduced motion.",
       "buttonMetricsPx": {
@@ -306,19 +338,45 @@
             "height": 46,
             "radius": 6
           }
+        },
+        "pdp": {
+          "phone": {
+            "height": 48,
+            "radius": 6
+          },
+          "desktop": {
+            "height": 56,
+            "radius": 6
+          }
+        },
+        "sticky": {
+          "phone": {
+            "height": 48,
+            "radius": 6
+          },
+          "desktop": {
+            "height": 48,
+            "radius": 6
+          }
         }
       },
       "rhythmPx": {
         "phone": {
           "gutter": 16,
-          "section": 100,
+          "section": 64,
           "block": 32,
           "gap": 12
         },
+        "compact": {
+          "gutter": 180,
+          "section": 72,
+          "block": 64,
+          "gap": 16
+        },
         "desktop": {
           "gutter": 240,
-          "section": 160,
-          "block": 96,
+          "section": 96,
+          "block": 64,
           "gap": 20
         }
       },
@@ -345,21 +403,79 @@
         }
       },
       "controlsReport": "docs/homepage-v3/primitives.json",
-      "batch1Reference": "2026-12-23 local home/homepage/v3.html with v3.css and v3.js (Button, CarouselControls, RadioGroup, Price, Dialog)",
+      "batch1Reference": "Home 7799bb0 and PDP 77d1689 per approved batch 1 plan. Bundle list 6431:1575. Use home purchase hover colors.",
       "carouselMetricsPx": {
-        "dot": 8,
-        "gap": 8,
-        "activeWidth": 32,
-        "heroFill": 28.625,
+        "dot": 6,
+        "gap": 6,
+        "activeWidth": 18,
+        "heroDot": 8,
+        "heroGap": 8,
+        "heroFill": 32,
         "touchTarget": 44
       },
       "buttonColors": {
         "primary": "#000000",
         "primaryText": "#FFFFFF",
-        "primaryHover": "#333333",
-        "whiteHover": "#E3E9ED"
+        "primaryHover": "#14C3FF",
+        "whiteHover": "#E3E9ED",
+        "primaryHoverText": "#000000",
+        "outline": "#FFFFFF",
+        "outlineText": "#000000",
+        "outlineBorder": "#000000",
+        "outlineHover": "#000000",
+        "outlineHoverText": "#FFFFFF"
+      },
+      "gridPx": 8,
+      "moduleSpacingPx": {
+        "default": "medium",
+        "phone": {
+          "none": 0,
+          "small": 24,
+          "medium": 32,
+          "large": 64
+        },
+        "compact": {
+          "none": 0,
+          "small": 48,
+          "medium": 64,
+          "large": 72
+        },
+        "desktop": {
+          "none": 0,
+          "small": 48,
+          "medium": 64,
+          "large": 96
+        }
+      },
+      "priceSizePx": {
+        "phone": {
+          "bundle": 24,
+          "pdp": 24,
+          "sticky": 20
+        },
+        "compact": {
+          "bundle": 21,
+          "pdp": 28,
+          "sticky": 22
+        },
+        "desktop": {
+          "bundle": 28,
+          "pdp": 28,
+          "sticky": 22
+        }
+      },
+      "heroLinkPx": {
+        "phone": {
+          "height": 38,
+          "gap": 8
+        },
+        "desktop": {
+          "height": 46,
+          "gap": 16
+        }
       }
-    }
+    },
+    "numerals": "Use tabular-nums on amounts, quantities and timers. Keep fractional digits at the full size of the amount."
   },
   "types": {
     "MerachSize": {
@@ -1628,7 +1744,9 @@
         "app",
         "subscribe",
         "dialog",
-        "nav"
+        "nav",
+        "pdp",
+        "sticky"
       ]
     },
     "MerachSegmentSize": {
@@ -2046,7 +2164,9 @@
     },
     "MerachPricePreset": {
       "values": [
-        "bundle"
+        "bundle",
+        "pdp",
+        "sticky"
       ]
     },
     "MerachDialogPosition": {
@@ -2338,20 +2458,21 @@
           "type": "MerachButtonPreset",
           "required": false,
           "default": null,
-          "description": "Homepage V3 CTA dimensions and corner radius. When set, overrides size and shape. Use variant for tone. For nav pass aria-label and an icon, 44px square with a 21px phone or 24px desktop glyph."
+          "description": "Presets override size and shape. Desktop / phone minimum height for pdp is 56 / 48px, sticky is 48px on both. Nav requires aria-label and an icon."
         }
       },
       "constraints": [
         "Default md up to 767px: 38px high, 6px radius. Desktop: 44px high, 6px radius. Presets override size and shape. See constraints.homepageV3.buttonMetricsPx. The secondary white bundle button is 40px high on phones.",
         "Brand fill #14C3FF with black text; danger fill #D32F2F with white text",
         "Use white and outline-white on dark hero media",
-        "V3 hero: Shop Now (primary) first on both platforms, then Learn More (outline or outline-white on dark media). Bundle: white for the secondary action, primary for add. Hover changes background, not opacity."
+        "V3 hero: Shop Now (primary) first on both platforms, then Learn More (outline or outline-white on dark media). Bundle: white for the secondary action, primary for add. Hover changes background, not opacity.",
+        "Primary Buy now hovers to #14C3FF with black text. Outline Add to cart changes from white with black text and border to black with white text and black border. Pressing must not scale buttons."
       ],
       "example": {
         "imports": [
           "Button"
         ],
-        "tsx": "<Button variant=\"primary\">查看详情</Button>"
+        "tsx": "<><Button preset=\"pdp\" variant=\"outline\">Add to cart</Button><Button preset=\"sticky\">Buy now</Button></>"
       },
       "homepageExample": {
         "imports": [
@@ -2406,20 +2527,21 @@
           "description": "Inline styles for the same element."
         },
         "preset": {
-          "type": "'app'",
+          "type": "'app' | 'hero'",
           "required": false,
           "default": null,
-          "description": "App download anchor with trailing chevron. Overrides text variant. 228 × 48px on phones and 258 × 56px on desktop, radius 4px."
+          "description": "App download anchor with trailing chevron. Overrides text variant. 228 × 48px on phones and 258 × 56px on desktop, radius 4px. Hero width fits text with an inset stroke. Use mv3-hero-links for 16 / 8px desktop / phone spacing and 46 / 38px high links."
         }
       },
       "constraints": [
-        "Brand foreground #0077A8 on light surfaces and #14C3FF in dark mode"
+        "Brand foreground #0077A8 on light surfaces and #14C3FF in dark mode",
+        "Default and brand links on light surfaces use #0077A8, then #006B99 and underline on hover with full opacity."
       ],
       "example": {
         "imports": [
           "Link"
         ],
-        "tsx": "<Link href=\"/support\" variant=\"brand\">查看支持</Link>"
+        "tsx": "<><Link preset=\"hero\" href=\"#shop\">Shop Now</Link><Link href=\"/support\" variant=\"brand\">查看支持</Link></>"
       },
       "homepageExample": {
         "imports": [
@@ -2464,7 +2586,7 @@
           "type": "MerachInputShape",
           "required": false,
           "default": "default",
-          "description": "4px default field or 200px warm-surface pill."
+          "description": "4px standalone field, 8px in Form or 200px warm-surface pill."
         },
         "clearable": {
           "type": "boolean",
@@ -2546,7 +2668,7 @@
         }
       },
       "constraints": [
-        "4px default, 200px pill, 8px subscribe preset.",
+        "4px compact control, 8px in Form, 200px pill, 8px subscribe preset.",
         "Supports native input attributes except size, prefix and onChange, which use the Merach API",
         "For type=\"file\", read files through a native form or event; onChange returns a string"
       ],
@@ -3414,7 +3536,7 @@
           "type": "MerachBundleLayout",
           "required": false,
           "default": "tiers",
-          "description": "For bundle, use tiers for the existing grid or list for 44px minimum rows with square checks."
+          "description": "Use tiers for the grid, list for full-row model and bundle selection. Inline on desktop. At 390px use 358 × 76px rows with 8px gaps, 6px corners and #F5FBFF when selected."
         },
         "selectedCount": {
           "type": "ReactNode",
@@ -3425,7 +3547,8 @@
       },
       "constraints": [
         "Use matching option values, with stable references for object values",
-        "Bundle check: 20px square, 16px for mobile tiers. Native radio in forced colors. Arrow keys select one option."
+        "Bundle check: 20px square, 16px for mobile tiers. Native radio in forced colors. Arrow keys select one option.",
+        "Keep border widths and label positions stable when selection changes."
       ],
       "example": {
         "imports": [
@@ -4734,7 +4857,7 @@
           "type": "MerachPricePreset",
           "required": false,
           "default": null,
-          "description": "V3 full-size current and struck-through amounts with the optional tag. Overrides size only."
+          "description": "Desktop 1440 / 1920 and phone 390 in px: bundle 21 / 28 / 24, pdp 28 / 28 / 24, sticky 22 / 22 / 20. Full-size fractional digits and tabular numerals."
         },
         "aria-live": {
           "type": "'off' | 'polite' | 'assertive'",
@@ -4751,7 +4874,7 @@
         "imports": [
           "Price"
         ],
-        "tsx": "<Price price={399} originalPrice={499} symbol=\"$\" tone=\"promo\" />"
+        "tsx": "<><Price preset=\"pdp\" price={399.99} symbol=\"$\" /><Price preset=\"sticky\" price={399.99} symbol=\"$\" /></>"
       },
       "homepageExample": {
         "imports": [
@@ -5163,10 +5286,10 @@
           "description": "Inline styles for the dialog panel."
         },
         "preset": {
-          "type": "'store'",
+          "type": "'store' | 'accessory' | 'bundle'",
           "required": false,
           "default": null,
-          "description": "Storefront panel, maximum width 440px. 16px corners with a 44px corner close button."
+          "description": "Storefront panel, maximum width 440px. 16px corners with a 44px corner close button. Accessory stays centered at 560 / 358px. Bundle defaults to the 390 × 332px sheet on phones, centered on desktop."
         },
         "closeLabel": {
           "type": "string",
@@ -5177,14 +5300,16 @@
         "showActions": {
           "type": "boolean",
           "required": false,
-          "default": true,
-          "description": "Show footer actions. Disable for search, menu and information-only panels."
+          "default": null,
+          "description": "Show footer actions. Disable for search, menu and information-only panels.",
+          "defaultExpression": "preset !== 'bundle'"
         },
         "position": {
           "type": "MerachDialogPosition",
           "required": false,
-          "default": "center",
-          "description": "With preset=\"store\", bottom docks the sheet at the lower edge on phones. Desktop remains centered."
+          "default": null,
+          "description": "Store and bundle bottom sheets dock on phones. Accessory stays centered.",
+          "defaultExpression": "preset === 'bundle' ? 'bottom' : 'center'"
         }
       },
       "constraints": [
@@ -5200,7 +5325,7 @@
           "useState"
         ],
         "setup": "const [open, setOpen] = useState(false);",
-        "tsx": "<Dialog open={open} onClose={() => setOpen(false)} title=\"移除商品？\" danger />"
+        "tsx": "<><Dialog preset=\"accessory\" open={open} onClose={() => setOpen(false)} title=\"Accessory details\" /><Dialog preset=\"bundle\" open={false} onClose={() => setOpen(false)} title=\"Choose a bundle\" /></>"
       },
       "homepageExample": {
         "imports": [
@@ -7459,7 +7584,7 @@
           "type": "MerachCarouselControlsVariant",
           "required": false,
           "default": "standard",
-          "description": "8px dots and 32px active pill. Hero uses a 28.625px white fill on a half-white track."
+          "description": "Standard: black 6 × 6px dots, #14C3FF 18 × 6px active mark, 6px gaps. Hero: white 8 × 8px dots, 32 × 8px active mark, 8px gaps."
         },
         "showArrows": {
           "type": "boolean",
@@ -7509,7 +7634,7 @@
         "40px square feedback, 44px hit area, 24px icon. Hover #E9EDF0, active #14C3FF, focus #0077A8 inset.",
         "Page buttons support ArrowLeft, ArrowRight, Home and End. Set showArrows={false} for dots only.",
         "Standard pagers automatically hide arrows on phones. Hero pagers use dots. Override with showArrows.",
-        "8px gap split at the midpoint. Touch controls reserve at least 44px per button. With three or more targets the visible markers spread to keep adjacent touches separate."
+        "44px high targets split gaps equally. Extend the outer targets away from the group. Loop arrows have equal opacity. Only disabled arrows dim."
       ],
       "example": {
         "imports": [

@@ -21,6 +21,7 @@ async function open(width, route = '?doc=page-homepage&view=full', height = widt
     hasTouch: width <= 767, reducedMotion: 'reduce' });
   p.setDefaultTimeout(7500);
   p.on('pageerror', error => errors.push(error.message));
+  p.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
   p.on('response', r => { if (r.url().startsWith(base) && !r.ok() && r.status() !== 304) errors.push(r.url()); });
   p.on('request', r => { if (r.method() !== 'GET') errors.push(r.method() + ' ' + r.url()); });
   await p.goto(base + route, {waitUntil: 'domcontentloaded'});
@@ -59,6 +60,12 @@ async function layout(p, width) {
   assert.equal(await p.locator('.mv3-segment[aria-pressed=true]').count(), 3);
   assert.equal(await css(at('.mv3-awards ul'), 'animationName'), 'none');
   assert.equal(await p.locator('.mv3-arrow').count(), phone ? 0 : 4);
+  const gaps = await p.evaluate(() => {
+    const rect = selector => document.querySelector(selector).getBoundingClientRect();
+    return [['.mv3-store-header','#hero'], ['#hero','#categories .mv3-card-header'],
+      ['#system','#bundle .mv3-bundle'], ['#bundle','#moments h2']].map(([a,b])=>rect(b).top-rect(a).bottom);
+  });
+  assert.deepEqual(gaps,phone ? [0,32,24,64] : [0,64,48,width < 1680 ? 72 : 96],width + 'px home module gaps');
   if (![390,1920].includes(width)) return;
   for (const [selector, mobile, desktop] of [
     ['.mv3-hero', [390,620], [1920,900]], ['.mv3-hero .mv3-cta', [120,38], [140,44]],
@@ -77,7 +84,7 @@ async function layout(p, width) {
     assert.equal(await css(at('.mv3-cta-' + selector),'borderRadius'), radius + 'px');
   }
   if (phone) {
-    assert.equal(await css(at('.mv3-cta-hero'), 'top', '::after'), '-4px');
+    assert.equal(await css(at('.mv3-cta-hero'), 'height', '::after'), '44px');
     assert.equal(await p.locator('#categories .mv3-page').count(), 3);
   }
 }
@@ -245,9 +252,11 @@ async function flows(width) {
 
 try {
   browser = await chromium.launch({channel: process.env.BROWSER_CHANNEL || 'chrome'});
-  const fixed = await open(1440, '?doc=mol-button', 900);
-  await testPreviewSwitch(fixed, base, shots);
-  await fixed.close();
+  for (const [width,height] of [[1440,900],[1920,1080]]) {
+    const fixed = await open(width, '?doc=mol-button', height);
+    await testPreviewSwitch(fixed, base, shots && shots + '/' + width);
+    await fixed.close();
+  }
   await testComponents({ open, css, capture, measure });
   const p = await open(320);
   for (const width of [320,375,430,767,768,1024,1280,1440,1679]) {
@@ -263,7 +272,7 @@ try {
   assert.equal(await docs.locator('iframe').count(), 1);
   assert.equal(await docs.locator('main [aria-label="组件属性"]').count(), 0);
   assert.equal(await docs.locator('#v3-component option').count(), 21);
-  for (const width of [390,1920]) {
+  for (const width of [390,1440,1920]) {
     await docs.locator('.mv3-doc-toolbar button').filter({hasText:String(width)}).click();
     const frame = docs.frameLocator('.mv3-doc-preview iframe');
     await frame.locator('.mv3-hero').waitFor();

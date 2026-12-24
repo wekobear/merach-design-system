@@ -1,12 +1,14 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { Input, Price, Switch, Tag } from '../merach-ui';
 import { CodeBlock, Section } from '../MerachComponentDocs';
+import { useExampleViewport } from './ExampleViewport';
 import { measuredSize } from './measurements';
 import './v3-commerce.css';
 
 interface ViewportProps { phone: boolean }
 
 export function PricePreview({ phone }: ViewportProps) {
+  const { width } = useExampleViewport();
   const [original, setOriginal] = useState(true);
   const [savings, setSavings] = useState(true);
   const [decimals, setDecimals] = useState(true);
@@ -25,7 +27,7 @@ export function PricePreview({ phone }: ViewportProps) {
   return (
     <div className="v3-commerce-doc">
       <Section
-        title="首页方案 3 · 套餐价格"
+        title="套餐价格"
         note="现价、原价和节省金额使用 Inter 等宽数字。促销字色 #B93812，划线价 #5F646A。动态合计使用 aria-live 低优先级播报。"
       >
         <div className="v3-commerce-tray">
@@ -46,15 +48,26 @@ export function PricePreview({ phone }: ViewportProps) {
           <Switch label="节省标签" checked={savings} onChange={setSavings} />
           <Switch label="两位小数" checked={decimals} onChange={setDecimals} />
         </div>
-        <table className="v3-commerce-spec" aria-label="套餐价格双端基准，单位为像素">
+        <table className="v3-commerce-spec" aria-label="套餐价格三端基准，单位为像素">
           <thead>
             <tr><th>基准 (px)</th><th>现价字号</th><th>原价字号</th><th>间距</th><th>最小高度</th></tr>
           </thead>
           <tbody>
             <tr aria-current={phone}><th scope="row">手机 390</th><td>24</td><td>20</td><td>8</td><td>44</td></tr>
-            <tr aria-current={!phone}><th scope="row">桌面 1920</th><td>28</td><td>24</td><td>12</td><td>60</td></tr>
+            <tr aria-current={width === 1440}><th scope="row">桌面 1440</th><td>21</td><td>18</td><td>12</td><td>60</td></tr>
+            <tr aria-current={width === 1920}><th scope="row">桌面 1920</th><td>28</td><td>24</td><td>12</td><td>60</td></tr>
           </tbody>
         </table>
+      </Section>
+      <Section title="商详正文与吸底" note="正文 28 / 24px，吸底 22 / 20px。整数与小数同字号。">
+        <div className="v3-commerce-tray">
+          {(['pdp', 'sticky'] as const).map(preset => (
+            <div key={preset} className="flex flex-wrap items-center gap-4 text-sm text-black">
+              <span>{preset === 'pdp' ? '正文' : '吸底'}</span>
+              <Price preset={preset} price={399.99} symbol="$" digits={decimals ? 2 : 0} tone={promo ? 'promo' : 'default'} />
+            </div>
+          ))}
+        </div>
       </Section>
       <CodeBlock code={code} />
     </div>
@@ -97,6 +110,7 @@ function TagSample({ preset, text, onChange }: { preset: Promo; text: string; on
 }
 
 export function TagPreview({ phone }: ViewportProps) {
+  const { width } = useExampleViewport();
   const [savings, setSavings] = useState(tagExamples.savings.text);
   const [discount, setDiscount] = useState(tagExamples.discount.text);
   const code = `import { Tag } from '@/components/merach-ui';
@@ -113,13 +127,14 @@ export function TagPreview({ phone }: ViewportProps) {
           <TagSample preset="savings" text={savings} onChange={setSavings} />
           <TagSample preset="discount" text={discount} onChange={setDiscount} />
         </div>
-        <table className="v3-commerce-spec" aria-label="促销标签双端字号和行高，单位为像素">
+        <table className="v3-commerce-spec" aria-label="促销标签三端字号和行高，单位为像素">
           <thead>
             <tr><th>字号 / 行高 (px)</th><th>节省金额</th><th>图片折扣</th></tr>
           </thead>
           <tbody>
             <tr aria-current={phone}><th scope="row">手机 390</th><td>12 / 14</td><td>16 / 23</td></tr>
-            <tr aria-current={!phone}><th scope="row">桌面 1920</th><td>16 / 19</td><td>20 / 23</td></tr>
+            <tr aria-current={width === 1440}><th scope="row">桌面 1440</th><td>14 / 17</td><td>16 / 23</td></tr>
+            <tr aria-current={width === 1920}><th scope="row">桌面 1920</th><td>16 / 19</td><td>20 / 23</td></tr>
           </tbody>
         </table>
       </Section>

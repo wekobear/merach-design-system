@@ -1,11 +1,24 @@
 import assert from 'node:assert/strict';
 
-function contrast(first, second) {
+export function contrast(first, second) {
   const luminance = color => color.match(/\d+/g).map(value => Number(value) / 255)
     .map(x => x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4)
     .reduce((sum, x, i) => sum + x * [.2126, .7152, .0722][i], .05);
   const a = luminance(first), b = luminance(second);
   return Math.max(a, b) / Math.min(a, b);
+}
+
+// Verify both sides of every midpoint and the two outward 44px targets.
+export async function verifyDotTargets(group) {
+  const hits = await group.locator('.mv3-page').evaluateAll(buttons => buttons.map((button, i) => {
+    const { left, right, top, bottom } = button.getBoundingClientRect();
+    const halfGap = parseFloat(getComputedStyle(button.parentElement).columnGap) / 2;
+    const start = i === 0 ? right + halfGap - 44 : left - halfGap;
+    const end = i === buttons.length - 1 ? left - halfGap + 44 : right + halfGap;
+    return bottom - top === 44 && [start + 1, end - 1].every(x => [top + 1, bottom - 1].every(y =>
+      document.elementFromPoint(x, y)?.closest('button') === button));
+  }));
+  assert.ok(hits.length >= 2 && hits.every(Boolean), '44px hit height, midpoint split and outward edges: ' + hits);
 }
 
 async function testPropsDisclosure(root) {
@@ -26,7 +39,7 @@ async function testButtonStates(page, sample) {
     return [style.backgroundColor, style.color, style.borderColor, style.opacity, style.scale,
       style.outline, style.outlineOffset, style.boxShadow];
   });
-  for (const variant of ['primary', 'brand', 'white', 'outline-white']) {
+  for (const variant of ['primary', 'outline', 'brand', 'white', 'outline-white']) {
     const column = page.locator(`[data-variant="${variant}"]`);
     const state = name => column.locator(`[data-button-state="${name}"]`);
     const compare = async name => assert.deepEqual(await appearance(state(name)), await appearance(sample), variant + ' ' + name);
@@ -92,11 +105,11 @@ export async function testComponents({ open, capture, css, measure }) {
     for (const phone of [true,false]) {
       await choose(page,phone ? '手机 390' : '桌面 1920');
       const cells = page.locator('[data-button-state]');
-      assert.equal(await cells.count(), 24);
+      assert.equal(await cells.count(), 30);
       assert.ok(await cells.evaluateAll((buttons, [w,h]) => buttons.every(button => {
         const rect = button.getBoundingClientRect(), cell = button.parentElement.getBoundingClientRect();
-        // Active can scale the painted button. Check layout size separately from visual bounds.
-        return button.inert && button.offsetWidth === w && button.offsetHeight === h &&
+        // The active state must retain both layout and painted dimensions.
+        return button.inert && rect.width === w && rect.height === h && button.offsetWidth === w && button.offsetHeight === h &&
           rect.left >= cell.left + 5 && rect.right <= cell.right - 5 &&
           rect.top >= cell.top + 5 && rect.bottom <= cell.bottom - 5;
       }), phone ? [120,38] : [140,44]), 'Full-size buttons and focus rings fit inside the grid');
@@ -107,7 +120,7 @@ export async function testComponents({ open, capture, css, measure }) {
       assert.equal(await css(sample,'paddingLeft'), phone ? '12px' : '20px');
       assert.equal(await css(sample,'fontWeight'), '600');
       for (const [label,mobile,desktop,radius] of [
-        ['首屏',38,44,6], ['套餐',38,56,6], ['品牌',38,48,6], ['场景',48,47,4], ['App',48,56,4], ['订阅',42,60,8], ['弹窗',46,46,6], ['导航',44,44,0],
+        ['首屏',38,44,6], ['商详正文',48,56,6], ['吸底',48,48,6], ['套餐',38,56,6], ['品牌',38,48,6], ['场景',48,47,4], ['App',48,56,4], ['订阅',42,60,8], ['弹窗',46,46,6], ['导航',44,44,0],
       ]) {
         await select(label);
         await dimensions(sample, phone ? mobile : desktop, radius);
@@ -122,7 +135,7 @@ export async function testComponents({ open, capture, css, measure }) {
           assert.equal(await css(sample, 'color'),'rgb(255, 255, 255)');
           if (width === 1920) {
             await sample.hover();
-            assert.equal(await css(sample,'backgroundColor'),'rgb(51, 51, 51)');
+            assert.equal(await css(sample,'backgroundColor'),'rgb(20, 195, 255)');
             assert.equal(await css(sample,'opacity'),'1');
             await page.mouse.down();
             assert.equal(await css(sample,'backgroundColor'),'rgb(16, 24, 32)');
@@ -173,7 +186,7 @@ export async function testComponents({ open, capture, css, measure }) {
     }
     await page.close();
   }
-  console.log('Button: mobile hit area, platform switch, eight presets, rounded metrics, 24 states and Props API passed');
+  console.log('Button: mobile hit area, platform switch, ten presets, rounded metrics, 30 states and Props API passed');
   for (const [id, selector] of [
     ['atom-typography','[data-spec=h1]'], ['atom-layout','[aria-label="模拟视口宽度"]'],
     ['atom-radius','.mv3-cta-hero'], ['mol-input-field','.mv3-input-subscribe'], ['mol-link','a.mv3-cta-app'],
@@ -214,21 +227,15 @@ export async function testComponents({ open, capture, css, measure }) {
         const pages = el.locator('.mv3-page');
         const hero = page.locator('.mv3-pager-hero').first();
         const activeMark = '.mv3-page[aria-pressed=true] .mv3-page-mark';
-        assert.equal(await css(el.locator('.mv3-marks'),'gap'),'8px');
-        assert.deepEqual(await measure(el.locator(activeMark)),[32,8]);
-        assert.deepEqual(await measure(el.locator('[aria-pressed=false] .mv3-page-mark').first()),[8,8]);
-        assert.equal(await css(hero.locator(activeMark),'width','::before'),'28.625px');
-        const heroMarks = await hero.locator('.mv3-page-mark').evaluateAll(marks => marks.map(e=>e.getBoundingClientRect()));
-        assert.equal(heroMarks[1].left - heroMarks[0].right,8);
-        if (phone) {
-          for (const group of [el,hero]) {
-            await group.scrollIntoViewIfNeeded();
-            assert.ok(await group.locator('.mv3-page').evaluateAll(buttons => buttons.every(button => {
-              const { x, y, width, height } = button.getBoundingClientRect();
-              return width >= 44 && height >= 44 && [1,43].every(dx => [1,43].every(dy =>
-                document.elementFromPoint(x + dx,y + dy)?.closest('button') === button));
-            })));
-          }
+        assert.equal(await css(el.locator('.mv3-marks'),'gap'),'6px');
+        assert.deepEqual(await measure(el.locator(activeMark)),[18,6]);
+        assert.deepEqual(await measure(el.locator('[aria-pressed=false] .mv3-page-mark').first()),[6,6]);
+        assert.deepEqual(await measure(hero.locator(activeMark)),[32,8]);
+        assert.deepEqual(await measure(hero.locator('[aria-pressed=false] .mv3-page-mark').first()),[8,8]);
+        assert.equal(await css(hero.locator('.mv3-marks'),'gap'),'8px');
+        for (const group of [el,hero]) {
+          await group.scrollIntoViewIfNeeded();
+          await verifyDotTargets(group);
         }
         await el.locator('.mv3-page').first().press('End');
         assert.equal(await el.locator('.mv3-page').last().getAttribute('aria-pressed'),'true');
@@ -308,7 +315,10 @@ export async function testComponents({ open, capture, css, measure }) {
     if (id !== 'atom-colors') await choose(page, '手机 390');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390,id);
     if (id === 'mol-tabs') assert.deepEqual(await measure(page.locator('.mv3-segments-scene')), [315,49]);
-    if (id === 'mol-radio') assert.deepEqual(await measure(page.locator('.mv3-bundle-tiers')), [326,124]);
+    if (id === 'mol-radio') {
+      assert.deepEqual(await measure(page.locator('.mv3-bundle-tiers')), [326,124]);
+      assert.deepEqual(await measure(page.locator('.mv3-bundle-option').first()),[358,76]);
+    }
     if (id === 'mol-subscribe-form') {
       assert.deepEqual(await measure(el), [340,53]);
       assert.deepEqual(await measure(el.locator('input')), [245,53]);
@@ -323,7 +333,7 @@ export async function testComponents({ open, capture, css, measure }) {
     const phone = width === 390;
     const page = await open(width, '?doc=mol-dialog');
     if (!phone) await choose(page,'桌面 1920');
-    const trigger = page.getByRole('button',{name:'选择套餐',exact:true});
+    const trigger = page.getByRole('button',{name:'确认套餐',exact:true});
     const sheet = page.locator('.mv3-dialog-sheet .mv3-dialog');
     const close = sheet.locator('.mv3-dialog-close');
     const confirm = sheet.getByRole('button',{name:'确认选择'});

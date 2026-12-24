@@ -5,7 +5,7 @@ import { cn, formatFixed, formatThousands, parseDecimal, type MerachCommonProps 
 
 export type MerachPriceSize = 'sm' | 'md' | 'lg' | 'xl';
 export type MerachPriceTone = 'default' | 'brand' | 'promo';
-export type MerachPricePreset = 'bundle';
+export type MerachPricePreset = 'bundle' | 'pdp' | 'sticky';
 
 export interface MerachPriceProps extends MerachCommonProps {
   price: number | string;
@@ -32,10 +32,10 @@ export interface MerachPriceProps extends MerachCommonProps {
 }
 
 const SIZES = {
-  sm: { main: 'text-[15px]', minor: 'text-[11px]', symbol: 'text-[11px]', original: 'text-[12px]' },
-  md: { main: 'text-[19px]', minor: 'text-[13px]', symbol: 'text-[13px]', original: 'text-[13px]' },
-  lg: { main: 'text-[25px]', minor: 'text-[16px]', symbol: 'text-[15px]', original: 'text-[14px]' },
-  xl: { main: 'text-[32px]', minor: 'text-[19px]', symbol: 'text-[18px]', original: 'text-[15px]' },
+  sm: { main: 'text-[15px]', symbol: 'text-[11px]', original: 'text-[12px]' },
+  md: { main: 'text-[19px]', symbol: 'text-[13px]', original: 'text-[13px]' },
+  lg: { main: 'text-[25px]', symbol: 'text-[15px]', original: 'text-[14px]' },
+  xl: { main: 'text-[32px]', symbol: 'text-[18px]', original: 'text-[15px]' },
 } as const;
 
 const TONES = {
@@ -76,11 +76,11 @@ export const Price: React.FC<MerachPriceProps> = ({
   const originalNumeric = originalPrice === undefined ? undefined : parsePrice(originalPrice);
   const original = originalNumeric === undefined ? undefined : format(originalNumeric);
   const fallback = typeof price === 'string' ? price.trim() || '—' : '—';
-  if (preset === 'bundle') {
+  if (preset) {
     const amount = (value: ReturnType<typeof format>) =>
       value.sign + symbol + value.integer + (value.decimal === undefined ? '' : '.' + value.decimal);
     return (
-      <div className={cn('mv3-bundle-price', className)} style={style} aria-live={live}>
+      <div className={cn('mv3-bundle-price', className)} data-price={preset} style={style} aria-live={live}>
         <strong data-tone={tone}>
           {formatted ? amount(formatted) : fallback}
         </strong>
@@ -104,7 +104,7 @@ export const Price: React.FC<MerachPriceProps> = ({
           <>
             <span className={cn('mr-0.5 font-medium', s.symbol)}>{formatted.sign}{symbol}</span>
             <span className={s.main}>{formatted.integer}</span>
-            {formatted.decimal !== undefined && <span className={cn('font-medium', s.minor)}>.{formatted.decimal}</span>}
+            {formatted.decimal !== undefined && <span className={s.main}>.{formatted.decimal}</span>}
           </>
         ) : (
           <span className={s.main}>{fallback}</span>

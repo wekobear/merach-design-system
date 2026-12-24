@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Button, CarouselControls, Image, Tabs } from '../merach-ui';
 import { Section } from '../MerachComponentDocs';
 import { asset } from '../v3/shared';
-import { useExamplePhone } from './ExampleViewport';
+import { useExamplePhone, useExampleViewport } from './ExampleViewport';
 
 const tools = [
   { label: '搜索', phone: '4dc4a72fe1cd91d6', desktop: 'a4ec32c00ab708c6' },
@@ -14,7 +14,8 @@ export function IconSpecView() {
   const phone = useExamplePhone();
   const [selected, setSelected] = useState('');
   const [page, setPage] = useState(0);
-  const size = phone ? 21 : 24;
+  const { width } = useExampleViewport();
+  const size = phone ? 21 : width === 1440 ? 19 : 24;
   return (
     <div className="grid min-w-0 gap-4 text-sm">
       <Section title="首页导航图标">

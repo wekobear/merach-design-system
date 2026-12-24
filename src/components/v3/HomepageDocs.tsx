@@ -1,19 +1,18 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { ExternalLink } from 'lucide-react';
-import type { Platform } from '../../data/navigation';
-import { useExamplePhone } from '../docs/ExampleViewport';
+import { useExampleViewport } from '../docs/ExampleViewport';
 import { homepageCatalog, type HomepageEntry } from './catalog';
 
 const names = Object.keys(homepageCatalog) as HomepageEntry[];
-export default function HomepageDocs({ onPlatformChange }: { onPlatformChange: (platform: Platform) => void }) {
+export default function HomepageDocs() {
   const [name, setSelected] = useState<HomepageEntry>('MediaBanner');
-  const phone = useExamplePhone();
+  const { width: basis, select } = useExampleViewport();
   const [auto, setAuto] = useState(false);
-  useLayoutEffect(() => { setAuto(false); }, [phone]);
-  const width = auto ? 0 : phone ? 390 : 1920;
-  const setDevice = (platform: Platform) => {
+  useLayoutEffect(() => { setAuto(false); }, [basis]);
+  const width = auto ? 0 : basis;
+  const setDevice = (next: typeof basis) => {
     setAuto(false);
-    onPlatformChange(platform);
+    select(next);
   };
   const frame = useRef<HTMLIFrameElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
@@ -25,7 +24,7 @@ export default function HomepageDocs({ onPlatformChange }: { onPlatformChange: (
     return () => observer.disconnect();
   }, []);
   const scale = width && available ? Math.min(1, available / width) : 1;
-  const height = width === 1920 ? 1080 : width === 390 ? 844 : 640;
+  const height = width === 1920 ? 1080 : width === 1440 ? 900 : width === 390 ? 844 : 640;
   const spec = homepageCatalog[name];
   const fullPage = '?doc=page-homepage&view=full';
   const url = fullPage + (spec.section === 'hero' ? '' : '#' + spec.section);
@@ -56,8 +55,9 @@ export default function HomepageDocs({ onPlatformChange }: { onPlatformChange: (
         <div className="mv3-doc-toolbar">
           <div role="group" aria-label="预览宽度">
             <button type="button" aria-pressed={width === 0} onClick={() => setAuto(true)}>自适应</button>
-            <button type="button" aria-pressed={width === 390} onClick={() => setDevice('native')}>手机 390</button>
-            <button type="button" aria-pressed={width === 1920} onClick={() => setDevice('web')}>桌面 1920</button>
+            <button type="button" aria-pressed={width === 390} onClick={() => setDevice(390)}>手机 390</button>
+            <button type="button" aria-pressed={width === 1440} onClick={() => setDevice(1440)}>桌面 1440</button>
+            <button type="button" aria-pressed={width === 1920} onClick={() => setDevice(1920)}>桌面 1920</button>
           </div>
           <a href={url} target="_blank" rel="noreferrer">全屏预览 <ExternalLink size={16} aria-hidden /></a>
         </div>

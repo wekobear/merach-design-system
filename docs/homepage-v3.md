@@ -4,21 +4,23 @@
 
 启动 `npm run dev` 后，进入[页面层 → Home page 首页方案 3](http://localhost:5178/?doc=page-homepage)。整页预览集中在此处，可选择 21 个组件定位区块。原子、分子及组织层的文档无需加载整页。示例、参数和可复制的 TSX 保留在对应组件下。链接使用仓库默认端口。可查看[侧栏中的唯一整页入口](homepage-v3/pages-navigation.jpg)。
 
-## 2026-12-23 第一批基础组件
+## 2026-12-24 · 首页与商详批次 1
 
-本批对照本地首页定稿 `home/homepage/v3.html`、`v3.css`、`v3-states.css` 和 `v3.js`。以下 5 项以本批验收值为准，其余组件沿用原交接基线。使用文档页的「手机 390 / 桌面 1920」切换尺寸。
+按批准稿对齐首页 `7799bb0` 与商详 `77d1689`，套餐行对应 `6431:1575`。公开入口仍为 75 个组件。下表是当前规范，文末原型对照与历史截图用于追溯早期方案。
 
-| 交互文档 | 验收操作和预期 | 手机 | 桌面 |
+| 交互文档 | PC 1440 / PC 1920 | MO 390 | 操作与预期 |
 | --- | --- | --- | --- |
-| [Button](http://localhost:5178/?doc=mol-button) | 选「首屏」查看 Shop Now，切换到「套餐」和 white。黑底悬停为 `#333333`，白底悬停为 `#E3E9ED`。brand 仍是星河蓝底黑字 | [120 × 38](homepage-v3/button-hero-390.jpg) | [140 × 44](homepage-v3/button-hero-1920.jpg) |
-| [CarouselControls](http://localhost:5178/?doc=mol-carousel-controls) | 点按、方向键、Home 或 End 切页。圆点 8px，选中为 32 × 8px，首屏白色填充长 28.625px | [触控](homepage-v3/mol-carousel-controls-390.jpg) | [键盘](homepage-v3/mol-carousel-controls-1920.jpg) |
-| [RadioGroup](http://localhost:5178/?doc=mol-radio) | `variant="bundle"` 默认档位网格，`bundleLayout="list"` 切换单选列表。勾选框 20px，手机档位标记 16px，整行至少 44px。强制颜色下回退原生单选 | [列表](homepage-v3/mol-radio-390.jpg) | [悬停与焦点](homepage-v3/mol-radio-1920.jpg) |
-| [Price](http://localhost:5178/?doc=mol-price-label) | 切换促销现价、划线价、节省标签和小数。现价、原价和节省金额均用等宽数字，动态合计用 `aria-live="polite"` | [手机](homepage-v3/mol-price-label-390.jpg) | [桌面](homepage-v3/mol-price-label-1920.jpg) |
-| [Dialog](http://localhost:5178/?doc=mol-dialog) | 打开「选择套餐」后改选，确认才更新。关闭键、Esc 或遮罩可放弃更改。Tab 在弹窗内循环，关闭后焦点归还 | [底部抽屉](homepage-v3/sheet-390.jpg) | [居中弹窗](homepage-v3/sheet-1920.jpg) |
+| [Layout](http://127.0.0.1:5178/?doc=atom-layout) | 0 / 48 / 64 / 72 或 96 | 0 / 24 / 32 / 64 | 只量相邻模块净距。None、Small、Medium（默认）、Large，按 8px 排布、4px 微调 |
+| [Button](http://127.0.0.1:5178/?doc=mol-button) | 正文 56，吸底 48，首屏 140 × 44 | 正文与吸底均 48，首屏 120 × 38 | `primary` 黑底白字悬停变 #14C3FF 蓝底黑字，`outline` 白底黑字黑边悬停变黑底白字黑边。按下不缩小 |
+| [CarouselControls](http://127.0.0.1:5178/?doc=mol-carousel-controls) | 场景配 40 × 40 箭头，循环时等亮 | 仅分页点 | 常规黑点 6 × 6 → 蓝条 18 × 6，净距 6。Hero 白点 8 × 8 → 白条 32 × 8，净距 8。热区高 44，平分间隙，首尾向外扩 |
+| [RadioGroup](http://127.0.0.1:5178/?doc=mol-radio) | 内联列表 | 358 × 76，净距 8，圆角 6 | `variant="bundle" bundleLayout="list"` 整行单选，选中底 #F5FBFF。切换不挤动文字与价格 |
+| [Price](http://127.0.0.1:5178/?doc=mol-price-label) | 正文 28，吸底 22，套餐 21 / 28 | 正文 24，吸底 20，套餐 24 | `pdp`、`sticky`、`bundle` 均保持小数同字号。金额、数量和倒计时使用 tabular-nums |
+| [Dialog](http://127.0.0.1:5178/?doc=mol-dialog) | 配件居中宽 560，套餐居中宽 440 | 配件居中宽 358，套餐贴底 390 × 332 | `accessory` 与 `bundle` 关闭键为 44 × 44，外露角 16。Esc、遮罩、关闭键退出后焦点回到原按钮 |
+| [Link](http://127.0.0.1:5178/?doc=mol-link) | 高 46，净距 16 | 高 38，净距 8 | `preset="hero"` 配 `.mv3-hero-links`，宽随文案，描边向内。浅底功能文链 #0077A8 → #006B99 并加下划线，白底对比度 5.00 → 5.89 |
 
-分页按钮间隔 8px，间隙按中点分给两侧。双页标记向内对齐，保持 8px 视觉间隔。多页在桌面保持紧排，手机和粗指针下每个按钮保留至少 44 × 44px 的独立热区，圆点间的可见空白随之增加。连续三个 8px 圆点若按 8px 紧排，中间目标只能分到 16px 宽度。
+`Dialog preset="store" position="bottom"` 继续支持带确认键的手机底部抽屉。选择「确认套餐」可体验编辑后确认，选择「选择套餐」可体验紧凑列表。安全区叠加到底部，短屏内容滚动，减弱动态效果时取消滑入。
 
-`Dialog preset="store" position="bottom"` 在手机使用 16px 上角、直角下缘和底部安全区，标题 22/28px、正文 16/24px、确认键 48px。桌面居中，标题 24px。关闭键保留 44 × 44px，减弱动态效果时取消滑入。默认居中弹窗与 Drawer 原有调用方式不变。
+### 历史整页截图
 
 | 组件库实际渲染 | 390px 手机布局 | 1920px 桌面布局 |
 | --- | --- | --- |
@@ -30,9 +32,9 @@
 
 [原子层与分子层逐项复核](homepage-v3/primitives.md)覆盖 10 项原子文档和 44 项分子文档。[独立组件计算样式](homepage-v3/primitives.json)来自仅导入组件公开入口和 `src/index.css` 的测试，不载入文档站和首页布局。
 
-从 [Button](http://localhost:5178/?doc=mol-button) 的「通用」开始，不传 `preset` 即可验证默认按钮。文档站左侧「移动端 / 网页」与页面「MO · 手机 390 / PC · 桌面 1920」共用同一状态。手机示例区最大宽度为 390px，桌面示例按 1920px 设计基准在文档列内排版。组件尺寸不缩放，Button 两处读数均取自浏览器的计算样式。套餐档位的手机深色背景仅用于 Radio 文档，商城原有配色保持不变。
+从 [Button](http://localhost:5178/?doc=mol-button) 的「通用」开始，不传 `preset` 即可验证默认按钮。文档站左侧「移动端 / 网页」与页面「MO · 手机 390 / PC · 桌面 1440 / PC · 桌面 1920」共用同一状态。手机示例区最大宽度为 390px，桌面示例按所选的 1440 或 1920px 基准在文档列内排版。组件尺寸不缩放，Button 两处读数均取自浏览器的计算样式。套餐档位的手机深色背景仅用于 Radio 文档，商城原有配色保持不变。
 
-新增响应式示例时，组件逻辑使用 `usePhone()`，组件样式使用 `@variant merach-phone` 和 `--merach-v3-viewport`。文档的 `ExampleViewport` 同时提供 React 上下文和 `data-merach-viewport`，整页 iframe 及业务代码按实际视口切换。`npm run test:v3` 在固定 1440 × 900 窗口中验证 PC → MO → PC，再单独验证真实窗口断点。
+新增响应式示例时，组件逻辑使用 `usePhone()`，组件样式使用 `@variant merach-phone` 和 `--merach-v3-viewport`。文档的 `ExampleViewport` 同时提供 React 上下文、`data-merach-viewport` 和 `data-merach-width`，整页 iframe 及业务代码按实际视口切换。`npm run test:v3` 在固定 1440 × 900 和 1920 × 1080 窗口中验证 PC → MO → PC，再单独验证真实窗口断点。
 
 | 独立示例 | 手机 390px | 桌面 1920px |
 | --- | --- | --- |
@@ -49,6 +51,8 @@
 | --- | ---: | ---: | ---: |
 | `<Button>` 默认 md | 38 | 44 | 6 |
 | `preset="hero"` 首屏两种操作 | 38 | 44 | 6 |
+| `preset="pdp"` 商详正文最小高度 | 48 | 56 | 6 |
+| `preset="sticky"` 吸底最小高度 | 48 | 48 | 6 |
 | `preset="bundle"` 加购 | 38 | 56 | 6 |
 | `preset="bundle" variant="white"` 查看详情 | 40 | 56 | 6 |
 | `preset="brand"` 品牌区 | 38 | 48 | 6 |
@@ -58,9 +62,9 @@
 | `preset="dialog"` 弹窗主操作 | 46 | 46 | 6 |
 | `preset="nav"` 导航图标按钮 | 44 | 44 | 0 |
 
-默认 md 的桌面值来自 [V3 基础按钮](https://github.com/wekobear/merach-pages/blob/cd770b76b1979d53de03696b932bd143d8138ef0/homepage/v3.css#L52-L60)。手机将[首屏、加购和品牌共用的 38px 规则](https://github.com/wekobear/merach-pages/blob/cd770b76b1979d53de03696b932bd143d8138ef0/homepage/v3.css#L640-L651)作为组件默认值，触控区扩至 44px。套餐的[白色次按钮](https://github.com/wekobear/merach-pages/blob/cd770b76b1979d53de03696b932bd143d8138ef0/homepage/v3.css#L746)单独保留 40px。手机和桌面的默认 md 分别使用字号 / 行高 14 / 18、16 / 20，两端字重 600，左右内边距分别为 12、20。
+默认 md 的桌面值来自 [V3 基础按钮](https://github.com/wekobear/merach-pages/blob/cd770b76b1979d53de03696b932bd143d8138ef0/homepage/v3.css#L52-L60)。手机将[首屏、加购和品牌共用的 38px 规则](https://github.com/wekobear/merach-pages/blob/cd770b76b1979d53de03696b932bd143d8138ef0/homepage/v3.css#L640-L651)作为组件默认值，触控区扩至 44px。套餐的[白色次按钮](https://github.com/wekobear/merach-pages/blob/cd770b76b1979d53de03696b932bd143d8138ef0/homepage/v3.css#L746)单独保留 40px。手机 390、桌面 1440 与桌面 1920 的默认 md 分别使用字号 / 行高 14 / 18、14 / 20、16 / 20，两端字重 600，左右内边距分别为 12、20。
 
-## 组件提取对照表
+## 组件提取对照表（初始基线）
 
 依据交接包中的双端整页与分区截图、计算样式和 [V3 固定版本 cd770b7](https://github.com/wekobear/merach-pages/tree/cd770b76b1979d53de03696b932bd143d8138ef0/homepage)。模块与层级取自 `v3.html`，样式按 `styles.css`、`v3.css` 的加载顺序核对，事件以 `v3.js` 为准。复测了[桌面原型](https://wekobear.github.io/merach-pages/homepage/v3.html)和[手机预览](https://wekobear.github.io/merach-pages/homepage/mobile-preview.html?v=3)中实际加载的 V3。
 

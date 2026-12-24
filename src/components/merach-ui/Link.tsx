@@ -7,8 +7,8 @@ import { cn } from './utils';
 export type MerachLinkVariant = 'default' | 'brand' | 'quiet';
 
 export interface MerachLinkProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'className'> {
-  /** App download CTA with a trailing arrow. Keeps native anchor behavior. */
-  preset?: 'app';
+  /** An app download CTA or a content-sized, inset-outlined hero anchor. */
+  preset?: 'app' | 'hero';
   /** @default "default" */
   variant?: MerachLinkVariant;
   /**
@@ -26,12 +26,10 @@ export interface MerachLinkProps extends Omit<AnchorHTMLAttributes<HTMLAnchorEle
   style?: CSSProperties;
 }
 
+const textLink = 'font-medium text-[var(--merach-primary-text)] decoration-current decoration-1 underline-offset-4 hover:text-[var(--merach-link-hover)]';
 const VARIANT_CLASSES = {
-  default:
-    'font-medium text-[var(--foreground)] decoration-current decoration-1 underline-offset-4 hover:decoration-[var(--foreground)]',
-  // Brand link text meets AA on the white, warm and neutral homepage surfaces.
-  brand:
-    'font-medium text-[#0077A8] decoration-current decoration-1 underline-offset-4 hover:opacity-80 dark:text-[#14C3FF] dark:hover:text-[#5ed4ff]',
+  default: textLink,
+  brand: textLink,
   quiet:
     'font-medium text-[var(--merach-gray-7)] underline-offset-4 hover:text-[var(--foreground)]',
 } as const;
@@ -52,8 +50,8 @@ export const Link: React.FC<MerachLinkProps> = ({
     <a
       target={external ? '_blank' : target}
       rel={external ? [...new Set([...(rel?.split(/\s+/).filter(Boolean) ?? []), 'noopener', 'noreferrer'])].join(' ') : rel}
-      className={preset === 'app' ? cn('mv3-cta mv3-cta-app', underline && 'underline', className) : cn(
-        'inline-flex cursor-pointer items-center gap-1 tracking-[-0.02em] transition-[color,opacity] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14C3FF]',
+      className={preset ? cn('mv3-cta', preset === 'app' ? 'mv3-cta-app' : 'mv3-link-hero', underline && 'underline', className) : cn(
+        'inline-flex cursor-pointer items-center gap-1 tracking-[-0.02em] motion-safe:transition-colors motion-safe:duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14C3FF]',
         VARIANT_CLASSES[variant],
         (underline ?? variant === 'default') ? 'underline' : 'hover:underline focus-visible:underline',
         className,

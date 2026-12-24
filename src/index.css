@@ -7,14 +7,14 @@
 @source not "../README.md";
 @source not "../llms.txt";
 @source not "./components/merach-ui/manifest.json";
-/* Reference sizes are 390 and 1920. Keep overlapping breakpoints in the
+/* Reference sizes are 390, 1440 and 1920. Keep overlapping breakpoints in the
    same cascade order as the media queries on a page without an override.
    :where() keeps their specificity identical to the original selectors. */
 @custom-variant merach-below-1680 {
   @media (max-width: 1679px) {
     :where(:root:not([data-merach-viewport])) { @slot; }
   }
-  :where(:root[data-merach-viewport="phone"]) { @slot; }
+  :where(:root[data-merach-viewport="phone"], :root[data-merach-width="1440"]) { @slot; }
 }
 @custom-variant merach-below-1280 {
   @media (max-width: 1279px) {
@@ -94,7 +94,7 @@
   --border: #e4e4e7;
   --separator: #e9e9ec;
   --radius: 4px;
-  --field-radius: 4px;
+  --field-radius: var(--merach-radius-control);
   --surface-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.04), 0 1px 2px 0 rgba(0, 0, 0, 0.06), 0 0 1px 0 rgba(0, 0, 0, 0.06);
   --overlay-shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
   /* Merach Homepage Official Design Constraints (DESIGN_SPEC_V1) */
@@ -104,6 +104,7 @@
   --merach-drawer-dark: #111111;
   --merach-primary: #14c3ff;
   --merach-primary-text: #0077a8;
+  --merach-link-hover: #006b99;
   --merach-error: #d32f2f;
   --merach-gray-1: #f9f8f5;
   --merach-gray-surface: #f6f6f6;
@@ -114,6 +115,7 @@
   --merach-radius-control: 4px;
   --merach-radius-btn: 6px;
   --merach-radius-card: 6px;
+  --merach-radius-form: 8px;
   --merach-radius-modal: 16px;
   --merach-radius-pill: 200px;
   --merach-shadow-card: 0 4px 16px 0 rgba(156, 164, 172, 0.3);
@@ -152,6 +154,7 @@
   --hero-card-border: rgba(255, 255, 255, 0.08);
   --promo-bg: #16161a;
   --merach-primary-text: #14c3ff;
+  --merach-link-hover: #5ed4ff;
   --merach-gray-1: #161619;
   --merach-gray-surface: #141417;
   --merach-gray-3: rgba(255, 255, 255, 0.14);
@@ -225,7 +228,7 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.tabular-nums {
+.tabular-nums, [role="timer"], .mv3-badge-bag, .mv3-quantity, .mv3-quantity output {
   font-variant-numeric: tabular-nums;
 }
 
@@ -399,7 +402,7 @@ body {
   --merach-v3-dot: #d9d9d9;
   --merach-v3-radius-sm: var(--merach-radius-control);
   --merach-v3-radius-md: var(--merach-radius-card);
-  --merach-v3-radius-lg: 8px;
+  --merach-v3-radius-lg: var(--merach-radius-form);
   --merach-button-height: 44px;
   --merach-button-padding: 20px;
   --merach-button-line: 20px;
@@ -409,6 +412,12 @@ body {
   --merach-button-height-phone: 38px;
   --merach-button-height-hero: var(--merach-button-height);
   --merach-button-width-hero: 140px;
+  --merach-button-height-pdp: 56px;
+  --merach-button-height-sticky: 48px;
+  --merach-link-height-hero: 46px;
+  --merach-link-gap-hero: 16px;
+  --merach-button-hover-primary: var(--merach-primary);
+  --merach-button-hover-outline: var(--merach-black);
   --merach-button-hover-white: #e3e9ed;
   --merach-button-height-bundle: 56px;
   --merach-button-height-bundle-secondary: var(--merach-button-height-bundle);
@@ -436,26 +445,35 @@ body {
   --merach-v3-h1-line: round(1.21em, 1px);
   --merach-v3-h1-weight: 600;
   --merach-v3-title-line: round(1.2em, 1px);
-  --merach-v3-price-size: round(clamp(21px, var(--merach-v3-viewport) * 28 / 1920, 28px), 1px);
+  --merach-v3-price-size: 28px;
+  --merach-price-pdp: 28px;
+  --merach-price-sticky: 22px;
   --merach-v3-strike-size: round(clamp(18px, var(--merach-v3-viewport) / 80, 24px), 1px);
   --merach-v3-discount-size: round(clamp(16px, var(--merach-v3-viewport) / 96, 20px), 1px);
   --merach-v3-step: 4px;
+  --merach-grid: 8px;
   --merach-v3-hit: 44px;
   --merach-v3-viewport: 100vw;
   --merach-v3-unit: min(var(--merach-v3-viewport) / 1920, 1px);
   --merach-v3-gutter: max(24px, round(min(12.5vw, 30vw - 252px), var(--merach-v3-step)), round(up, 50vw - 720px, var(--merach-v3-step)));
-  --merach-v3-section: 160px;
-  --merach-v3-block: 96px;
+  --merach-space-none: 0px;
+  --merach-space-small: 48px;
+  --merach-space-medium: 64px;
+  --merach-space-large: 96px;
+  --merach-space-default: var(--merach-space-medium);
+  /* Older consumers can keep their existing token names. */
+  --merach-v3-section: var(--merach-space-large);
+  --merach-v3-block: var(--merach-space-default);
   --merach-v3-gap: 20px;
   --merach-v3-title: round(clamp(32px, var(--merach-v3-viewport) / 40, 48px), 1px);
   --merach-v3-lead: round(clamp(18px, var(--merach-v3-viewport) / 80, 24px), 1px);
   --merach-v3-body: round(clamp(14px, var(--merach-v3-viewport) / 120, 16px), 1px);
 }
 @variant merach-below-1680 {
-  &:root { --merach-v3-section: 120px; --merach-v3-block: 72px; --merach-v3-gap: 16px; }
+  &:root { --merach-space-large: 72px; --merach-v3-price-size: 21px; --merach-v3-gap: 16px; }
 }
 @variant merach-below-1280 {
-  &:root { --merach-v3-section: 96px; --merach-v3-block: 56px; --merach-v3-gap: 12px; }
+  &:root { --merach-v3-gap: 12px; }
 }
 @media (max-width: 374px) {
   :root:not([data-merach-viewport]) { --merach-v3-title: 28px; }
@@ -464,12 +482,20 @@ body {
   --merach-v3-viewport: 1920px;
   --merach-v3-gutter: 240px;
 }
+:root[data-merach-width="1440"] {
+  --merach-v3-viewport: 1440px;
+  --merach-v3-gutter: 180px;
+}
 :root[data-merach-viewport="phone"] { --merach-v3-viewport: 390px; }
 @variant merach-phone {
   &:root {
     --merach-v3-gutter: 16px;
-    --merach-v3-section: 100px;
-    --merach-v3-block: 32px;
+    --merach-space-small: 24px;
+    --merach-space-medium: 32px;
+    --merach-space-large: 64px;
+    --merach-button-height-pdp: 48px;
+    --merach-link-height-hero: 38px;
+    --merach-link-gap-hero: 8px;
     --merach-button-height: var(--merach-button-height-phone);
     --merach-button-padding: 12px;
     --merach-button-line: 18px;
@@ -490,6 +516,8 @@ body {
     --merach-v3-h1-weight: 500;
     --merach-v3-title-line: 1;
     --merach-v3-price-size: 24px;
+    --merach-price-pdp: 24px;
+    --merach-price-sticky: 20px;
     --merach-v3-strike-size: 20px;
     --merach-v3-discount-size: 16px;
   }

@@ -199,6 +199,12 @@
   line-height: round(1.2em, 1px);
   font-weight: 600;
 }
+.mv3-bundle-price[data-price="pdp"] { --merach-v3-price-size: var(--merach-price-pdp); }
+.mv3-bundle-price[data-price="sticky"] {
+  --merach-v3-price-size: var(--merach-price-sticky);
+  --merach-v3-strike-size: 16px;
+  min-height: var(--merach-v3-hit);
+}
 .mv3-bundle-price strong[data-tone="promo"] { color: var(--merach-v3-promo-text); }
 .mv3-bundle-price strong[data-tone="brand"] { color: #0369a1; }
 .mv3-bundle-price s {
@@ -327,7 +333,6 @@
   }
 }
 .mv3-bundle-options {
-  padding-inline: 16px;
   background: var(--merach-v3-bundle-surface);
   color: var(--merach-v3-heading);
   border-radius: var(--merach-radius-control);
@@ -340,11 +345,12 @@
   align-items: center;
   gap: 12px;
   min-height: var(--merach-v3-hit);
-  padding-block: 8px;
+  padding: 8px 16px;
 }
 .mv3-bundle-summary { min-height: 48px; font-weight: 600; }
 .mv3-bundle-summary span { margin-inline-start: auto; color: #5f646a; font-size: 13px; font-weight: 500; }
 .mv3-bundle-option:not(:first-child) { border-top: 1px solid #d9d9d6; }
+.mv3-bundle-option:has(input:checked) { background: var(--merach-v3-ice); }
 .mv3-bundle-option strong { margin-inline-start: auto; font-weight: 600; }
 @media (hover: hover) {
   .mv3-bundle-option:has(:enabled):hover { color: #006b99; }
@@ -469,8 +475,10 @@
   .mv3-bundle-label { line-height: 14px; }
   .mv3-bundle-check { border-radius: 2px; }
   .mv3-bundle-label .mv3-bundle-check { float: none; width: 16px; height: 16px; margin-bottom: 24px; }
-  .mv3-bundle-options { display: grid; gap: 8px; padding: 0; background: var(--merach-white); }
+  .mv3-bundle-options { display: grid; gap: 8px; background: var(--merach-white); }
+  .mv3-bundle-summary { padding-inline: 0; }
   .mv3-bundle-options .mv3-bundle-option {
+    min-height: 76px;
     border: 1px solid #d9d9d6;
     border-radius: var(--merach-radius-card);
     padding: 16px 12px;
@@ -487,7 +495,6 @@
   :where(:root:not([data-merach-viewport])) .mv3-bundle-tier { padding-inline: 4px; font-size: 12px; }
   :where(:root:not([data-merach-viewport])) .mv3-bundle-facts { padding-inline: 12px; }
   :where(:root:not([data-merach-viewport])) .mv3-bundle-price { gap: 4px; }
-  :where(:root:not([data-merach-viewport])) .mv3-bundle-price strong { font-size: 20px; }
   :where(:root:not([data-merach-viewport])) .mv3-bundle-price s { font-size: 16px; }
   :where(:root:not([data-merach-viewport])) .mv3-tag-savings { padding-inline: 4px; }
   :where(:root:not([data-merach-viewport])) .mv3-bundle-config h2 { font-size: 28px; line-height: 34px; }

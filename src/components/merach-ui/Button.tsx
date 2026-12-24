@@ -15,7 +15,7 @@ export type MerachButtonVariant =
   | 'ghost'
   | 'danger';
 
-export type MerachButtonPreset = 'hero' | 'bundle' | 'brand' | 'scene' | 'app' | 'subscribe' | 'dialog' | 'nav';
+export type MerachButtonPreset = 'hero' | 'bundle' | 'brand' | 'scene' | 'app' | 'subscribe' | 'dialog' | 'nav' | 'pdp' | 'sticky';
 export type MerachButtonShape = 'default' | 'pill' | 'rounded';
 export type MerachButtonType = NonNullable<ButtonHTMLAttributes<HTMLButtonElement>['type']>;
 
@@ -68,9 +68,7 @@ const ICON_SIZE: Record<MerachSize, string> = {
 };
 
 const VARIANT_CLASSES: Record<MerachButtonVariant, string> = {
-  // 官网标准实心黑 (.btn-dark) — 暗色模式反白
-  primary:
-    'border-transparent bg-black text-white hover:bg-[#333] dark:bg-white dark:text-black dark:hover:bg-[var(--merach-button-hover-white)]',
+  primary: 'border-transparent bg-black text-white',
   // 星河蓝品牌转化 — WCAG AAA 10.3:1（纯黑文字），严格遵守 ≤6% 占比
   brand:
     'border-transparent bg-[var(--merach-primary)] text-black hover:opacity-[0.88]',
@@ -84,8 +82,7 @@ const VARIANT_CLASSES: Record<MerachButtonVariant, string> = {
     'border-transparent bg-[var(--default)] text-[var(--default-foreground)] hover:bg-[var(--default-hover)]',
   soft:
     'border-transparent bg-[#14C3FF]/12 text-[#006B99] hover:bg-[#14C3FF]/20 dark:text-[#14C3FF]',
-  outline:
-    'border-[var(--merach-gray-3)] bg-transparent text-[var(--foreground)] hover:border-black/45 hover:bg-black/[0.03] dark:hover:border-white/40 dark:hover:bg-white/[0.06]',
+  outline: 'border-black bg-white text-black',
   ghost:
     'border-transparent bg-transparent text-[var(--foreground)] hover:bg-[var(--default)]',
   // WCAG AA 4.98:1 警示红 (#D32F2F + 纯白文字)
@@ -116,12 +113,11 @@ export const Button: React.FC<MerachButtonProps> = ({
       type={type}
       disabled={isDisabled}
       aria-busy={loading || undefined}
-      data-v3-tone={preset ? variant : undefined}
+      data-v3-tone={variant}
       className={cn(
         'relative select-none items-center justify-center border',
         !preset && size !== 'md' && 'whitespace-nowrap font-medium tracking-[-0.02em]',
-        'transition-[opacity,background-color,border-color,transform] duration-200 ease-out',
-        (!preset || (variant !== 'primary' && variant !== 'white')) && 'active:scale-[0.98]',
+        'motion-safe:transition-[opacity,background-color,border-color,color] motion-safe:duration-200 ease-out',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14C3FF]',
         preset === 'nav' ? 'mv3-store-tool' : preset ? 'mv3-cta mv3-cta-' + preset : SIZE_CLASSES[size],
         !preset && (shape === 'pill' ? 'rounded-[var(--merach-radius-pill)]'

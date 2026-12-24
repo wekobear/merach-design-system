@@ -142,7 +142,7 @@ export const MERACH_SIDEBAR: SidebarGroup[] = [
         interactiveDemo: 'typography',
         description: '全端采用开源无衬线字体 Inter（OFL 1.1 免费商用），定义 5 档字重、9 阶字号标尺、负字距标题规则及运动数据等宽数字规范。',
       },
-      { id: 'atom-layout', label: 'Layout 布局', enName: 'Layout', cnName: '布局 / 栅栏 / 断点 / 间距', icon: 'columns', layer: 'atoms', status: 'review', figmaNodeId: '1-36530', interactiveDemo: 'layout', description: '手机以 390px 为基准，常规内容宽 358px。桌面以 1920px 为基准，常规内容宽 1440px。间距采用 4px 网格。' },
+      { id: 'atom-layout', label: 'Layout 布局', enName: 'Layout', cnName: '布局 / 栅栏 / 断点 / 间距', icon: 'columns', layer: 'atoms', status: 'review', figmaNodeId: '1-36530', interactiveDemo: 'layout', description: '切换 MO 390、PC 1440 和 PC 1920，比较四档净距、内容宽度与页边距。' },
       { id: 'atom-radius', label: 'Radius 圆角', enName: 'Radius', cnName: '圆角', icon: 'corner', layer: 'atoms', status: 'review', figmaNodeId: '1-64289', interactiveDemo: 'radius', description: '按使用场景选择圆角。首屏、套餐和品牌使用 6px，场景与 App 使用 4px，订阅使用 8px。' },
       { id: 'atom-icon', label: 'Icon 图标', enName: 'Icon', cnName: '图标', icon: 'shapes', layer: 'atoms', status: 'review', interactiveDemo: 'icon', figmaNodeId: '1-168953', description: '导航、翻页图标的尺寸与触控范围。' },
       { id: 'atom-effects', label: 'Effects 效果', enName: 'Effects', cnName: '效果样式（投影/模糊等）', icon: 'sparkles', layer: 'atoms', status: 'review', figmaNodeId: '1-329211', interactiveDemo: 'effects', description: '分段切换、方形翻页、卡片悬停与键盘焦点反馈。保留各组件的独立状态。' },
@@ -161,8 +161,8 @@ export const MERACH_SIDEBAR: SidebarGroup[] = [
         title: '通用按钮',
         defaultOpen: true,
         items: [
-          { id: 'mol-button', label: 'Button 按钮', enName: 'Button', cnName: '按钮', layer: 'molecules', subGroup: '通用按钮', status: 'review', figmaNodeId: '2-186726', interactiveDemo: 'button', description: '默认 md 按钮在手机端高 38px，桌面端高 44px，两端圆角均为 6px。下方可试用八种场景预设。' },
-          { id: 'mol-link', label: 'Link 超链接', enName: 'Link', cnName: '超链接', layer: 'molecules', subGroup: '通用按钮', status: 'review', figmaNodeId: '4-395013', interactiveDemo: 'link', description: 'App 下载入口、正文链接与新窗口外链。' },
+          { id: 'mol-button', label: 'Button 按钮', enName: 'Button', cnName: '按钮', layer: 'molecules', subGroup: '通用按钮', status: 'review', figmaNodeId: '2-186726', interactiveDemo: 'button', description: '默认 md 按钮在手机端高 38px，桌面端高 44px，两端圆角均为 6px。可试用商详正文、吸底和首屏等十种场景。' },
+          { id: 'mol-link', label: 'Link 超链接', enName: 'Link', cnName: '超链接', layer: 'molecules', subGroup: '通用按钮', status: 'review', figmaNodeId: '4-395013', interactiveDemo: 'link', description: '首屏跳转、App 下载入口、正文链接与新窗口外链。' },
           { id: 'mol-empty', label: 'Empty 空状态', enName: 'Empty', cnName: '空状态', layer: 'molecules', subGroup: '通用按钮', status: 'review', figmaNodeId: '7-583112', interactiveDemo: 'empty', description: '无数据、搜索为空或初始引导场景的占位展示。' },
         ],
       },
@@ -230,7 +230,7 @@ export const MERACH_SIDEBAR: SidebarGroup[] = [
         title: '通知反馈',
         defaultOpen: false,
         items: [
-          { id: 'mol-dialog', label: 'Dialog 弹窗', enName: 'Dialog', cnName: '弹窗', layer: 'molecules', subGroup: '通知反馈', status: 'review', figmaNodeId: '7-596773', interactiveDemo: 'dialog', description: '商城底部抽屉与居中弹窗，支持确认、取消与焦点返回。' },
+          { id: 'mol-dialog', label: 'Dialog 弹窗', enName: 'Dialog', cnName: '弹窗', layer: 'molecules', subGroup: '通知反馈', status: 'review', figmaNodeId: '7-596773', interactiveDemo: 'dialog', description: '配件居中弹窗与套餐底部抽屉，支持确认、取消与焦点返回。' },
           { id: 'mol-message', label: 'Message 全局提示', enName: 'Message', cnName: '全局提示', layer: 'molecules', subGroup: '通知反馈', status: 'review', figmaNodeId: '7-611613', interactiveDemo: 'message' },
           { id: 'mol-notification', label: 'Notification 消息通知框', enName: 'Notification', cnName: '消息通知框', layer: 'molecules', subGroup: '通知反馈', status: 'review', figmaNodeId: '7-611614', interactiveDemo: 'notification' },
           { id: 'mol-popover', label: 'Popover 气泡卡片', enName: 'Popover', cnName: '气泡卡片', layer: 'molecules', subGroup: '通知反馈', status: 'review', figmaNodeId: '7-583355', interactiveDemo: 'popover' },

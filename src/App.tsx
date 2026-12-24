@@ -487,8 +487,8 @@ export function App() {
         </aside>
 
         {/* Center Article Area */}
-        <main className="min-w-0 flex-1 px-5 pb-24 pt-8 sm:px-10 lg:px-14 lg:pt-[76px]">
-          <article className="mx-auto max-w-[760px]">
+        <main className={`min-w-0 flex-1 px-5 pb-24 pt-8 sm:px-10 lg:pt-[76px] ${activeId === 'mol-button' ? 'lg:px-6' : 'lg:px-14'}`}>
+          <article className={activeId === 'mol-button' ? 'mx-auto max-w-[876px]' : 'mx-auto max-w-[760px]'}>
             {activeId === 'intro' && (
               <>
                 {/* Title Row with Copy Prompt Split Button + Prev/Next */}
@@ -997,11 +997,10 @@ export function App() {
             )}
 
             {activeItem && activeItem.layer !== 'getting-started' && (
-              <ExampleViewport platform={platform}>
+              <ExampleViewport platform={platform} onChange={setPlatform}>
                 <CatalogItemDetail
                   item={activeItem}
                   onNavigate={navigateTo}
-                  onPlatformChange={setPlatform}
                   accent={accent}
                   onSelectAccent={setAccent}
                   dark={darkMode}

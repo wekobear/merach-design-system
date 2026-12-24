@@ -7,6 +7,7 @@
 .mv3-demo #awards { padding-block: var(--merach-v3-section); }
 .mv3-bag-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 20px; }
 .mv3-bag-row > span { flex: 1 1 120px; }
+.mv3-bag-row, .mv3-dialog-body [role="status"] { font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) {
   html:has(.mv3-demo) { scroll-behavior: auto; }
 }
@@ -15,7 +16,6 @@
 }
 
 .mv3-devices { --merach-v3-app-base: #d8e8fd; }
-#smart-connectivity .mv3-card-header { padding-top: 12px; }
 .mv3-devices {
   position: relative;
   overflow: hidden;
@@ -80,11 +80,11 @@
 .mv3-card-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .mv3-categories .mv3-heading { width: calc-size(fit-content, round(up, size, 1px)); color: var(--merach-v3-ink); }
 .mv3-categories .mv3-card-header { margin-bottom: 24px; }
-.mv3-moments { padding-top: var(--merach-v3-section); }
+.mv3-moments { padding-top: var(--merach-space-large); }
 .mv3-moments .mv3-heading { text-transform: capitalize; color: var(--merach-v3-heading); }
 .mv3-moments .mv3-space-tabs { margin: 28px 0 48px; }
-.mv3-values { padding-bottom: var(--merach-v3-section); }
-.mv3-reviews, .mv3-guides { padding-block: var(--merach-v3-section); }
+.mv3-values { padding-bottom: var(--merach-space-default); }
+.mv3-reviews, .mv3-guides { padding-block: var(--merach-space-default); }
 .mv3-discounts .mv3-card-header { min-height: round(90 * var(--merach-v3-unit), 1px); }
 .mv3-values .mv3-heading, .mv3-guides .mv3-heading, .mv3-reviews .mv3-card-header, .mv3-discounts .mv3-card-header { margin-bottom: 48px; }
 
@@ -137,7 +137,6 @@
   .mv3-categories .mv3-heading { font-size: 28px; }
 }
 @media (max-width: 767px) {
-  .mv3-categories { padding-bottom: 0; }
   .mv3-categories .mv3-heading { max-width: 306px; line-height: 33px; }
   .mv3-card-header { flex-direction: column; align-items: flex-start; }
   .mv3-categories .mv3-card-header { margin-bottom: 16px; }
@@ -147,7 +146,7 @@
   .mv3-guides .mv3-heading { max-width: 273px; }
   .mv3-values .mv3-heading, .mv3-guides .mv3-heading, .mv3-reviews .mv3-card-header, .mv3-discounts .mv3-card-header { margin-bottom: 24px; }
   .mv3-reviews { padding-bottom: 0; }
-  .mv3-discounts { padding-top: var(--merach-v3-section); }
+  .mv3-discounts { padding-top: var(--merach-space-default); }
   .mv3-discounts .mv3-card-header { min-height: 0; }
   .mv3-discounts .mv3-cta-app { display: none; }
   .mv3-outdoor { --photo-x: -31%; --photo-y: -14.4%; --photo-width: 141.2%; --photo-height: 81.9%; }
@@ -170,7 +169,7 @@
 }
 .mv3-system-demo .mv3-hotspot-detail p { text-transform: capitalize; }
 .mv3-bundle-demo {
-  padding-top: var(--merach-v3-block);
+  padding-top: var(--merach-space-small);
   background: linear-gradient(var(--merach-v3-ice), var(--merach-white));
 }
 
@@ -191,5 +190,5 @@
     top: round(-137%, 1px);
     left: calc(round(27%, 1px) - round(var(--stage-height) * 1310 / 629, 1px));
   }
-  .mv3-bundle-demo { padding-top: var(--merach-v3-section); background: var(--merach-v3-ice); }
+  .mv3-bundle-demo { background: var(--merach-v3-ice); }
 }

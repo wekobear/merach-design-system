@@ -17,7 +17,7 @@ export interface MerachInputProps
   /** @default "md" */
   size?: MerachSize;
   /**
-   * `default` = 4px crisp field; `pill` = 200px capsule.
+   * `default` = 4px standalone control, 8px inside Form; `pill` = 200px capsule.
    * @default "default"
    */
   shape?: MerachInputShape;
@@ -128,7 +128,7 @@ export const Input: React.FC<MerachInputProps> = ({
             'border',
             shape === 'pill'
               ? 'rounded-[200px] bg-[var(--merach-gray-1)] px-4'
-              : 'rounded-[4px] bg-[var(--surface)] px-3',
+              : 'rounded-[var(--field-radius)] bg-[var(--surface)] px-3',
             STATUS_RING[status],
             readOnly && 'bg-[var(--default)]',
           ),

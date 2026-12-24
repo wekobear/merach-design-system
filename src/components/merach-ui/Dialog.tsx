@@ -6,9 +6,9 @@ import { Button } from './Button';
 export type MerachDialogPosition = 'center' | 'bottom';
 
 export interface MerachDialogProps extends MerachCommonProps {
-  /** Storefront detail, menu and search panel. */
-  preset?: 'store';
-  /** With preset="store", bottom becomes a full-width sheet on phones. Desktop stays centered. */
+  /** Accessory details stay centered. Bundle selection defaults to a mobile sheet. */
+  preset?: 'store' | 'accessory' | 'bundle';
+  /** Bottom becomes a full-width sheet on phones. Desktop stays centered. */
   position?: MerachDialogPosition;
   /** Accessible name of the corner close button. */
   closeLabel?: string;
@@ -41,9 +41,9 @@ export interface MerachDialogProps extends MerachCommonProps {
 export const Dialog: React.FC<MerachDialogProps> = ({
   open,
   preset,
-  position = 'center',
+  position = preset === 'bundle' ? 'bottom' : 'center',
   closeLabel = '关闭',
-  showActions = true,
+  showActions = preset !== 'bundle',
   onClose,
   title,
   description,
@@ -57,7 +57,7 @@ export const Dialog: React.FC<MerachDialogProps> = ({
   className,
   style,
 }) => {
-  const store = preset === 'store';
+  const store = preset != null;
   const titleId = useId();
   const descriptionId = useId();
   const hasTitle = title != null && title !== '';
@@ -72,12 +72,14 @@ export const Dialog: React.FC<MerachDialogProps> = ({
       aria-describedby={hasDescription ? descriptionId : undefined}
       className={cn('fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none items-center justify-center bg-transparent open:flex backdrop:bg-black/50',
         store ? 'mv3-dialog-root' : 'p-4 backdrop:backdrop-blur-[4px]',
-        store && position === 'bottom' && 'mv3-dialog-sheet')}
+        store && preset !== 'accessory' && position === 'bottom' && 'mv3-dialog-sheet')}
     >
       <div
         className={cn(
           'relative w-full overflow-y-auto overscroll-contain rounded-[var(--merach-radius-modal)]',
           store ? 'mv3-dialog' : 'max-h-full max-w-[520px] bg-[var(--overlay)] p-6 shadow-[var(--merach-shadow-modal)]',
+          preset === 'accessory' && 'mv3-dialog-accessory',
+          preset === 'bundle' && 'mv3-dialog-bundle',
           'motion-safe:animate-[merach-zoom-in_160ms_cubic-bezier(0.22,1,0.36,1)]',
           className,
         )}

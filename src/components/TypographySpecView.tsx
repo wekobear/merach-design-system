@@ -213,7 +213,7 @@ html {
             <p className="mt-5 text-[18px] leading-relaxed tracking-[-0.015em] text-[var(--foreground)]/85">
               ABCDEFGHIJKLMNOPQRSTUVWXYZ · abcdefghijklmnopqrstuvwxyz
               <br />
-              <span className="tabular-nums">0123456789 · ¥2,999.00 · 4X · 95% · 00:45:18</span>
+              <span className="tabular-nums">金额 ¥2,999.00 · 数量 4 · 倒计时 <span role="timer">00:45:18</span> · tabular-nums</span>
             </p>
           </div>
 

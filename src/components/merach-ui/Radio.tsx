@@ -133,7 +133,7 @@ export const Radio: React.FC<MerachRadioProps> = ({ value, children, tierLabel, 
   return (
     <label
       className={cn(
-        tier ? 'mv3-bundle-tier' : bundle ? 'mv3-bundle-option' : 'inline-flex min-h-6 items-center gap-2',
+        tier ? 'mv3-bundle-tier' : bundle ? 'mv3-bundle-option' : 'inline-flex min-h-11 min-w-11 items-center gap-2',
         isDisabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer',
         className,
       )}
