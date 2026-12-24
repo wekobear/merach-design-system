@@ -33,6 +33,33 @@ async function testPropsDisclosure(root) {
   await region.waitFor({state:'hidden'});
 }
 
+async function testUsageExamples(page) {
+  const blocks = page.locator('main details').filter({hasText:'用法示例 · TSX'});
+  const states = () => blocks.evaluateAll(items => items.map(item => item.open));
+  assert.deepEqual(await states(), [false, false]);
+  assert.equal(await blocks.getByRole('button', {name:'复制'}).count(), 0);
+  // Keep the automated suite from replacing the user's clipboard.
+  await page.evaluate(() => {
+    navigator.clipboard.writeText = async text => { window.copiedCode = text; };
+  });
+  await blocks.first().locator('summary').click();
+  assert.deepEqual(await states(), [true, false]);
+  await blocks.last().locator('summary').press('Enter');
+  for (const block of await blocks.all()) {
+    const code = block.locator('pre code');
+    await code.waitFor();
+    await block.getByRole('button', {name:'复制'}).click();
+    await block.getByText('已复制', {exact:true}).waitFor();
+    assert.equal(await page.evaluate(() => window.copiedCode), await code.textContent());
+    assert.deepEqual(await states(), [true, true]);
+  }
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), page.viewportSize().width);
+  await blocks.first().locator('summary').press('Space');
+  assert.deepEqual(await states(), [false, true]);
+  await blocks.last().locator('summary').click();
+  assert.deepEqual(await states(), [false, false]);
+}
+
 async function testButtonStates(page, sample) {
   const appearance = button => button.evaluate(el => {
     const style = getComputedStyle(el);
@@ -315,6 +342,7 @@ export async function testComponents({ open, capture, css, measure }) {
     if (id !== 'atom-colors') await choose(page, '手机 390');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390,id);
     if (id === 'mol-tabs') assert.deepEqual(await measure(page.locator('.mv3-segments-scene')), [315,49]);
+    if (id === 'mol-input-field') await testUsageExamples(page);
     if (id === 'mol-radio') {
       assert.deepEqual(await measure(page.locator('.mv3-bundle-tiers')), [326,124]);
       assert.deepEqual(await measure(page.locator('.mv3-bundle-option').first()),[358,76]);

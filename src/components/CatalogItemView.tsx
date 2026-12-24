@@ -23,6 +23,7 @@ import { DOCS_ORGANISMS_B } from './docs/MerachDocsOrganismsB';
 import type { AccentKey } from '../data/navigation';
 import { ViewportToolbar } from './docs/ExampleViewport';
 import { IconSpecView, MaterialSpecView } from './docs/V3VisualAssets';
+import { Empty } from './merach-ui/Empty';
 
 /** Doc keys served by the Merach UI component library playground. */
 const COMPONENT_DOC_KEYS = new Set<string>(MERACH_DOC_KEYS);
@@ -264,6 +265,7 @@ export const CatalogItemDetail: React.FC<CatalogItemDetailProps> = ({
   const idx = CATALOG_ITEMS.findIndex((i) => i.id === item.id);
   const prevItem = idx > 0 ? CATALOG_ITEMS[idx - 1] : null;
   const nextItem = idx >= 0 && idx < CATALOG_ITEMS.length - 1 ? CATALOG_ITEMS[idx + 1] : null;
+  const isDocumentedOnly = item.status === 'documented' && !item.interactiveDemo;
 
   const hasPreview = [
     'button', 'link', 'rate', 'avatar', 'badge', 'input-number', 'dialog', 'search', 'alert', 'tabs', 'radio', 'input', 'price', 'tag', 'CarouselControls', 'SubscribeForm',
@@ -282,9 +284,9 @@ export const CatalogItemDetail: React.FC<CatalogItemDetailProps> = ({
             onClick={() => onNavigate('components')}
             className="cursor-pointer hover:text-[var(--foreground)]"
           >
-            {LAYER_LABELS[item.layer]}
+            {isDocumentedOnly ? '组件总览' : LAYER_LABELS[item.layer]}
           </button>
-          {item.subGroup && (
+          {!isDocumentedOnly && item.subGroup && (
             <>
               <span>/</span>
               <span>{item.subGroup}</span>
@@ -293,7 +295,7 @@ export const CatalogItemDetail: React.FC<CatalogItemDetailProps> = ({
         </div>
 
         <div className="flex items-center gap-2">
-          {(item.figmaNodeId || item.figmaUrl) && (
+          {!isDocumentedOnly && (item.figmaNodeId || item.figmaUrl) && (
             <a
               href={getFigmaUrl(item.figmaNodeId, item.figmaUrl)}
               target="_blank"
@@ -339,12 +341,14 @@ export const CatalogItemDetail: React.FC<CatalogItemDetailProps> = ({
           <h1 className="text-[30px] font-semibold tracking-[-0.022em] text-[var(--foreground)]">
             {item.label}
           </h1>
-          <StatusBadge status={item.status} />
+          {!isDocumentedOnly && <StatusBadge status={item.status} />}
         </div>
-        <p className="mt-2.5 text-[15.5px] leading-relaxed text-[var(--muted)]">
-          {item.description ||
-            `Merach Design System ${LAYER_LABELS[item.layer]}${item.subGroup ? ` · ${item.subGroup}` : ''} 规范组件，对应 Figma 节点 ${item.figmaNodeId || '-'}。`}
-        </p>
+        {!isDocumentedOnly && (
+          <p className="mt-2.5 text-[15.5px] leading-relaxed text-[var(--muted)]">
+            {item.description ||
+              `Merach Design System ${LAYER_LABELS[item.layer]}${item.subGroup ? ` · ${item.subGroup}` : ''} 规范组件，对应 Figma 节点 ${item.figmaNodeId || '-'}。`}
+          </p>
+        )}
         {hasPreview && <ViewportToolbar />}
       </div>
 
@@ -383,61 +387,9 @@ export const CatalogItemDetail: React.FC<CatalogItemDetailProps> = ({
         React.createElement(EXTENDED_DOCS[item.interactiveDemo])
       ) : item.interactiveDemo ? (
         <ComponentShowcase focusSection={item.interactiveDemo} hideHeader />
-      ) : (
-        <section className="hero-surface rounded-[16px] p-6 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--separator)] pb-4">
-            <div>
-              <h2 className="text-[15px] font-semibold text-[var(--foreground)]">规范画布与交付清单</h2>
-              <p className="mt-0.5 text-[13px] text-[var(--muted)]">
-                可直接同步 Figma 节点视觉与交互变体至此组件文档页
-              </p>
-            </div>
-            {item.figmaNodeId && (
-              <span className="rounded-md bg-[var(--background)] px-2.5 py-1 font-mono text-[12px] text-[var(--muted)]">
-                node-id={item.figmaNodeId}
-              </span>
-            )}
-          </div>
-
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div className="rounded-[12px] bg-[var(--background)] p-4">
-              <div className="text-[11.5px] text-[var(--muted)]">所属层级</div>
-              <div className="mt-1 text-[14px] font-semibold text-[var(--foreground)]">
-                {LAYER_LABELS[item.layer]}
-              </div>
-            </div>
-            <div className="rounded-[12px] bg-[var(--background)] p-4">
-              <div className="text-[11.5px] text-[var(--muted)]">分类归属</div>
-              <div className="mt-1 text-[14px] font-semibold text-[var(--foreground)]">
-                {item.subGroup || '基础规范'}
-              </div>
-            </div>
-            <div className="rounded-[12px] bg-[var(--background)] p-4">
-              <div className="text-[11.5px] text-[var(--muted)]">当前状态</div>
-              <div className="mt-1.5">
-                <StatusBadge status={item.status} />
-              </div>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[12px] border border-dashed border-[var(--border)] bg-[var(--background)]/60 p-5">
-            <div className="text-[13.5px] text-[var(--muted)]">
-              该组件已按 Merach Design System 目录归档，后续提供 Figma 细化节点即可一键生成交互代码演示。
-            </div>
-            {item.figmaNodeId && (
-              <a
-                href={getFigmaUrl(item.figmaNodeId)}
-                target="_blank"
-                rel="noreferrer"
-                className="hero-pressable inline-flex items-center gap-1.5 rounded-full bg-[var(--foreground)] px-4 py-2 text-[12.5px] font-medium text-[var(--background)]"
-              >
-                <span>在 Figma 中查看</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
-            )}
-          </div>
-        </section>
-      )}
+      ) : isDocumentedOnly ? (
+        <Empty title="待补充" />
+      ) : null}
 
       {/* Prev / Next Bottom Nav */}
       <div className="flex items-center justify-between gap-4 border-t border-[var(--separator)] pt-6">

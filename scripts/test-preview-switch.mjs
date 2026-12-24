@@ -61,9 +61,27 @@ export async function testPreviewSwitch(page, base, screenshots) {
     assert.deepEqual(gaps, phone ? [0,24,32,64] : [0,48,64,width === 1440 ? 72 : 96]);
     const simulated = Number(await page.getByRole('slider', {name:'模拟视口宽度'}).inputValue());
     assert.equal(simulated, phone ? 390 : width);
+    const columns = phone ? 4 : 12;
+    const grid = page.getByRole('group', {name:'布局栅格'});
+    const tracks = await grid.evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').map(parseFloat));
+    assert.equal(tracks.length, columns);
+    assert.ok(Math.min(...tracks) > 0 && Math.max(...tracks) - Math.min(...tracks) < 1);
+    assert.deepEqual(await grid.locator(':scope > *').allTextContents(), Array.from({length:columns}, (_,i) => String(i + 1)));
+    assert.ok(await page.getByRole('heading', {name:'页面留白与 ' + columns + ' 列栅格'}).isVisible());
+    assert.ok(await page.getByText('内容区 ' + columns + ' 等分', {exact:true}).isVisible());
+    const tokens = page.locator('main details:last-child').filter({hasText:'三端间距与布局 CSS Tokens'});
+    const summary = tokens.locator('summary');
+    assert.equal(await tokens.evaluate(el => el.open), false);
+    await summary.click();
+    assert.equal(await tokens.locator('tbody tr:visible').count(), 9);
+    assert.equal(await tokens.getByRole('button').count(), 9);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+    await summary.press('Enter');
+    assert.equal(await tokens.evaluate(el => el.open), false);
+    await grid.scrollIntoViewIfNeeded();
     if (phase !== 'return') await capture('layout-' + phase);
     await verifyTouchTarget(page.getByRole('button', { name: '1920 Max' }));
-    return {simulated, gaps};
+    return {simulated, gaps, columns};
   });
 
   await visit('mol-button', '#button-preview button', async (phone, phase) => {

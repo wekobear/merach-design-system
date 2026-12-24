@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useExamplePhone, useExampleViewport } from './docs/ExampleViewport';
 import { Check, ChevronRight, Copy, Layers, Maximize2, Monitor, Smartphone, Sparkles, Tablet } from 'lucide-react';
 import { Button, CarouselControls, SubscribeForm, Tabs, Tag } from '@/components/merach-ui';
+import { ReferenceTable } from './MerachComponentDocs';
 
 /* ==========================================================================
  * Merach foundations and responsive homepage V3 examples.
@@ -138,11 +139,11 @@ export const RadiusSpecView: React.FC = () => {
 };
 
 const BREAKPOINTS = [
-  { tier: '宽屏', range: '≥ 1920px', cols: '内容区上限 1440px', pad: '1920 时为 240px', note: '卡片间隔 20px' },
-  { tier: '桌面', range: '1680–1919px', cols: '分类五列', pad: '约 12.5%，按 4px 取整', note: '卡片间隔 20px' },
-  { tier: '紧凑桌面', range: '1280–1679px', cols: '分类五列', pad: '按宽度计算', note: '卡片间隔 16px' },
-  { tier: '平板', range: '768–1279px', cols: '分类五列', pad: '最小 24px', note: '卡片间隔 12px' },
-  { tier: '手机', range: '≤ 767px', cols: '单列与横滑', pad: '16px', note: '390px 下分类分三页' },
+  { tier: '宽屏', range: '≥ 1920px', cols: 12, pad: '1920 时为 240px，内容区上限 1440px', gap: 20 },
+  { tier: '桌面', range: '1680–1919px', cols: 12, pad: '约 12.5%，按 4px 取整', gap: 20 },
+  { tier: '紧凑桌面', range: '1280–1679px', cols: 12, pad: '按宽度计算', gap: 16 },
+  { tier: '平板', range: '768–1279px', cols: 12, pad: '最小 24px', gap: 12 },
+  { tier: '手机', range: '≤ 767px', cols: 4, pad: '16px', gap: 12 },
 ] as const;
 
 const SPACING = [
@@ -176,9 +177,7 @@ export const LayoutSpecView: React.FC = () => {
   const computedPad = viewport <= 767 ? 16 : Math.max(24,
     Math.round(Math.min(viewport / 8, viewport * .3 - 252) / 4) * 4,
     Math.ceil((viewport / 2 - 720) / 4) * 4);
-  const computedGap = viewport < 1280 ? 12 : viewport < 1680 ? 16 : 20;
-  const cols = viewport < 768 ? 1 : 5;
-  const tierName = BREAKPOINTS[viewport < 768 ? 4 : viewport < 1280 ? 3 : viewport < 1680 ? 2 : viewport < 1920 ? 1 : 0].tier;
+  const { tier, cols, gap } = BREAKPOINTS[viewport < 768 ? 4 : viewport < 1280 ? 3 : viewport < 1680 ? 2 : viewport < 1920 ? 1 : 0];
 
   return (
     <div className="space-y-6">
@@ -211,7 +210,7 @@ export const LayoutSpecView: React.FC = () => {
               <span>网格 · 8px 排布 / 4px 微调</span>
             </div>
             <h2 className="mt-2 text-[17px] font-semibold tracking-[-0.02em] text-[var(--foreground)]">
-              页面留白与内容宽度
+              页面留白与 {cols} 列栅格
             </h2>
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
@@ -256,7 +255,7 @@ export const LayoutSpecView: React.FC = () => {
           <span className="rounded-[4px] bg-black px-2.5 py-0.5 font-mono text-[12.5px] font-semibold text-white tabular-nums dark:bg-white dark:text-black">
             {viewport}px
           </span>
-          <span className="text-[12px] font-medium text-[#0077A8] dark:text-[#14C3FF]">{tierName}</span>
+          <span className="text-[12px] font-medium text-[#0077A8] dark:text-[#14C3FF]">{tier}</span>
         </div>
 
         {/* Live Metrics */}
@@ -265,7 +264,7 @@ export const LayoutSpecView: React.FC = () => {
             { label: '内容宽度', value: `${viewport - 2 * computedPad}px` },
             { label: '左右安全边距', value: `${computedPad}px` },
             { label: '默认模块净距', value: `${SPACING[2][column]}px` },
-            { label: '列间距 Gap', value: `${computedGap}px` },
+            { label: '列间距 Gap', value: `${gap}px` },
           ].map((m) => (
             <div key={m.label} className="rounded-[6px] bg-[var(--background)] p-3.5">
               <div className="text-[11.5px] text-[var(--muted)]">{m.label}</div>
@@ -280,14 +279,16 @@ export const LayoutSpecView: React.FC = () => {
         <div className="rounded-[6px] border border-[var(--merach-gray-3)]/70 bg-[var(--background)] p-3">
           <div className="mb-2 flex items-center justify-between text-[11px] text-[var(--muted)] tabular-nums">
             <span>安全边距 {computedPad}px</span>
-            <span>{cols === 1 ? "单列内容" : "分类五列"}</span>
+            <span>内容区 {cols} 等分</span>
             <span>安全边距 {computedPad}px</span>
           </div>
           <div
+            role="group"
+            aria-label="布局栅格"
             className="grid h-16 transition-all"
             style={{
               gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
-              gap: `${computedGap / viewport * 100}%`,
+              gap: `${gap / viewport * 100}%`,
               paddingInline: `${computedPad / viewport * 100}%`,
             }}
           >
@@ -306,17 +307,17 @@ export const LayoutSpecView: React.FC = () => {
       {/* 5 Breakpoints Table */}
       <section className="hero-surface overflow-hidden rounded-[6px] border border-[var(--merach-gray-3)]/70">
         <div className="border-b border-[var(--separator)] px-5 py-4">
-          <h3 className="text-[14.5px] font-semibold text-[var(--foreground)]">三端基准下的列宽与页边距细分</h3>
+          <h3 className="text-[14.5px] font-semibold text-[var(--foreground)]">三端基准下的栅格与页边距</h3>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[600px] text-left text-[12.5px]">
+          <table className="w-full min-w-[600px] whitespace-nowrap text-left text-[12.5px]">
             <thead>
               <tr className="border-b border-[var(--separator)] text-[var(--muted)]">
                 <th className="px-5 py-2.5 font-medium">档位</th>
                 <th className="px-5 py-2.5 font-medium">视口区间</th>
-                <th className="px-5 py-2.5 font-medium">栅格策略</th>
+                <th className="px-5 py-2.5 font-medium">栅格列数</th>
                 <th className="px-5 py-2.5 font-medium">左右边距</th>
-                <th className="px-5 py-2.5 font-medium">说明</th>
+                <th className="px-5 py-2.5 font-medium">列间距</th>
               </tr>
             </thead>
             <tbody>
@@ -326,9 +327,9 @@ export const LayoutSpecView: React.FC = () => {
                   <td className="px-5 py-3 font-mono text-[11.5px] tabular-nums text-[#0077A8] dark:text-[#14C3FF]">
                     {bp.range}
                   </td>
-                  <td className="px-5 py-3 text-[var(--foreground)]/85">{bp.cols}</td>
+                  <td className="px-5 py-3 text-[var(--foreground)]/85">{bp.cols} 列</td>
                   <td className="px-5 py-3 font-mono text-[11.5px] text-[var(--muted)]">{bp.pad}</td>
-                  <td className="px-5 py-3 text-[var(--muted)]">{bp.note}</td>
+                  <td className="px-5 py-3 text-[var(--muted)]">{bp.gap}px</td>
                 </tr>
               ))}
             </tbody>
@@ -337,37 +338,30 @@ export const LayoutSpecView: React.FC = () => {
       </section>
 
       {/* Fluid Rhythm Tokens */}
-      <section className="hero-surface overflow-hidden rounded-[6px] border border-[var(--merach-gray-3)]/70">
-        <div className="border-b border-[var(--separator)] px-5 py-4">
-          <h3 className="text-[14.5px] font-semibold text-[var(--foreground)]">三端间距与布局 CSS Tokens</h3>
-        </div>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[560px] text-left text-[12.5px]">
-            <thead>
-              <tr className="border-b border-[var(--separator)] text-[var(--muted)]">
-                <th className="px-5 py-2.5 font-medium">Token</th>
-                <th className="px-5 py-2.5 font-medium">MO 390</th>
-                <th className="px-5 py-2.5 font-medium">PC 1440</th>
-                <th className="px-5 py-2.5 font-medium">PC 1920</th>
-                <th className="px-5 py-2.5 font-medium">用途</th>
-              </tr>
-            </thead>
-            <tbody>
-              {RHYTHM_TOKENS.map((t) => (
-                <tr key={t.token} className="border-b border-[var(--separator)] last:border-b-0">
-                  <td className="px-5 py-2.5">
-                    <CopyChip value={`var(${t.token})`} label={t.token} />
-                  </td>
-                  <td className="px-5 py-2.5 font-mono text-[11.5px] text-[#0077A8] dark:text-[#14C3FF]">{t.phone}px</td>
-                  <td className="px-5 py-2.5 font-mono text-[12px] tabular-nums text-[var(--foreground)]">{t.compact}px</td>
-                  <td className="px-5 py-2.5 font-mono text-[12px] tabular-nums text-[var(--foreground)]">{t.desktop}px</td>
-                  <td className="px-5 py-2.5 text-[var(--muted)]">{t.desc}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
+      <ReferenceTable title="三端间距与布局 CSS Tokens" count={RHYTHM_TOKENS.length} regionLabel="布局 CSS Tokens">
+        <thead>
+          <tr className="border-b border-[var(--separator)] text-[var(--muted)]">
+            <th className="px-5 py-2.5 font-medium">Token</th>
+            <th className="px-5 py-2.5 font-medium">MO 390</th>
+            <th className="px-5 py-2.5 font-medium">PC 1440</th>
+            <th className="px-5 py-2.5 font-medium">PC 1920</th>
+            <th className="px-5 py-2.5 font-medium">用途</th>
+          </tr>
+        </thead>
+        <tbody>
+          {RHYTHM_TOKENS.map((t) => (
+            <tr key={t.token} className="border-b border-[var(--separator)] last:border-b-0">
+              <td className="px-5 py-2.5">
+                <CopyChip value={`var(${t.token})`} label={t.token} />
+              </td>
+              <td className="px-5 py-2.5 font-mono text-[11.5px] text-[#0077A8] dark:text-[#14C3FF]">{t.phone}px</td>
+              <td className="px-5 py-2.5 font-mono text-[12px] tabular-nums text-[var(--foreground)]">{t.compact}px</td>
+              <td className="px-5 py-2.5 font-mono text-[12px] tabular-nums text-[var(--foreground)]">{t.desktop}px</td>
+              <td className="px-5 py-2.5 text-[var(--muted)]">{t.desc}</td>
+            </tr>
+          ))}
+        </tbody>
+      </ReferenceTable>
     </div>
   );
 };

@@ -160,43 +160,66 @@ export function Segmented<T extends string>({
   );
 }
 
-export const PropsTable: React.FC<{ rows: ApiRow[]; label?: string }> = ({ rows, label }) => (
+const ReferenceDisclosure: React.FC<{
+  title: string;
+  count?: number;
+  children: ReactNode;
+}> = ({ title, count, children }) => (
   <details className="hero-surface group min-w-0 overflow-hidden rounded-[6px] border border-[var(--merach-gray-3)]/70">
     <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 px-5 py-4 text-[var(--foreground)] hover:bg-[var(--default)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--merach-v3-focus)] [&::-webkit-details-marker]:hidden">
       <span className="flex flex-1 flex-wrap items-center gap-x-2 gap-y-1">
-        <span className="text-sm font-semibold">{label}开发参数（Props API）</span>
-        <span className="rounded-full bg-[var(--default)] px-2 py-0.5 text-xs tabular-nums">{rows.length} 项</span>
+        <span className="text-sm font-semibold">{title}</span>
+        {count != null && (
+          <span className="rounded-full bg-[var(--default)] px-2 py-0.5 text-xs tabular-nums">{count} 项</span>
+        )}
         <span className="text-xs text-[var(--muted)]">
           研发与 AI 参考 · <span className="group-open:hidden">点击展开</span><span className="hidden group-open:inline">点击收起</span>
         </span>
       </span>
       <ChevronDown aria-hidden className="size-4 shrink-0 group-open:rotate-180" />
     </summary>
-    <div role="region" aria-label="组件属性" tabIndex={0} className="overflow-x-auto border-t border-[var(--separator)]">
+    {children}
+  </details>
+);
+
+export const ReferenceTable: React.FC<{
+  title: string;
+  count: number;
+  regionLabel: string;
+  children: ReactNode;
+}> = ({ title, count, regionLabel, children }) => (
+  <ReferenceDisclosure title={title} count={count}>
+    <div role="region" aria-label={regionLabel} tabIndex={0} className="overflow-x-auto border-t border-[var(--separator)]">
       <table className="w-full min-w-[560px] text-left text-[12.5px]">
-        <thead>
-          <tr className="border-b border-[var(--separator)] text-[var(--muted)]">
-            <th className="px-5 py-2.5 font-medium">属性</th>
-            <th className="px-5 py-2.5 font-medium">类型</th>
-            <th className="px-5 py-2.5 font-medium">默认值</th>
-            <th className="px-5 py-2.5 font-medium">说明</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.name} className="border-b border-[var(--separator)] last:border-b-0 align-top">
-              <td className="px-5 py-2.5 font-medium text-[var(--foreground)]">{r.name}</td>
-              <td className="px-5 py-2.5 font-mono text-[11.5px] leading-relaxed text-[#0369A1] dark:text-[#14C3FF]">
-                {r.type}
-              </td>
-              <td className="px-5 py-2.5 font-mono text-[11.5px] tabular-nums text-[var(--muted)]">{r.def ?? '—'}</td>
-              <td className="px-5 py-2.5 leading-relaxed text-[var(--muted)]">{r.desc}</td>
-            </tr>
-          ))}
-        </tbody>
+        {children}
       </table>
     </div>
-  </details>
+  </ReferenceDisclosure>
+);
+
+export const PropsTable: React.FC<{ rows: ApiRow[]; label?: string }> = ({ rows, label }) => (
+  <ReferenceTable title={`${label ?? ''}开发参数（Props API）`} count={rows.length} regionLabel="组件属性">
+    <thead>
+      <tr className="border-b border-[var(--separator)] text-[var(--muted)]">
+        <th className="px-5 py-2.5 font-medium">属性</th>
+        <th className="px-5 py-2.5 font-medium">类型</th>
+        <th className="px-5 py-2.5 font-medium">默认值</th>
+        <th className="px-5 py-2.5 font-medium">说明</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr key={r.name} className="border-b border-[var(--separator)] last:border-b-0 align-top">
+          <td className="px-5 py-2.5 font-medium text-[var(--foreground)]">{r.name}</td>
+          <td className="px-5 py-2.5 font-mono text-[11.5px] leading-relaxed text-[#0369A1] dark:text-[#14C3FF]">
+            {r.type}
+          </td>
+          <td className="px-5 py-2.5 font-mono text-[11.5px] tabular-nums text-[var(--muted)]">{r.def ?? '—'}</td>
+          <td className="px-5 py-2.5 leading-relaxed text-[var(--muted)]">{r.desc}</td>
+        </tr>
+      ))}
+    </tbody>
+  </ReferenceTable>
 );
 
 export const CodeBlock: React.FC<{ code: string }> = ({ code }) => {
@@ -221,25 +244,24 @@ export const CodeBlock: React.FC<{ code: string }> = ({ code }) => {
     if (request.current === id) setFeedback({ copied });
   };
   return (
-    <div className="hero-surface relative overflow-hidden rounded-[6px] border border-[var(--merach-gray-3)]/70">
-      <div className="flex items-center justify-between border-b border-[var(--separator)] px-5 py-3">
-        <h3 className="text-[13px] font-semibold text-[var(--foreground)]">用法示例 · TSX</h3>
+    <ReferenceDisclosure title="用法示例 · TSX">
+      <div className="flex items-center justify-end gap-3 border-t border-[var(--separator)] px-5 pt-3">
+        <span role="status" className="text-xs text-[var(--muted)]">
+          {feedback && (feedback.copied ? '已复制' : '复制失败，可手动选择代码复制')}
+        </span>
         <button
           type="button"
           onClick={copy}
-          className="hero-pill inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-[11.5px] font-medium"
+          className="hero-pill inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-medium"
         >
           {feedback?.copied ? <Check className="h-3.5 w-3.5 text-[#066A50] dark:text-[#08D994]" aria-hidden /> : <Copy className="h-3.5 w-3.5" aria-hidden />}
           <span>复制</span>
         </button>
       </div>
-      <span role="status" className={`text-[12px] text-[var(--muted)] ${feedback ? 'block px-5 pt-2' : 'sr-only'}`}>
-        {feedback && (feedback.copied ? '已复制' : '复制失败，可手动选择代码复制')}
-      </span>
-      <pre tabIndex={0} aria-label="TSX 示例代码" className="overflow-x-auto px-5 py-4 font-mono text-[12px] leading-relaxed text-[var(--foreground)]">
+      <pre tabIndex={0} aria-label="TSX 示例代码" className="overflow-x-auto px-5 pb-4 pt-2 font-mono text-[12px] leading-relaxed text-[var(--foreground)]">
         <code>{code}</code>
       </pre>
-    </div>
+    </ReferenceDisclosure>
   );
 };
 
