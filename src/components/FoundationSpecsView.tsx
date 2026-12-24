@@ -227,7 +227,7 @@ export const LayoutSpecView: React.FC = () => {
                 type="button"
                 aria-pressed={viewport === w}
                 onClick={() => setViewport(w)}
-                className={`inline-flex cursor-pointer items-center gap-1 rounded-[4px] border px-2.5 py-1 text-[11.5px] font-medium tabular-nums transition-colors ${
+                className={`inline-flex min-h-[var(--merach-v3-hit)] min-w-[var(--merach-v3-hit)] cursor-pointer items-center gap-1 rounded-[4px] border px-2.5 py-1 text-[11.5px] font-medium tabular-nums transition-colors ${
                   viewport === w
                     ? 'border-black bg-black text-white dark:border-white dark:bg-white dark:text-black'
                     : 'border-[var(--merach-gray-3)] bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--foreground)]'

@@ -3,6 +3,21 @@ import { contrast, verifyDotTargets } from './test-components.mjs';
 
 const black = 'rgb(0, 0, 0)', white = 'rgb(255, 255, 255)', blue = 'rgb(20, 195, 255)';
 
+async function verifyTouchTarget(control) {
+  const { width, height, hits } = await control.evaluate(el => {
+    el.scrollIntoView({ block: 'center', behavior: 'instant' });
+    // A switch's native label activates the track even in the surrounding space.
+    const target = el.labels?.[0] ?? el;
+    const { width, height } = target.getBoundingClientRect();
+    const box = el.getBoundingClientRect();
+    const hits = [-21, 0, 21].map(dy => target.contains(
+      document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2 + dy)));
+    return { width, height, hits };
+  });
+  assert.ok(width >= 44 && height >= 44, control + ' target ' + width + ' × ' + height);
+  assert.deepEqual(hits, [true, true, true], control + ' at -21, 0, +21px');
+}
+
 // Use one tab and never resize it. The first two clicks exercise the toolbar,
 // the return trip exercises the sidebar and checks that both stay in sync.
 export async function testPreviewSwitch(page, base, screenshots) {
@@ -47,6 +62,7 @@ export async function testPreviewSwitch(page, base, screenshots) {
     const simulated = Number(await page.getByRole('slider', {name:'模拟视口宽度'}).inputValue());
     assert.equal(simulated, phone ? 390 : width);
     if (phase !== 'return') await capture('layout-' + phase);
+    await verifyTouchTarget(page.getByRole('button', { name: '1920 Max' }));
     return {simulated, gaps};
   });
 
@@ -97,6 +113,7 @@ export async function testPreviewSwitch(page, base, screenshots) {
         purchases[role+'-'+variant] = {normal,hover,height:bounds.height};
       }
     }
+    await verifyTouchTarget(page.getByRole('switch', { name: '加载' }));
     const heroSample = page.locator('.mv3-cta-hero:not([inert])').first();
     await heroSample.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
     assert.ok(await heroSample.evaluate(el => {
@@ -240,6 +257,10 @@ export async function testPreviewSwitch(page, base, screenshots) {
     const gap = await page.locator('.mv3-link-hero').evaluateAll(([a,b])=>b.getBoundingClientRect().left-a.getBoundingClientRect().right);
     assert.equal(gap,phone ? 8 : 16);
     const link = page.getByRole('link',{name:'View specifications'});
+    await verifyTouchTarget(page.getByRole('link', { name: '前往 MERACH 官网' }));
+    await verifyTouchTarget(link);
+    const inline = page.getByRole('link', { name: '完整参数表', exact: true });
+    assert.equal(await inline.evaluate(el => el.offsetHeight), 21, 'inline links retain the prose line height');
     const appearance = () => link.evaluate(el=>{
       const css = getComputedStyle(el);
       return [css.color,css.opacity,css.textDecorationLine,getComputedStyle(el.closest('section')).backgroundColor];

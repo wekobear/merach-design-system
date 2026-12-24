@@ -270,6 +270,7 @@ const LinkDoc: React.FC = () => (
     api={[
       { name: 'preset', type: "'app' | 'hero'", def: '—', desc: '首屏跳转宽随文案，内描边。桌面高 46px，间距 16px，手机高 38px，间距 8px。App 下载入口，手机 228 × 48px，桌面 258 × 56px，圆角 4px，自带右箭头。' },
       { name: 'variant', type: `'default' | 'brand' | 'quiet'`, def: `'default'`, desc: 'default 带下划线正文链接；brand 官网青蓝 #0077A8；quiet 辅助灰 #5F646A' },
+      { name: 'standalone', type: 'boolean', def: 'false', desc: '独立文字操作的链接本体至少 44 × 44px。正文随句链接保持默认，Hero 和 App 预设沿用各自尺寸。' },
       { name: 'underline', type: 'boolean', def: '按变体', desc: '普通 default 文链默认常显下划线，brand 和 quiet 默认悬停或聚焦时显示' },
       { name: 'external', type: 'boolean', def: 'false', desc: '新窗口打开并追加外链图标与 noreferrer' },
       { name: 'href / onClick / …', type: 'AnchorHTMLAttributes', def: '—', desc: '透传原生锚点属性' },
@@ -284,15 +285,15 @@ const LinkDoc: React.FC = () => (
 <Link href="#params">查看完整参数表</Link>
 <Link variant="brand" href="/courses/hiit">HIIT 燃脂课程包</Link>
 <Link variant="quiet" href="#policy">配送与安装政策</Link>
-<Link external href="https://www.merach.com">前往 MERACH 官网</Link>`}
+<Link standalone external href="https://www.merach.com" variant="brand">前往 MERACH 官网</Link>`}
   >
     <Section title="首屏跳转 · Hero" note="宽度随文字变化，描边向内。桌面高 46px、净距 16px，手机高 38px、净距 8px，命中区至少 44px 高。">
       <div className="mv3-preview mv3-hero-links items-center justify-center rounded-[6px] bg-[var(--merach-v3-ice)] p-4">
         <Link preset="hero" href="#merach-link-downloads">Shop Now</Link>
         <Link preset="hero" href="#merach-link-specs">Learn More</Link>
       </div>
-      <div className="mt-3 flex min-h-11 items-center gap-4 text-sm">
-        <Link variant="brand" href="#merach-link-specs">View specifications</Link>
+      <div className="mt-3 flex items-center gap-4 text-sm">
+        <Link standalone variant="brand" href="#merach-link-specs">View specifications</Link>
         <span className="text-xs text-[var(--muted)]">#0077A8 → #006B99</span>
       </div>
     </Section>
@@ -309,7 +310,7 @@ const LinkDoc: React.FC = () => (
           或
           <Link href="#merach-link-policy" variant="quiet" className="ml-1">退换政策</Link>
         </span>
-        <Link external href="https://www.merach.com" variant="brand">
+        <Link standalone external href="https://www.merach.com" variant="brand">
           前往 MERACH 官网
         </Link>
       </Preview>

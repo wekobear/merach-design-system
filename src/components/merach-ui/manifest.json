@@ -2495,6 +2495,12 @@
           "default": "default",
           "description": "Default text, brand text, or quiet secondary text."
         },
+        "standalone": {
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "description": "Give standalone text actions a minimum 44 × 44px target. Omit in prose. Hero and App presets retain their own dimensions."
+        },
         "underline": {
           "type": "boolean",
           "required": false,
@@ -2541,7 +2547,7 @@
         "imports": [
           "Link"
         ],
-        "tsx": "<><Link preset=\"hero\" href=\"#shop\">Shop Now</Link><Link href=\"/support\" variant=\"brand\">查看支持</Link></>"
+        "tsx": "<><Link preset=\"hero\" href=\"#shop\">Shop Now</Link><Link standalone href=\"/support\" variant=\"brand\">查看支持</Link></>"
       },
       "homepageExample": {
         "imports": [

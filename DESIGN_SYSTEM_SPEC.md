@@ -149,7 +149,7 @@ Merach 视觉气质为**利落克制的专业运动工程美学**，严禁无节
 
 ### 7.2 动效曲线与交互反馈
 
-- **短促交互**：`--merach-transition-fast: 0.2s ease`（通用按钮按下缩放，首页黑白 CTA 用背景色和内描边反馈）。
+- **短促交互**：`--merach-transition-fast: 0.2s ease`（通用按钮按下保持尺寸，首页黑白 CTA 用背景色和内描边反馈）。
 - **面板与位移**：`--merach-transition-med: 0.35s cubic-bezier(0.22, 1, 0.36, 1)`（卡片抬升、抽屉滑入、轮播切换、折叠面板）。
 - **键盘焦点环**：全站交互控件禁用默认浏览器虚线，统一 **`focus-visible: outline: 2px solid #14C3FF; outline-offset: 2px`**；输入框聚焦采用 `#14C3FF` 边框 + `20%` 星河蓝外环。
 - **减弱动效尊重**：所有位移动画统一使用 `motion-safe:`，自动尊重系统 `prefers-reduced-motion`。
@@ -236,6 +236,7 @@ Merach 视觉气质为**利落克制的专业运动工程美学**，严禁无节
 
 - 首屏两端均为 `<Button preset="hero">Shop Now</Button>` 在前，Learn More 使用 `outline`，深色图片使用 `outline-white`。套餐主操作用 `primary`，白底次操作用 `white`。主购 Buy now 黑底白字，悬停 `#14C3FF` 蓝底黑字。Add to cart 使用 `outline`，白底黑字黑边，悬停黑底白字黑边。按下保持尺寸。白底按钮悬停 `#E3E9ED`，按下 `#D6E1E8`。悬停保持不透明，键盘聚焦用 3px 外描边与 2px 白色间隔。品牌操作仍可选 `variant="brand"` 星河蓝底黑字。
 - `Button` 的 `--merach-button-height` 和 `--merach-button-radius` 直接用于默认 md。`shape="rounded"` 固定 4px，`shape="pill"` 固定 200px。指定 `preset` 时场景规格优先。App 跳转用 `Link preset="app"`。首屏跳转用 `Link preset="hero"` 配 `.mv3-hero-links`，宽随文字、描边向内。普通浅底文链从 `#0077A8` 加深到 `#006B99`，悬停显示下划线，不降低透明度。
+- 独立功能文链使用 `<Link standalone>`，链接本体至少 44 × 44px，文字居中。正文随句链接保留默认行高和换行。
 - 布局在 768 和 1680px 切换。内外边距按 8px 排布、4px 微调，弹性余量由列宽吸收。字号、行高和固定尺寸取整。固定圆角为 2px 的倍数，`--merach-v3-radius-sm/md/lg` 分别为 4 / 6 / 8px，弹窗沿用 16px。圆形热点、头像、播放键保留轮廓。
 - 分类、场景和评价的分段栏以 `segmentSize` 区分。文字 `#080A0F`，白底跟随选中项，悬停只改光标。`CarouselControls` 箭头图标 24px，方底 40px，命中区 44px，悬停 `#E9EDF0`，按下 `#14C3FF`，键盘内描边 2px、`#0077A8`。
 - `CarouselControls` 常规黑点 6 × 6px，选中为 `#14C3FF` 蓝条 18 × 6px，净距 6px。Hero 白点 8 × 8px，选中为白条 32 × 8px，净距 8px。热区各承接 3 / 4px 间隙。场景桌面配箭头，手机仅点，Hero 默认仅点。循环箭头等亮，仅禁用时变淡。

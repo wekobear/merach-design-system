@@ -65,7 +65,7 @@ import type { MerachButtonVariant, MerachCardSurface, MerachCardShadow } from '@
 #### 操作
 
 - Button — 响应式 md 按钮与十种场景 preset，支持图标和加载状态。
-- Link — 浅底文链 #0077A8，悬停 #006B99 加下划线。首屏用 `preset="hero"` 配 `.mv3-hero-links`，宽随文案、描边向内，桌面高 46px、间距 16px，手机高 38px、间距 8px。下载用 `preset="app"`。保留原生 href 和键盘跳转。
+- Link — 浅底文链 #0077A8，悬停 #006B99 加下划线。独立文链用 `standalone` 预留至少 44 × 44px 热区，正文随句链接默认跟随行高。首屏用 `preset="hero"` 配 `.mv3-hero-links`，宽随文案、描边向内，桌面高 46px、间距 16px，手机高 38px、间距 8px。下载用 `preset="app"`。保留原生 href 和键盘跳转。
 - Dropdown — 用点击、悬停或键盘打开动作菜单。
 
 #### 表单控件

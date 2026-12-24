@@ -152,7 +152,7 @@ export function ButtonDoc() {
               <dd className="mt-1 font-mono text-base font-semibold tabular-nums">{metrics[i] ?? '—'}</dd>
             </div>)}
         </dl>
-        <div className="space-y-3 border-t border-[var(--separator)] pt-4">
+        <div className="space-y-3 border-t border-[var(--separator)] pt-4 [&_label]:min-h-[var(--merach-v3-hit)] [&_label]:px-1">
           <Field label="使用场景">
             <Segmented options={presets} value={choice}
               onChange={value => { choose(value); setTone(undefined); setClicks(0); }} />
